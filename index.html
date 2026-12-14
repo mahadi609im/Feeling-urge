@@ -1174,6 +1174,95 @@ main:has(section[data-p="urge"]:not([hidden])) > p.tiny{display:none}
 .chh .chs u{order:2;text-decoration:none;display:inline;color:var(--mute);font-size:12px}
 .chh .chs u::before{display:none}
 .chh .chs .chk{display:none}
+
+/* challenges page */
+/* ===== Challenges: same family as Feeling urge (soft hero, leaf cells, flat rows) ===== */
+.cgk{font:700 11px system-ui;letter-spacing:1.2px;text-transform:uppercase;color:var(--em);text-align:left}
+.cgt{margin:4px 0 0;font-size:19px;font-weight:700;line-height:1.3;text-align:left;overflow-wrap:anywhere}
+.cgw{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--mute);text-align:left}
+.chh .hh.cg{margin-top:18px}
+.chh .chnum b.w{font-size:40px;letter-spacing:-1px}
+.cgh{margin:14px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+.ghold{--p:0;position:relative;overflow:hidden;width:100%;min-height:54px;margin-top:14px;border:0;border-radius:16px 5px 16px 5px;background:rgba(var(--emr),.16);color:var(--ink);font:700 15px system-ui;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.ghold::before{content:"";position:absolute;inset:0;background:var(--em);transform-origin:left;transform:scaleX(var(--p))}
+.ghold span{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px}
+.ghold:disabled{background:var(--tile);color:var(--mute);cursor:default}.ghold:disabled::before{display:none}
+.gbn{margin:14px 0 4px;font-size:13.5px;line-height:1.5;color:var(--or)}
+.gact{width:100%;margin-top:8px}
+.ged{display:block;margin:10px auto 0;border:0;background:none;color:var(--mute);font:600 13px system-ui;padding:8px 14px;cursor:pointer}
+.gst{list-style:none;margin:0;padding:0}
+.gst li{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:6px;border-radius:16px 5px 16px 5px;background:var(--tile);cursor:pointer;font-size:14.5px}
+.gst li span{flex:1;min-width:0;overflow-wrap:anywhere}.gst li.d span{color:var(--mute);text-decoration:line-through}
+.ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;color:var(--onem,#06150f)}
+.gst li.d .ck{background:var(--em);border-color:var(--em)}
+.gsx{flex:none;width:28px;height:28px;padding:0;border:0;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}
+.gsadd{display:flex;gap:8px;margin-top:2px}.gsadd .in{flex:1;min-width:0}.gsadd .sec{flex:none;width:44px;padding:0;display:grid;place-items:center}
+/* ===== Challenges (timed): timeline, walking figure, window ===== */
+.ctl{position:relative;display:flex;overflow-x:auto;margin:0 -4px 14px;padding:6px 4px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ctl::-webkit-scrollbar{display:none}
+.ctn{position:relative;flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--mute);font:inherit;cursor:pointer}
+.ctn+.ctn::before{content:"";position:absolute;top:19px;right:50%;width:100%;height:2px;background:var(--line)}
+.ctc{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 15px system-ui;font-style:normal;background:var(--tile);border:2px solid rgba(var(--emr),.45);color:var(--em)}
+.ctn.ok .ctc{background:var(--em);border-color:var(--em);color:var(--onem,#06150f)}
+.ctn.fail .ctc{background:rgba(239,68,68,.14);border-color:var(--red);color:var(--red)}
+.ctn.on .ctc{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.ctn.live .ctc::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--or);border:2px solid var(--bg)}
+.ctn small{display:flex;align-items:center;gap:3px;font:600 10.5px system-ui;white-space:nowrap}
+.ctn.ok small{color:var(--em)}.ctn.fail small{color:var(--red)}
+.cps{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font:700 12px system-ui}
+.cps.ok{color:var(--em);background:rgba(var(--emr),.14)}.cps.fail{color:var(--red);background:rgba(239,68,68,.14)}.cps.up{color:var(--or);background:rgba(var(--orr),.14)}
+.chnum b.tm{font-size:36px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.ctrk{position:relative;height:36px;margin:18px 0 4px}
+.ctrk .ln{position:absolute;left:14px;right:14px;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 11px)}
+.ctrk .fl{position:absolute;left:14px;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;background:var(--em);width:calc((100% - 56px) * var(--p))}
+.ctrk .pr{position:absolute;top:50%;left:calc(14px + (100% - 56px) * var(--p) - 12px);transform:translateY(-52%);font-size:24px;line-height:1}
+.ctrk .fg{position:absolute;right:0;top:50%;transform:translateY(-52%);font-size:22px;line-height:1}
+.ctrk.fail .fl{background:var(--red)}.ctrk.fail .fg{opacity:.35}.ctrk.up .fg{opacity:.9}
+.cwd{display:flex;gap:8px;margin-top:14px;text-align:left}
+.cwd>div{flex:1;min-width:0;padding:10px 12px;border-radius:14px 4px 14px 4px;background:rgba(var(--emr),.1)}
+.cwd small{display:block;font:700 10.5px system-ui;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.cwd b{display:block;margin-top:3px;font-size:17px;font-weight:700;color:var(--ink)}
+.cwd span{display:block;margin-top:1px;font-size:12px;color:var(--mute)}
+.cgr i.fail{background:var(--red);border-color:var(--red)}
+.cgr em.fail{color:var(--red)}.cgr em.up{color:var(--mute)}
+
+.gsop{border:0;background:none;color:var(--em);font:700 13px system-ui;padding:8px 2px;cursor:pointer}
+.cgr{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:8px;padding:12px 14px;border:0;border-radius:16px 5px 16px 5px;background:var(--tile);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cgr.on{background:rgba(var(--emr),.14)}
+.cgr i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font-style:normal;color:var(--onem,#06150f)}.cgr i.ok{background:var(--em);border-color:var(--em)}
+.cgr span{flex:1;min-width:0}.cgr b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}.cgr small{display:block;margin-top:1px;color:var(--mute);font-size:12px}
+.cgr em{flex:none;font-style:normal;font-weight:700;font-size:14px;color:var(--em);font-variant-numeric:tabular-nums}
+.fi{text-align:center}.fi .chip{margin:0 4px 8px}
+.gex{margin-top:10px}
+/* popups: bottom sheet */
+.ov:has(.gfm),.ov:has(.gcel){align-items:flex-end;padding:0}
+.ov:has(.gfm) .mb,.ov:has(.gcel) .mb{max-width:560px;border:0;box-shadow:none;border-radius:28px 28px 0 0;padding:12px 20px calc(22px + env(safe-area-inset-bottom,0px));max-height:90vh}
+.mb .gfm::before,.mb .gcel::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--tile);margin:0 auto 12px}
+.mb .gfm h3{font-size:22px}
+.mb .gfm label{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.mb .gfm .in,.mb .gcel .in{border:0;background:var(--tile);border-radius:14px}
+.mb .gtc{gap:6px}.mb .gtc button{border:0;background:var(--tile);border-radius:999px;color:var(--mute)}.mb .gtc button.on{background:var(--em);color:#06150f}
+.mb .gpr .sec{border:0;background:var(--tile);border-radius:999px}
+.mb .gcs{gap:12px}
+.mb .gfb{margin-top:12px}.mb .gfb .go{border-radius:999px;flex:2}.mb .gfb .sec{border:0;background:none;border-radius:999px;color:var(--mute)}.mb .gfb .gdel{color:var(--red)}
+.mb .gcel .go{border-radius:999px}
+
+main:has(section[data-p="goals"]:not([hidden])) > p.tiny{display:none}
+.seg2{display:flex;gap:2px;padding:3px;margin:10px auto 10px;width:max-content;max-width:100%;background:var(--tile);border-radius:14px 5px 14px 5px}
+.seg2 button{min-height:30px;padding:0 20px;border:0;background:none;color:var(--mute);font:700 13px system-ui;border-radius:11px 4px 11px 4px;cursor:pointer}
+.seg2 button.on{background:var(--card);color:var(--ink)}
+.ghd{justify-content:space-between}.ghd button{color:var(--em);background:rgba(var(--emr),.14)}
+.gtd{margin:0;color:var(--mute);font-size:13px}.gsop{border:0;background:none;color:var(--em);font:700 13px system-ui;padding:8px 2px;cursor:pointer}
+.gact{width:100%;margin-bottom:8px}
+.gfm{display:grid;gap:8px}.gfm h3{margin:0 0 4px}.gfm label{font-size:13px;font-weight:700;color:var(--mute);margin-top:6px}
+.gtc{display:flex;gap:6px}.gtc button{flex:1;min-height:40px;padding:0 4px;border:1px solid var(--line);border-radius:12px 4px 12px 4px;background:none;color:var(--mute);font:700 13px system-ui;cursor:pointer}
+.gtc button.on{background:rgba(var(--emr),.16);color:var(--em);border-color:var(--em)}.gtc button:disabled{opacity:.4}
+.gpr{display:flex;gap:6px}.gpr .sec{flex:1;min-height:36px;padding:0}
+.gcs{display:flex;gap:10px;margin-top:8px}.gcs button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}.gcs button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.gmsg{margin:0;color:var(--red);font-size:13px;min-height:0}
+.gfb{display:flex;gap:8px;margin-top:8px}.gfb .sec,.gfb .go{flex:1;margin:0}.gdel{color:var(--red)}
+.gex{display:grid;gap:8px;margin:14px 0}.gcel{text-align:center}
+.gck{stroke-dasharray:80;stroke-dashoffset:80;animation:gck .7s .15s ease-out forwards}@keyframes gck{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.gck{animation:none;stroke-dashoffset:0}.gbar i{transition:none}}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -1215,6 +1304,7 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 
 </section>
 <section data-p="progress" hidden>
+<div class="seg2" role="tablist" aria-label="Progress views"><button type="button" data-go="progress" class="on">Days</button><button type="button" data-go="journal" class="">Journal</button></div>
 <div class="card"><h2 style="justify-content:center">🏅 100 Days</h2>
  <div class="rw"><svg class="pring" viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle id="rg" class="val" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/><circle id="rg2" class="shine" cx="60" cy="60" r="54" pathLength="326.7" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><b style="position:absolute;font-size:30px" id="rp">0%</b></div>
  <p class="tiny" style="font-size:14px"><span id="rt">0 / 100</span> Days Completed</p><p class="cs" style="text-align:center;margin:0">A day counts when all Mandatory tasks are done.</p></div>
@@ -1233,16 +1323,19 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 
 </section>
 <section data-p="journal" hidden>
+<div class="seg2" role="tablist" aria-label="Progress views"><button type="button" data-go="progress" class="">Days</button><button type="button" data-go="journal" class="on">Journal</button></div>
 <div class="card" id="jg"></div>
+<div class="card" id="jp"></div>
 <div class="card"><h2>Milestones <small id="xmsn"></small></h2><ul class="xms" id="xms"></ul></div>
 <details class="card" id="xcd" open><summary class="bnf">কার্ড সংগ্রহ <small id="xcn"></small></summary><div id="xdk"></div></details>
 <div class="card"><h2>Journal tree</h2><div class="tree" id="hist"></div>
  </div>
-
-
-<div class="card" id="jp"></div>
 </section>
 <p class="tiny">Saved automatically. Your data stays only in this browser on this device.</p>
+<section data-p="goals" hidden>
+<div class="uhd ghd"><b>Challenges</b><button type="button" id="gadd" aria-label="New challenge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div id="gbx"></div>
+</section>
 <section data-p="urge" hidden>
 <div class="uhd"><b>Clean challenge</b></div>
 <div id="ujn"></div>
@@ -1253,10 +1346,10 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 
 <nav class="bn" id="bn" aria-label="Main">
 <button aria-label="Today" data-t="today" class="on"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></i></button>
-<button aria-label="Progress" data-t="progress"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i></button>
+<button aria-label="Challenges" data-t="goals"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i></button>
 <button aria-label="Learn" data-t="learn"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21.500h4"/><path d="M12 3a6 6 0 00-3.600 10.800c.7.600 1.100 1.300 1.100 2.200h5c0-.9.4-1.600 1.100-2.200A6 6 0 0012 3z"/></svg></i></button>
 
-<button aria-label="Journal" data-t="journal"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19l8-8"/></svg></i></button>
+<button aria-label="Progress" data-t="progress"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i></button>
 <button aria-label="Tasks" id="tasksb"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></i></button>
 </nav>
 <div id="tour" hidden><div class="tc" id="tourc"></div></div>
@@ -2564,7 +2657,7 @@ function showTour(i){var st=TOUR[i],last=i===TOUR.length-1;
  $("tourc").innerHTML='<div class="tic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+st.i+'</svg></div><h3>'+st.t+'</h3><div class="tb">'+st.b+'</div><div class="tdots">'+TOUR.map(function(_,j){return'<i class="'+(j===i?"on":"")+'"></i>'}).join("")+'</div><button class="go" id="tn" style="margin-top:12px">'+(last?"Start":"Next")+'</button>'+(last?'<div class="tft" style="margin-top:8px"></div>':'<button class="tsk tft" id="ts">Skip</button>');
  $("tour").hidden=false;$("tn").onclick=function(){last?endTour():showTour(i+1)};if(!last)$("ts").onclick=endTour}
 function endTour(){$("tour").hidden=true;}
-function tab(t){if(t==="learn")try{learnInit()}catch(e){}if(t==="urge"&&window.msReset)window.msReset();document.querySelectorAll("[data-p]").forEach(function(e){e.hidden=e.dataset.p!==t});document.querySelectorAll(".bn button[data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});if(t==="urge")try{drawClean()}catch(e){}window.scrollTo({top:0})}
+function tab(t){if(t==="learn")try{learnInit()}catch(e){}if(t==="urge"&&window.msReset)window.msReset();document.querySelectorAll("[data-p]").forEach(function(e){e.hidden=e.dataset.p!==t});document.querySelectorAll(".bn button[data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===(t==="journal"?"progress":t))});if(t==="urge")try{drawClean()}catch(e){}if(t==="goals")try{drawGoals()}catch(e){}window.scrollTo({top:0})}
 var URGE_DEFAULT=15,URGE_MAX=180;
 function urgeMinutes(v){v=Math.round(+v);return v>=1?Math.min(URGE_MAX,v):URGE_DEFAULT}
 function mmss(t){return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
@@ -2597,7 +2690,7 @@ function openUrge(){var st=["Relax and stay calm. Then talk to yourself with kin
 function openDr(){$("dr").classList.add("open");$("dov").classList.add("show");drawList()}
 function closeDr(){$("dr").classList.remove("open");$("dov").classList.remove("show")}
 $("tasksb").onclick=openDr;
-document.querySelectorAll(".bn button[data-t]").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+document.querySelectorAll(".bn button[data-t]").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});document.querySelectorAll(".seg2 button").forEach(function(b){b.onclick=function(){tab(b.dataset.go)}});
 $("path").onclick=function(e){var n=e.target.closest(".nd");if(!n)return;var j=+n.getAttribute("data-j"),st=n.getAttribute("data-s"),k=n.getAttribute("data-k"),t;
  var was=n.classList.contains("sel");[].forEach.call($("path").querySelectorAll(".nd.sel"),function(x){x.classList.remove("sel")});if(was){$("ptip").textContent=PTIP;return}n.classList.add("sel");
  if(st==="lock")t="Step "+j+" \u00b7 locked until you get there";
@@ -3414,6 +3507,262 @@ clock();setInterval(clock,1000);
       $("bkx").onclick = close;
     }
     $("bkb").onclick = function () { closeDr(); openBackup(); };
+  })();
+
+
+  /* ---------- Challenges: timed challenges you must finish inside their window ---------- */
+  (function () {
+    var DK = /^\d{4}-\d{2}-\d{2}$/, DAYMS = 864e5, MIN = 6e4;
+    var svg = function (d, s) { return '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+    var I = {
+      ok: svg('<path d="M5 12.500l4.500 4.500L19 7.500"/>', 12),
+      x: svg('<path d="M6 6l12 12M18 6L6 18"/>', 12),
+      okb: svg('<path d="M5 12.500l4.500 4.500L19 7.500"/>', 16),
+      clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 12)
+    };
+    function p2(n) { return n < 10 ? "0" + n : "" + n; }
+    function tf(ms) { return new Date(ms).toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true }).replace(/\s?(am|pm)/i, function (m, a) { return " " + a.toUpperCase(); }); }
+    function dsh(ms) { return new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); }
+    function dfy(ms) { return new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); }
+    function wdy(ms) { return new Date(ms).toLocaleDateString("en-GB", { weekday: "short" }); }
+    function clock(ms) { var t = Math.floor(Math.max(0, ms) / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (d ? d + "d " : "") + p2(h) + ":" + p2(m) + ":" + p2(s); }
+    function dur(ms) { var m = Math.round(ms / MIN); if (m < 60) return m + " min"; if (m < 1440) { var h = Math.floor(m / 60), r = m % 60; return h + " h" + (r ? " " + r + " min" : ""); } var d = Math.round(m / 1440); return d + (d === 1 ? " day" : " days"); }
+    function dl(ms) { var d = new Date(ms); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + "T" + p2(d.getHours()) + ":" + p2(d.getMinutes()); }
+    function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+
+    /* older challenges (daily streak, by a date, one day) are turned into windows once, nothing is lost */
+    function conv(g) {
+      if (!g || typeof g !== "object") return null;
+      if (typeof g.e === "number" && typeof g.s === "number") return g;
+      var dayS = function (k) { return toDate(k).getTime(); }, dayE = function (k) { return toDate(add(k, 1)).getTime() - 1; }, s0, e0;
+      if (g.k === "o" && DK.test(g.on || "")) { s0 = dayS(g.on); e0 = dayE(g.on); }
+      else if (g.k === "d" && DK.test(g.due || "")) { s0 = dayS(DK.test(g.made || "") ? g.made : (g.s || today)); e0 = dayE(g.due); }
+      else if (g.k === "s" && DK.test(g.s || "") && g.n > 0) { s0 = dayS(g.s); e0 = dayE(add(g.s, g.n - 1)); }
+      else return null;
+      var o = { id: g.id, t: g.t, why: g.why || "", s: s0, e: e0, res: "", at: 0, note: "", made: s0 };
+      if (g.done) { o.res = "ok"; o.at = toDate(DK.test(g.done.at || "") ? g.done.at : today).getTime() + 12 * 36e5; o.note = g.done.note || ""; }
+      return o;
+    }
+    function demoCh() {
+      var n = Date.now(), H = 36e5;
+      return [
+        { id: "dm1", t: "Wake up for Fajr and pray in the masjid", why: "My nafs wants sleep, but my Lord is calling.", s: n - 26 * H, e: n - 25 * H, res: "ok", at: n - 25.5 * H, note: "", made: n - 30 * H },
+        { id: "dm2", t: "No phone after Isha", why: "", s: n - 10 * H, e: n - 8 * H, res: "fail", at: 0, note: "", made: n - 12 * H },
+        { id: "dm3", t: "Read 10 pages of a good book", why: "A calm mind needs good words.", s: n - 20 * MIN, e: n + 40 * MIN, res: "", at: 0, note: "", made: n - 5 * H },
+        { id: "dm4", t: "Walk for 30 minutes", why: "", s: n + 5 * H, e: n + 6 * H, res: "", at: 0, note: "", made: n }
+      ];
+    }
+    function L() {
+      if (!D) return [];
+      if (!Array.isArray(D.ch)) D.ch = demo ? demoCh() : [];
+      var bad = D.ch.some(function (g) { return !g || typeof g.e !== "number"; });
+      if (bad) { D.ch = D.ch.map(conv).filter(Boolean); try { save(); } catch (e) {} }
+      return D.ch;
+    }
+    function find(id) { return L().filter(function (g) { return g.id === id; })[0]; }
+    function sortAll() { L().sort(function (a, b) { return a.s - b.s || a.e - b.e; }); }
+    /* a challenge is Complete, Failed or Incoming. Time running out without finishing makes it Failed. */
+    function st(g, now) { if (g.res === "ok") return "ok"; if (g.res === "fail" || now > g.e) return "fail"; return "up"; }
+    function isLive(g, now) { return st(g, now) === "up" && g.s <= now && now <= g.e; }
+    var LAB = { ok: "Complete", fail: "Failed", up: "Incoming" };
+    function nearest(all, now) {
+      var live = all.filter(function (g) { return isLive(g, now); })[0]; if (live) return live;
+      var nxt = all.filter(function (g) { return st(g, now) === "up" && g.s > now; }).sort(function (a, b) { return a.s - b.s; })[0]; if (nxt) return nxt;
+      return all[all.length - 1];
+    }
+    var SEL = "";
+
+    function holdBtn(a, g, text) { return '<button type="button" class="ghold" data-a="' + a + '" data-g="' + g.id + '"><span>' + text + "</span></button>"; }
+    function stat(n, l) { return "<span><b>" + n + "</b><u>" + l + "</u></span>"; }
+    function icon(s) { return s === "ok" ? I.ok : s === "fail" ? I.x : ""; }
+
+    function timeline(all, cur, now) {
+      return '<div class="ctl" id="ctl">' + all.map(function (g, i) {
+        var s = st(g, now);
+        return '<button type="button" class="ctn ' + s + (g.id === cur.id ? " on" : "") + (isLive(g, now) ? " live" : "") + '" data-s="' + g.id + '" aria-label="Challenge ' + (i + 1) + ", " + LAB[s] + '"><i class="ctc">' + (i + 1) + "</i><small>" + icon(s) + LAB[s] + "</small></button>";
+      }).join("") + "</div>";
+    }
+
+    function hero(g, all, now) {
+      var s = st(g, now), n = all.indexOf(g) + 1, live = isLive(g, now), wait = s === "up" && now < g.s;
+      var oks = all.filter(function (x) { return st(x, now) === "ok"; }).length, fails = all.filter(function (x) { return st(x, now) === "fail"; }).length;
+      var big, cap, mode = "", p = 0;
+      if (s === "ok") { big = "Done"; cap = "completed at " + tf(g.at) + ", " + dsh(g.at); p = 1; }
+      else if (s === "fail") { big = "Missed"; cap = "time ended at " + tf(g.e) + ", " + dsh(g.e); p = 1; }
+      else if (wait) { big = clock(g.s - now); cap = "until it starts"; mode = "wait"; }
+      else { big = clock(g.e - now); cap = "left to finish it"; mode = "live"; p = Math.max(0, Math.min(1, (now - g.s) / (g.e - g.s))); }
+      var act = "";
+      if (s === "ok") act = '<button type="button" class="ghold" disabled><span>' + I.okb + " Completed</span></button>";
+      else if (s === "fail") act = '<div class="gbn">The time ended and this was not done, so it stays as Failed. You can try again with a new time.</div><button type="button" class="go gact" data-a="rt" data-g="' + g.id + '">Try again</button>';
+      else if (live) act = holdBtn("dn", g, "Hold to mark done");
+      else act = '<button type="button" class="ghold" disabled><span>Opens at ' + tf(g.s) + ", " + dsh(g.s) + "</span></button>";
+      var foot = "";
+      if (s === "up" && wait) foot = '<button type="button" class="ged" data-a="ed" data-g="' + g.id + '">Edit challenge</button>';
+      else if (live) foot = '<p class="cgh">Locked while it is running. Finish it before the time ends.</p>';
+      else foot = '<button type="button" class="ged" data-a="rm" data-g="' + g.id + '">Remove from history</button>';
+      return '<div class="chh"><div class="cgk">Challenge ' + n + (g === nearest(all, now) ? " · nearest" : "") + '</div><div class="cgt">' + esc(g.t) + "</div>" + (g.why ? '<div class="cgw">' + esc(g.why) + "</div>" : "")
+        + '<div class="hh cg"><div class="chnum"><b class="w tm" id="cgbig" data-m="' + mode + '" data-t0="' + g.s + '" data-t1="' + g.e + '">' + big + "</b><span>" + cap + '</span></div><div class="cps ' + s + '">' + icon(s) + LAB[s] + "</div></div>"
+        + '<div class="ctrk ' + s + '" id="cgtrk" style="--p:' + p.toFixed(4) + '"><i class="ln"></i><i class="fl"></i><span class="pr" aria-hidden="true">🧍</span><span class="fg" aria-hidden="true">🏁</span></div>'
+        + '<div class="cwd"><div><small>Starts</small><b>' + tf(g.s) + "</b><span>" + wdy(g.s) + ", " + dfy(g.s) + '</span></div><div><small>Ends</small><b>' + tf(g.e) + "</b><span>" + wdy(g.e) + ", " + dfy(g.e) + "</span></div></div>"
+        + '<div class="cgh">Window: ' + dur(g.e - g.s) + '</div><div class="chs">' + stat(all.length, "Challenges") + stat(oks, "Complete") + stat(fails, "Failed") + "</div></div>"
+        + act + foot;
+    }
+
+    function listRow(g, i, cur, now) {
+      var s = st(g, now), one = dsh(g.s) === dsh(g.e);
+      return '<button type="button" class="cgr' + (g === cur ? " on" : "") + '" data-s="' + g.id + '"><i class="' + s + '">' + (s === "up" ? "" : icon(s)) + "</i><span><b>" + (i + 1) + ". " + esc(g.t) + "</b><small>" + tf(g.s) + ", " + dsh(g.s) + " to " + tf(g.e) + (one ? "" : ", " + dsh(g.e)) + "</small></span><em class=\"" + s + '">' + LAB[s] + "</em></button>";
+    }
+
+    /* ideas for the first time */
+    var EX = function () {
+      var n = new Date(), at = function (add0, h, m) { var d = new Date(n.getFullYear(), n.getMonth(), n.getDate() + add0, h, m, 0, 0); return d.getTime(); };
+      var nh = Math.ceil((Date.now() + MIN) / 36e5) * 36e5;
+      return [
+        { t: "Wake up for Fajr and pray in the masjid", why: "My nafs wants sleep. I am doing this for Allah.", s: at(1, 5, 30), e: at(1, 6, 30) },
+        { t: "No phone for one hour", why: "My mind needs quiet to think.", s: nh, e: nh + 36e5 },
+        { t: "Read 10 pages of a good book", why: "", s: at(0, 21, 0) > Date.now() ? at(0, 21, 0) : at(1, 21, 0), e: (at(0, 21, 0) > Date.now() ? at(0, 21, 0) : at(1, 21, 0)) + 36e5 }
+      ];
+    };
+
+    window.drawGoals = function () {
+      var box = $("gbx"), sec = document.querySelector('section[data-p="goals"]');
+      if (!box || !D || !sec || sec.hidden) return;
+      var now = Date.now(), all = L(), changed = false;
+      all.forEach(function (g) { if (!g.res && now > g.e) { g.res = "fail"; changed = true; } });
+      if (changed) save();
+      sortAll();
+      var h = "";
+      if (all.length) {
+        var cur = find(SEL) || nearest(all, now); SEL = cur.id;
+        h += timeline(all, cur, now) + hero(cur, all, now)
+          + '<div class="chsec"><h4>All challenges <em>' + all.length + "</em></h4>" + all.map(function (g, i) { return listRow(g, i, cur, now); }).join("") + "</div>";
+      } else {
+        h += '<div class="emp"><b>No challenges yet</b><p>Make a promise to your nafs: do one thing inside one time window. When the time is over, it is either Complete or Failed.</p>'
+          + '<div class="fi">' + EX().map(function (e, i) { return '<button type="button" class="chip" data-ex="' + i + '">' + esc(e.t) + "</button>"; }).join("") + "</div>"
+          + '<button type="button" class="go" id="gnew2" style="margin-top:10px">Start a challenge</button></div>';
+      }
+      box.innerHTML = h;
+      var on = box.querySelector(".ctn.on"); if (on && on.parentNode) { on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.clientWidth - on.offsetWidth) / 2; }
+      wireHold();
+      gBadge();
+    };
+
+    /* the timer and the walking figure move every second without redrawing the page */
+    setInterval(function () {
+      var sec = document.querySelector('section[data-p="goals"]'), b = $("cgbig");
+      if (!D || !sec || sec.hidden || !b || !b.dataset.m) return;
+      var s = +b.dataset.t0, e = +b.dataset.t1, now = Date.now();
+      if (b.dataset.m === "wait") { if (now >= s) { drawGoals(); return; } b.textContent = clock(s - now); }
+      else { if (now > e) { drawGoals(); return; } b.textContent = clock(e - now); var t = $("cgtrk"); if (t) t.style.setProperty("--p", Math.max(0, Math.min(1, (now - s) / (e - s))).toFixed(4)); }
+    }, 1000);
+
+    function wireHold() {
+      [].forEach.call(document.querySelectorAll("#gbx .ghold[data-a]"), function (b) {
+        var raf = 0, t0 = 0, run = false;
+        var stop = function () { run = false; cancelAnimationFrame(raf); b.style.setProperty("--p", 0); };
+        var step = function (ts) {
+          if (!run) return; if (!t0) t0 = ts;
+          var p = Math.min(1, (ts - t0) / 700); b.style.setProperty("--p", p);
+          if (p >= 1) { run = false; buzz([18, 40, 18]); act(b.dataset.a, b.dataset.g); return; }
+          raf = requestAnimationFrame(step);
+        };
+        b.addEventListener("pointerdown", function () { run = true; t0 = 0; buzz(8); raf = requestAnimationFrame(step); });
+        ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { b.addEventListener(ev, stop); });
+        b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(b.dataset.a, b.dataset.g); } });
+      });
+    }
+    function act(a, id) {
+      var g = find(id), now = Date.now(); if (!g || g.res) return;
+      if (a === "dn") {
+        if (now < g.s || now > g.e) { drawGoals(); return; }   /* only inside the window */
+        g.res = "ok"; g.at = now; save(); drawGoals(); celebrate(g);
+      }
+    }
+    function celebrate(g) {
+      buzz([30, 60, 30, 60, 90]);
+      modal('<div class="gcel" style="--gc:var(--em);--gr:var(--emr);--mL:var(--em);--mM:rgba(var(--emr),.6)"><svg viewBox="0 0 120 120" width="112" height="112" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="rgba(var(--gr),.12)" stroke="rgba(var(--gr),.3)" stroke-width="3"/><path class="gck" d="M38 62l15 15 30-32" fill="none" stroke="var(--gc)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        + '<h3 style="margin:14px 0 4px">Challenge complete</h3><p style="margin:0;font-weight:700">' + esc(g.t) + '</p><p style="margin:6px 0 0;color:var(--mute);font-size:14px">Done at ' + tf(g.at) + ", " + dfy(g.at) + "</p>"
+        + '<textarea class="in" id="gnote" maxlength="300" rows="3" style="margin-top:16px" placeholder="What did you tell your nafs? (optional)"></textarea><button type="button" class="go" id="gok">Alhamdulillah</button></div>');
+      $("mbx").style.position = "relative"; sparkFx($("mbx"));
+      $("gok").onclick = function () { g.note = $("gnote").value.slice(0, 300); save(); close(); drawGoals(); };
+    }
+
+    /* ----- add / edit form ----- */
+    function openForm(id, pre) {
+      var g = id ? find(id) : null; if (g && g.s <= Date.now()) return;   /* a started challenge cannot be changed */
+      var now = Date.now(), s0 = Math.ceil((now + MIN) / (30 * MIN)) * 30 * MIN, v = g || pre || { t: "", why: "", s: s0, e: s0 + 36e5 };
+      modal('<div class="gfm"><h3>' + (g ? "Edit challenge" : "New challenge") + "</h3>"
+        + '<label for="gt">Your challenge</label><input id="gt" class="in" maxlength="60" value="' + esc(v.t || "") + '" placeholder="Example: Wake up for Fajr and pray in the masjid">'
+        + '<label for="gw">Why you must do it</label><textarea id="gw" class="in" maxlength="200" rows="2" placeholder="Tell your nafs and your mind the reason">' + esc(v.why || "") + "</textarea>"
+        + '<label for="gs">Starts</label><input id="gs" class="in" type="datetime-local" value="' + dl(v.s) + '">'
+        + '<label for="ge">Ends</label><input id="ge" class="in" type="datetime-local" value="' + dl(v.e) + '">'
+        + '<div class="gpr" id="gpr">' + [[30, "30 min"], [60, "1 hour"], [120, "2 hours"], [1440, "1 day"]].map(function (d) { return '<button type="button" class="sec" data-d="' + d[0] + '">' + d[1] + "</button>"; }).join("") + "</div>"
+        + '<p class="cgh" style="margin:0;text-align:left">It must be done inside this time. If the time ends first, it becomes Failed.</p><p id="gm" class="gmsg"></p>'
+        + '<div class="gfb">' + (g ? '<button type="button" class="sec gdel" id="gdl">Delete</button>' : "") + '<button type="button" class="sec" id="gcn">Cancel</button><button type="button" class="go" id="gsv" style="margin:0">Save</button></div></div>');
+      var bad = function (t) { $("gm").textContent = t; };
+      $("gpr").onclick = function (e) { var b = e.target.closest("[data-d]"); if (!b) return; var s = new Date($("gs").value).getTime(); if (!isFinite(s)) return bad("Pick a start time first."); $("ge").value = dl(s + (+b.dataset.d) * MIN); bad(""); buzz(6); };
+      $("gcn").onclick = close;
+      if ($("gdl")) $("gdl").onclick = function () { confirmBox("Delete this challenge? This cannot be undone.", "Delete", function () { D.ch = L().filter(function (x) { return x.id !== g.id; }); save(); close(); drawGoals(); }); };
+      $("gsv").onclick = function () {
+        var t = $("gt").value.trim(); if (!t) return bad("Write what you will do.");
+        var s = new Date($("gs").value).getTime(), e = new Date($("ge").value).getTime(), n2 = Date.now();
+        if (!isFinite(s) || !isFinite(e)) return bad("Choose both the start and the end time.");
+        if (s < n2 - MIN) return bad("The start time cannot be in the past.");
+        if (e <= s) return bad("The end time must be after the start time.");
+        if (e - s > 31 * DAYMS) return bad("A challenge can be at most 31 days long.");
+        if (s < n2) s = n2;
+        var o = { t: t.slice(0, 60), why: $("gw").value.trim().slice(0, 200), s: s, e: e };
+        if (g) { Object.keys(o).forEach(function (x) { g[x] = o[x]; }); }
+        else {
+          if (L().filter(function (x) { return !x.res && n2 <= x.e; }).length >= 20) return bad("You have 20 challenges waiting. Finish one first.");
+          if (L().length >= 200) return bad("Too many challenges saved.");
+          SEL = "g" + n2.toString(36); L().push({ id: SEL, t: o.t, why: o.why, s: o.s, e: o.e, res: "", at: 0, note: "", made: n2 });
+        }
+        sortAll(); save(); close(); drawGoals(); buzz(12);
+      };
+    }
+
+    /* ----- events ----- */
+    var box0 = $("gbx");
+    box0.addEventListener("click", function (e) {
+      var t = e.target, b;
+      if ((b = t.closest("[data-s]"))) { SEL = b.dataset.s; drawGoals(); return; }
+      if ((b = t.closest(".ged"))) {
+        var g = find(b.dataset.g); if (!g) return;
+        if (b.dataset.a === "ed") return openForm(g.id);
+        return confirmBox("Remove this challenge from your history? This cannot be undone.", "Remove", function () { D.ch = L().filter(function (x) { return x.id !== g.id; }); SEL = ""; save(); drawGoals(); });
+      }
+      if ((b = t.closest("[data-ex]"))) return openForm(null, EX()[+b.dataset.ex]);
+      if (t.closest("#gnew2")) return openForm();
+      if ((b = t.closest(".gact"))) {
+        var g3 = find(b.dataset.g); if (!g3 || b.dataset.a !== "rt") return;
+        var sh = Math.max(1, Math.ceil((Date.now() - g3.s + MIN) / DAYMS)) * DAYMS;
+        openForm(null, { t: g3.t, why: g3.why, s: g3.s + sh, e: g3.e + sh });
+      }
+    });
+    $("gadd").onclick = function () { openForm(); };
+
+    /* the nav icon keeps its plain look */
+    function gBadge() { var b = document.querySelector('.bn button[data-t="goals"]'); if (b) b.classList.remove("dot"); }
+    window.gBadge = gBadge;
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && !$("ov").classList.contains("show")) { try { drawGoals(); gBadge(); } catch (e) {} } });
+    var baseRender2 = render; render = function (f) { baseRender2(f); try { gBadge(); } catch (e) {} };
+
+    /* backup and restore keep the challenges (older ones are converted) */
+    var baseClean2 = cleanData;
+    cleanData = function (input) {
+      var out = baseClean2(input); if (!out) return out;
+      var arr = input && Array.isArray(input.ch) ? input.ch.slice(0, 200) : [];
+      var num = function (x) { x = +x; return isFinite(x) && x > 0 && x < 4.1e12 ? Math.floor(x) : 0; };
+      out.ch = arr.map(function (g0) {
+        var c = conv(g0); if (!c) return null;
+        var s0 = num(c.s), e0 = num(c.e); if (!s0 || !e0 || e0 <= s0) return null;
+        var o = { id: typeof c.id === "string" && /^[\w-]{1,40}$/.test(c.id) ? c.id : "g" + Math.random().toString(36).slice(2, 9), t: String(c.t || "").slice(0, 60), why: String(c.why || "").slice(0, 200), s: s0, e: e0, res: c.res === "ok" || c.res === "fail" ? c.res : "", at: num(c.at), note: String(c.note || "").slice(0, 300), made: num(c.made) || s0 };
+        return o.t ? o : null;
+      }).filter(Boolean);
+      return out;
+    };
   })();
 
   $("xcb").onclick = openComeback;
