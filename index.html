@@ -1393,6 +1393,36 @@ main:has(section[data-p="goals"]:not([hidden])) > p.tiny{display:none}
 .ctn.on .ctc b{color:var(--em)!important}.ctn.ok.on .ctc b,.ctn.fail.on .ctc b{color:#fff!important}
 @keyframes ctj{0%,100%{transform:translateY(0)}35%{transform:translateY(-4px)}60%{transform:translateY(0)}78%{transform:translateY(-1.5px)}}
 @media (prefers-reduced-motion:reduce){.ctn.on .ctc b{animation:none}}
+/* challenge path: done = green tile (like failed = red), selected = small zoom, no border */
+.cpath .nd.ok:not(.ms) .dp{fill:#065f46}
+.cpath .nd.ok:not(.ms) .lv{fill:url(#gOk)}
+.cpath .nd.sel .zm{transform:scale(1.1)}
+.cpath .nd.sel .lv{stroke:none}
+/* challenge path: the same wave as the mission path, a numbered flag on every step */
+.cpath .pop{transform-box:fill-box;transform-origin:50% 100%}
+.nf{cursor:pointer;-webkit-tap-highlight-color:transparent}.nf:focus{outline:0}
+.nf .zm{transform-box:fill-box;transform-origin:50% 100%;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.cpath{padding:4px 0 2px}.cpath .stem{stroke-width:3}.cpath .stem2{stroke-width:3}.cpath .stem3{display:none}
+.nf .fw{transform-box:fill-box;transform-origin:0 50%;animation:fwave 2.6s ease-in-out infinite}@keyframes fwave{0%,100%{transform:skewY(0) scaleX(1)}30%{transform:skewY(-5deg) scaleX(.92)}65%{transform:skewY(4deg) scaleX(.96)}}
+.nf .npo{fill:#2a3344}.nf .ndt{fill:#3b82f6}
+.nf .nfl{fill:var(--lkf);stroke:var(--lkf);stroke-width:2;stroke-linejoin:round}
+.nf .nnt{font:800 10px system-ui;fill:var(--mute);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.nf.ok .npo{fill:#065f46}.nf.ok .nfl{fill:url(#gOk);stroke:url(#gOk)}
+.nf.bad .npo{fill:#7f1d1d}.nf.bad .nfl{fill:url(#gBad);stroke:url(#gBad)}
+.nf.cur .npo{fill:#1d4ed8}.nf.cur .nfl{fill:url(#gCur);stroke:url(#gCur)}
+.nf.ok .nnt,.nf.bad .nnt,.nf.cur .nnt{fill:#fff}
+.nf .nph{fill:none;stroke:#6b7690;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:halo 1.8s ease-out infinite}
+.nf.ok .nph{stroke:#34d399}.nf.bad .nph{stroke:#f87171}.nf.cur .nph{stroke:#3b82f6}
+@media (prefers-reduced-motion:reduce){.nf .nph,.nf .fw{animation:none}}
+/* challenge timer: a winding trail, the flag at the end stays grey until the time is over */
+.ctrk{height:auto;margin:14px 0 2px}.ctrk svg{display:block;width:100%;height:auto;overflow:visible}
+.ctrk .tb,.ctrk .tp{fill:none;stroke-width:3;stroke-linecap:round}
+.ctrk .tb{stroke:var(--line)}.ctrk .tp{stroke:#3b82f6;stroke-dasharray:1;stroke-dashoffset:1}
+.ctrk.ok .tp{stroke:var(--ok,#10b981)}.ctrk.fail .tp{stroke:var(--red)}
+.ctrk .tw{fill:#3b82f6;stroke:var(--card);stroke-width:2}.ctrk.ok .tw,.ctrk.fail .tw{display:none}
+.ctrk .tf circle,.ctrk .tf rect{fill:#2a3344}.ctrk .tf path{fill:#2a3344;stroke:#2a3344;stroke-width:1.5;stroke-linejoin:round}
+.ctrk.ok .tf circle,.ctrk.ok .tf rect{fill:#065f46}.ctrk.ok .tf path{fill:url(#gOk);stroke:url(#gOk)}
+.ctrk.fail .tf circle,.ctrk.fail .tf rect{fill:#7f1d1d}.ctrk.fail .tf path{fill:url(#gBad);stroke:url(#gBad)}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -3674,12 +3704,31 @@ clock();setInterval(clock,1000);
       return o;
     }
     function demoCh() {
-      var n = Date.now(), H = 36e5;
+      var n = Date.now(), H = 36e5, d0 = new Date();
+      var at = function (day, h, m) { return new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + day, h, m || 0, 0, 0).getTime(); };
+      var past = function (id, t, why, day, h1, h2, ok, note) {
+        var s0 = at(day, h1), e0 = at(day, h2);
+        return { id: id, t: t, why: why, s: s0, e: e0, res: ok ? "ok" : "fail", at: ok ? e0 - 12 * MIN : 0, note: ok ? (note || "") : "", made: s0 - 6 * H };
+      };
+      var up = function (id, t, why, day, h1, m1, h2, m2) { return { id: id, t: t, why: why, s: at(day, h1, m1), e: at(day, h2, m2), res: "", at: 0, note: "", made: n }; };
       return [
+        past("dm01", "Wake up for Fajr and pray in the masjid", "My nafs wants sleep, but my Lord is calling.", -9, 5, 6, true, "Alhamdulillah. The whole day felt lighter."),
+        past("dm02", "No phone for one hour", "My mind needs quiet to think.", -8, 21, 22, true),
+        past("dm03", "Read 10 pages of a good book", "A calm mind needs good words.", -7, 20, 21, true, "Finished the chapter on patience."),
+        past("dm04", "Take a 30 minute walk", "Fresh air clears my head.", -6, 17, 18, false),
+        past("dm05", "Fajr in jamat, then no sleep", "", -5, 5, 7, true),
+        past("dm06", "Study English for one hour", "One hour a day adds up.", -4, 19, 20, true),
+        past("dm07", "No phone after Isha", "Late night phone is my weak time.", -3, 22, 23, false),
+        past("dm08", "Call a family member", "", -2, 18, 19, true, "Mum was happy to hear from me."),
         { id: "dm1", t: "Wake up for Fajr and pray in the masjid", why: "My nafs wants sleep, but my Lord is calling.", s: n - 26 * H, e: n - 25 * H, res: "ok", at: n - 25.5 * H, note: "", made: n - 30 * H },
         { id: "dm2", t: "No phone after Isha", why: "", s: n - 10 * H, e: n - 8 * H, res: "fail", at: 0, note: "", made: n - 12 * H },
         { id: "dm3", t: "Read 10 pages of a good book", why: "A calm mind needs good words.", s: n - 20 * MIN, e: n + 40 * MIN, res: "", at: 0, note: "", made: n - 5 * H },
-        { id: "dm4", t: "Walk for 30 minutes", why: "", s: n + 5 * H, e: n + 6 * H, res: "", at: 0, note: "", made: n }
+        { id: "dm4", t: "Walk for 30 minutes", why: "", s: n + 5 * H, e: n + 6 * H, res: "", at: 0, note: "", made: n },
+        up("dm9", "Wake up for Fajr and pray in the masjid", "Start the day with Allah.", 1, 5, 30, 6, 30),
+        up("dm10", "Study English for one hour", "One hour a day adds up.", 1, 20, 0, 21, 0),
+        up("dm11", "Read one page of Quran with meaning", "Understand what I recite.", 2, 6, 30, 7, 0),
+        up("dm12", "Call a family member", "", 3, 18, 0, 19, 0),
+        up("dm13", "Clean my room and desk", "A clear space helps a clear mind.", 5, 10, 0, 12, 0)
       ];
     }
     function L() {
@@ -3707,12 +3756,34 @@ clock();setInterval(clock,1000);
     function icon(s) { return s === "ok" ? I.ok : s === "fail" ? I.x : ""; }
 
     function timeline(all, cur, now) {
-      return '<div class="ctl" id="ctl">' + all.map(function (g, i) {
-        var s = st(g, now), pv = i ? st(all[i - 1], now) : "";
-        return '<button type="button" class="ctn ' + s + (pv ? " pv-" + pv : "") + (g.id === cur.id ? " on" : "") + (isLive(g, now) ? " live" : "") + '" data-s="' + g.id + '" aria-label="Challenge ' + (i + 1) + ", " + LAB[s] + '"><i class="ctc"><b>' + (i + 1) + "</b></i></button>";
-      }).join("") + "</div>";
+      var n = all.length, STEP = 78, X0 = 8, MY = 46, AM = 9, W = X0 + (n - 1) * STEP + 28, an = !timeline.d, j;
+      var xs = function (k) { return X0 + (k - 1) * STEP; }, ys = function (k) { return MY + (k % 2 ? -AM : AM); };
+      var seg = function (p, q) { var xm = (xs(p) + xs(q)) / 2; return " C" + xm + " " + ys(p) + " " + xm + " " + ys(q) + " " + xs(q) + " " + ys(q); };
+      var last = 0; all.forEach(function (g, i) { if (st(g, now) !== "up") last = i + 1; });
+      var reach = Math.min(n, last + 1), ci = all.indexOf(cur) + 1;
+      var d = "M" + xs(1) + " " + ys(1); for (j = 2; j <= n; j++) d += seg(j - 1, j);
+      var prog = ""; if (reach >= 2) { prog = "M" + xs(1) + " " + ys(1); for (j = 2; j <= reach; j++) prog += seg(j - 1, j); }
+      var h = '<svg width="' + W + '" height="64" viewBox="0 0 ' + W + ' 64" class="' + (an ? "anim" : "") + '" role="img" aria-label="Challenge path"><path class="stem" d="' + d + '"/>'
+        + (prog ? '<path class="stem2" pathLength="1" d="' + prog + '"/><path class="stem3" pathLength="1" d="' + prog + '"/>' : "");
+      var FT = 8;   /* every flag hangs from the same height, only the pole length follows the wave */
+      all.forEach(function (g, i) {
+        var k = i + 1, s0 = st(g, now), live = isLive(g, now), L2 = ys(k) - FT, y0 = -L2;
+        var c = s0 === "ok" ? "ok" : s0 === "fail" ? "bad" : live ? "cur" : "lock";
+        h += '<g class="nf ' + c + (g.id === cur.id ? " sel" : "") + '" data-s="' + g.id + '" role="button" aria-label="Challenge ' + k + ", " + LAB[s0] + '" transform="translate(' + xs(k) + " " + ys(k) + ')">'
+          + '<g class="pop" style="animation-delay:' + (an ? Math.round(k / Math.max(1, reach) * 1300) : 0) + 'ms"><g class="zm"><rect x="-17" y="' + (y0 - 4) + '" width="44" height="' + (L2 + 12) + '" fill="transparent"/>'
+          + (g.id === cur.id ? '<circle class="nph" r="5"/>' : "") + '<circle class="ndt" r="3.500"/><rect class="npo" x="-1" y="' + y0 + '" width="2" height="' + L2 + '" rx="1"/>'
+          + '<g class="fw" style="animation-delay:-' + ((k * 0.7) % 2.6).toFixed(1) + 's"><path class="nfl" d="M1 ' + y0 + "H25L20.500 " + (y0 + 7.5) + "L25 " + (y0 + 15) + 'H1Z"/><text class="nnt" x="12" y="' + (y0 + 7.800) + '">' + k + "</text></g></g></g></g>";
+      });
+      timeline.d = 1;
+      return '<div class="path cpath" id="ctl" data-x="' + xs(ci) + '" style="margin-bottom:6px">' + h + "</svg></div>";
     }
 
+    function walk() {
+      var t = $("cgtrk"); if (!t) return;
+      var pa = t.querySelector(".tp"), dot = t.querySelector(".tw"); if (!pa || !dot) return;
+      var p = parseFloat(t.style.getPropertyValue("--p")) || 0, len = pa.getTotalLength(), pt = pa.getPointAtLength(len * p);
+      pa.style.strokeDashoffset = String(1 - p); dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+    }
     function hero(g, all, now) {
       var s = st(g, now), n = all.indexOf(g) + 1, live = isLive(g, now), wait = s === "up" && now < g.s;
       var oks = all.filter(function (x) { return st(x, now) === "ok"; }).length, fails = all.filter(function (x) { return st(x, now) === "fail"; }).length;
@@ -3733,7 +3804,7 @@ clock();setInterval(clock,1000);
       var when = tf(g.s) + " to " + tf(g.e) + (dsh(g.s) === dsh(g.e) ? "" : ", " + dsh(g.e));
       return '<div class="agc ' + s + '"><button type="button" class="agr agh" data-s="' + g.id + '" data-c="1" aria-expanded="true"><i class="agq">' + n + '</i><span class="agy"><b>' + esc(g.t) + "</b><small>" + when + ' · <em class="' + s + '">' + LAB[s] + '</em></small></span><svg class="agv" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><div class="agbd">' + (g.why ? '<div class="agw">' + esc(g.why) + "</div>" : "")
         + '<div class="agk"><small>' + lab + '</small><b class="w tm" id="cgbig" data-m="' + mode + '" data-t0="' + g.s + '" data-t1="' + g.e + '">' + big + "</b><span>" + cap + "</span></div>"
-        + '<div class="ctrk ' + s + '" id="cgtrk" style="--p:' + p.toFixed(4) + '"><i class="ln"></i><i class="fl"></i><span class="pr" aria-hidden="true">🧍</span><span class="fg" aria-hidden="true">🏁</span></div>'
+        + '<div class="ctrk ' + s + '" id="cgtrk" style="--p:' + p.toFixed(4) + '"><svg viewBox="0 0 280 56" role="img" aria-label="Time progress"><path class="tb" d="M12 40C42 40 42 16 72 16S102 40 132 40S162 16 192 16S222 40 252 40"/><path class="tp" pathLength="1" d="M12 40C42 40 42 16 72 16S102 40 132 40S162 16 192 16S222 40 252 40"/><circle class="tw" r="4.5" cx="12" cy="40"/><g class="tf" transform="translate(252 40)"><circle r="3.5"/><rect x="-1.1" y="-26" width="2.2" height="26" rx="1.1"/><path d="M1 -26H17L13 -20L17 -14H1Z"/></g></svg></div>'
         + act + foot + "</div></div>";
     }
 
@@ -3780,8 +3851,9 @@ clock();setInterval(clock,1000);
           + '<button type="button" class="go" id="gnew2" style="margin-top:10px">Start a challenge</button></div>';
       }
       box.innerHTML = h;
-      var on = box.querySelector(".ctn.on"); if (on && on.parentNode) { on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.clientWidth - on.offsetWidth) / 2; }
+      var pth = box.querySelector(".cpath"); if (pth) pth.scrollLeft = Math.max(0, +pth.dataset.x - pth.clientWidth / 2);
       wireHold();
+      walk();
       gBadge();
     };
 
@@ -3791,7 +3863,7 @@ clock();setInterval(clock,1000);
       if (!D || !sec || sec.hidden || !b || !b.dataset.m) return;
       var s = +b.dataset.t0, e = +b.dataset.t1, now = Date.now();
       if (b.dataset.m === "wait") { if (now >= s) { drawGoals(); return; } b.textContent = clock(s - now); }
-      else { if (now > e) { drawGoals(); return; } b.textContent = clock(e - now); var t = $("cgtrk"); if (t) t.style.setProperty("--p", Math.max(0, Math.min(1, (now - s) / (e - s))).toFixed(4)); }
+      else { if (now > e) { drawGoals(); return; } b.textContent = clock(e - now); var t = $("cgtrk"); if (t) { t.style.setProperty("--p", Math.max(0, Math.min(1, (now - s) / (e - s))).toFixed(4)); walk(); } }
     }, 1000);
 
     function wireHold() {
