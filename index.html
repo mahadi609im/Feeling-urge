@@ -1492,6 +1492,15 @@ main:has(section[data-p="goals"]:not([hidden])) > p.tiny{display:none}
 .cgtl .cgs span{gap:6px}
 .cgq{margin:16px 0 16px}
 .cgq h2{margin:0 2px 4px}
+
+/* empty state: centred in the free space, History sits at the bottom with a gap */
+.cgtl{padding:20px 0 14px}
+.cgtl .path{padding-top:10px;padding-bottom:4px}
+.cgtl .cgs{margin-top:8px;padding-top:12px}
+section[data-p="goals"]:has(.cge){min-height:calc(100vh - 260px);min-height:calc(100dvh - 260px);display:flex;flex-direction:column}
+section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column}
+#gbx .cge{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 10px;margin-bottom:18px}
+#gbx .cge .go{margin-top:6px}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -3834,7 +3843,7 @@ clock();setInterval(clock,1000);
 
     function timeline(all, cur, now) {
       var calm = false; try { calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { }
-      var n = all.length, T = Math.max(7, n + 2), STEP = 52, X0 = 30, MY = 48, AM = 7, W = X0 * 2 + (T - 1) * STEP, an = !timeline.d, j;
+      var n = all.length, T = Math.max(7, n + 2), STEP = 52, X0 = 30, MY = 62, AM = 9, W = X0 * 2 + (T - 1) * STEP, an = !timeline.d, j;
       var xs = function (k) { return X0 + (k - 1) * STEP; }, ys = function (k) { return MY + (k % 2 ? -AM : AM); };
       var seg = function (p, q) { var xm = (xs(p) + xs(q)) / 2; return " C" + xm + " " + ys(p) + " " + xm + " " + ys(q) + " " + xs(q) + " " + ys(q); };
       var last = 0; all.forEach(function (g, i) { if (st(g, now) !== "up") last = i + 1; });
@@ -3842,7 +3851,7 @@ clock();setInterval(clock,1000);
       var x1 = xs(1) / 2, lead = "M0 " + ys(0) + " C" + x1 + " " + ys(0) + " " + x1 + " " + ys(1) + " " + xs(1) + " " + ys(1);
       var d = lead; for (j = 2; j <= T; j++) d += seg(j - 1, j);
       var prog = ""; if (reach >= 1) { prog = lead; for (j = 2; j <= reach; j++) prog += seg(j - 1, j); }
-      var h = '<svg width="' + W + '" height="74" viewBox="0 0 ' + W + ' 74" class="' + (an ? "anim" : "") + '" role="img" aria-label="Challenge path"><path class="stem" d="' + d + '"/>'
+      var h = '<svg width="' + W + '" height="96" viewBox="0 0 ' + W + ' 96" class="' + (an ? "anim" : "") + '" role="img" aria-label="Challenge path"><path class="stem" d="' + d + '"/>'
         + (prog ? '<path class="stem2" pathLength="1" d="' + prog + '"/><path class="stem3" pathLength="1" d="' + prog + '"/>' : "");
       all.forEach(function (g, i) {
         var k = i + 1, s0 = st(g, now), live = isLive(g, now), c = s0 === "ok" ? "ok" : s0 === "fail" ? "bad" : live ? "cur" : "lock";
