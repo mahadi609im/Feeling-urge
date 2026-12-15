@@ -1408,22 +1408,20 @@ main:has(section[data-p="goals"]:not([hidden])) > p.tiny{display:none}
 .cpath .nd.ok:not(.ms) .lv{fill:url(#gOk)}
 .cpath .nd.sel .zm{transform:scale(1.1)}
 .cpath .nd.sel .lv{stroke:none}
-/* challenge path: the same wave as the mission path, a numbered flag on every step */
+/* challenge path: the same wave, spacing and vine as the mission path. Every step is a flag, its number sits in the middle of the flag. */
 .cpath .pop{transform-box:fill-box;transform-origin:50% 100%}
+.cpath .ph{fill:#3b82f6;opacity:.35}
 .nf{cursor:pointer;-webkit-tap-highlight-color:transparent}.nf:focus{outline:0}
 .nf .zm{transform-box:fill-box;transform-origin:50% 100%;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
-.cpath{padding:4px 0 2px}.cpath .stem{stroke-width:3}.cpath .stem2{stroke-width:3}.cpath .stem3{display:none}
-.nf .fw{transform-box:fill-box;transform-origin:0 50%;animation:fwave 2.6s ease-in-out infinite}@keyframes fwave{0%,100%{transform:skewY(0) scaleX(1)}30%{transform:skewY(-5deg) scaleX(.92)}65%{transform:skewY(4deg) scaleX(.96)}}
-.nf .npo{fill:#2a3344}.nf .ndt{fill:#3b82f6}.cpath .ph{fill:#3b82f6;opacity:.35}
+.nf.sel .zm{transform:scale(1.12)}.nf.sel .ndt{stroke:var(--ink);stroke-width:2}
+.nf .npo{fill:#2a3344}.nf .ndt{fill:#6b7690}
 .nf .nfl{fill:var(--lkf);stroke:var(--lkf);stroke-width:2;stroke-linejoin:round}
-.nf .nnt{font:800 10px system-ui;fill:var(--mute);text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.nf.ok .npo{fill:#065f46}.nf.ok .nfl{fill:url(#gOk);stroke:url(#gOk)}
-.nf.bad .npo{fill:#7f1d1d}.nf.bad .nfl{fill:url(#gBad);stroke:url(#gBad)}
-.nf.cur .npo{fill:#1d4ed8}.nf.cur .nfl{fill:url(#gCur);stroke:url(#gCur)}
+.nf .nnt{font:800 11px system-ui;fill:var(--mute);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.nf.ok .npo{fill:#065f46}.nf.ok .ndt{fill:#34d399}.nf.ok .nfl{fill:url(#gOk);stroke:url(#gOk)}
+.nf.bad .npo{fill:#7f1d1d}.nf.bad .ndt{fill:#f87171}.nf.bad .nfl{fill:url(#gBad);stroke:url(#gBad)}
+.nf.cur .npo{fill:#1d4ed8}.nf.cur .ndt{fill:#3b82f6}.nf.cur .nfl{fill:url(#gCur);stroke:url(#gCur)}
 .nf.ok .nnt,.nf.bad .nnt,.nf.cur .nnt{fill:#fff}
-.nf .nph{fill:none;stroke:#6b7690;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:halo 1.8s ease-out infinite}
-.nf.ok .nph{stroke:#34d399}.nf.bad .nph{stroke:#f87171}.nf.cur .nph{stroke:#3b82f6}
-@media (prefers-reduced-motion:reduce){.nf .nph,.nf .fw{animation:none}}
+.nf .nph{fill:none;stroke:#3b82f6;stroke-width:2;opacity:.5}
 /* challenge timer: a winding trail, the flag at the end stays grey until the time is over */
 .ctrk{height:auto;margin:14px 0 2px}.ctrk svg{display:block;width:100%;height:auto;overflow:visible}
 .ctrk .tb,.ctrk .tp{fill:none;stroke-width:3;stroke-linecap:round}
@@ -1458,6 +1456,17 @@ main:has(section[data-p="goals"]:not([hidden])) > p.tiny{display:none}
 .cgn .agbd .cgh{text-align:center;font-size:12.5px}
 .cgn .agbd .ged{justify-self:center;padding:2px 10px}
 .cgn .ctrk{margin:0!important}
+/* flag timeline: the dot under each flag takes the theme colour of the line it sits on */
+.nf .ndt,.nf.ok .ndt,.nf.bad .ndt,.nf.cur .ndt{fill:var(--em)}
+.cpath .ph{fill:var(--em)}
+.nf .nph{stroke:var(--em)}
+/* coming up: no big box, each challenge is its own row */
+.cgq{margin:20px 0 6px}
+.cgq h2{display:flex;align-items:center;margin:0 2px 10px;font-size:17px}
+.cgq .agr{margin:0 0 8px;padding:12px 14px;border:1px solid var(--line);border-radius:16px 5px 16px 5px;background:none}
+.cgq .agr:last-child{margin-bottom:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cgq .agr::after{content:"\203a";flex:none;font-size:22px;line-height:1;color:var(--mute)}
+.cgq .agr:active{background:rgba(var(--emr),.06)}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -3799,23 +3808,22 @@ clock();setInterval(clock,1000);
     function icon(s) { return s === "ok" ? I.ok : s === "fail" ? I.x : ""; }
 
     function timeline(all, cur, now) {
-      var n = all.length, T = Math.max(7, n + 2), STEP = 56, X0 = 30, MY = 42, AM = 8, W = X0 * 2 + (T - 1) * STEP, an = !timeline.d, j;
+      var n = all.length, T = Math.max(7, n + 2), STEP = 52, X0 = 30, MY = 48, AM = 7, W = X0 * 2 + (T - 1) * STEP, an = !timeline.d, j;
       var xs = function (k) { return X0 + (k - 1) * STEP; }, ys = function (k) { return MY + (k % 2 ? -AM : AM); };
       var seg = function (p, q) { var xm = (xs(p) + xs(q)) / 2; return " C" + xm + " " + ys(p) + " " + xm + " " + ys(q) + " " + xs(q) + " " + ys(q); };
       var last = 0; all.forEach(function (g, i) { if (st(g, now) !== "up") last = i + 1; });
       var reach = Math.min(n, last + 1), ci = all.indexOf(cur) + 1;
-      var d = "M" + xs(0) + " " + ys(0); for (j = 1; j <= T + 1; j++) d += seg(j - 1, j);
-      var prog = ""; if (reach >= 1) { prog = "M" + xs(0) + " " + ys(0); for (j = 1; j <= reach; j++) prog += seg(j - 1, j); }
-      var h = '<svg width="' + W + '" height="68" viewBox="0 0 ' + W + ' 68" class="' + (an ? "anim" : "") + '" role="img" aria-label="Challenge path"><path class="stem" d="' + d + '"/>'
+      var d = "M" + xs(1) + " " + ys(1); for (j = 2; j <= T; j++) d += seg(j - 1, j);
+      var prog = ""; if (reach >= 2) { prog = "M" + xs(1) + " " + ys(1); for (j = 2; j <= reach; j++) prog += seg(j - 1, j); }
+      var h = '<svg width="' + W + '" height="74" viewBox="0 0 ' + W + ' 74" class="' + (an ? "anim" : "") + '" role="img" aria-label="Challenge path"><path class="stem" d="' + d + '"/>'
         + (prog ? '<path class="stem2" pathLength="1" d="' + prog + '"/><path class="stem3" pathLength="1" d="' + prog + '"/>' : "");
-      var FT = 8;   /* every flag hangs from the same height, only the pole length follows the wave */
       all.forEach(function (g, i) {
-        var k = i + 1, s0 = st(g, now), live = isLive(g, now), L2 = ys(k) - FT, y0 = -L2;
-        var c = s0 === "ok" ? "ok" : s0 === "fail" ? "bad" : live ? "cur" : "lock";
+        var k = i + 1, s0 = st(g, now), live = isLive(g, now), c = s0 === "ok" ? "ok" : s0 === "fail" ? "bad" : live ? "cur" : "lock";
         h += '<g class="nf ' + c + (g.id === cur.id ? " sel" : "") + '" data-s="' + g.id + '" role="button" aria-label="Challenge ' + k + ", " + LAB[s0] + '" transform="translate(' + xs(k) + " " + ys(k) + ')">'
-          + '<g class="pop" style="animation-delay:' + (an ? Math.round(k / Math.max(1, reach) * 1300) : 0) + 'ms"><g class="zm"><rect x="-17" y="' + (y0 - 4) + '" width="44" height="' + (L2 + 12) + '" fill="transparent"/>'
-          + (g.id === cur.id ? '<circle class="nph" r="5"/>' : "") + '<circle class="ndt" r="3.500"/><rect class="npo" x="-1" y="' + y0 + '" width="2" height="' + L2 + '" rx="1"/>'
-          + '<g class="fw" style="animation-delay:-' + ((k * 0.7) % 2.6).toFixed(1) + 's"><path class="nfl" d="M1 ' + y0 + "H25L20.500 " + (y0 + 7.5) + "L25 " + (y0 + 15) + 'H1Z"/><text class="nnt" x="12" y="' + (y0 + 7.800) + '">' + k + "</text></g></g></g></g>";
+          + '<g class="pop" style="animation-delay:' + (an ? Math.round(k / Math.max(1, reach) * 1300) : 0) + 'ms"><g class="zm"><rect x="-18" y="-40" width="50" height="48" fill="transparent"/>'
+          + (live ? '<circle class="nph" r="7.500"/>' : "") + '<rect class="npo" x="-1" y="-36" width="2" height="36" rx="1"/><circle class="ndt" r="3.500"/>'
+          + '<path class="nfl" d="M1 -36H29L24 -27L29 -18H1Z"/><text class="nnt" x="13" y="-26.500">' + k + "</text></g>"
+          + "</g></g>";
       });
       for (j = n + 1; j <= T; j++) h += '<circle class="ndt ph" cx="' + xs(j) + '" cy="' + ys(j) + '" r="3.500"/>';
       timeline.d = 1;
@@ -3863,7 +3871,7 @@ clock();setInterval(clock,1000);
         var ttl = c0 === "ok" ? "Completed" : c0 === "fail" ? "Failed" : isLive(cur, now) ? "Happening now" : "Up next";
         h += '<div class="card cgn"><h2>' + ttl + "</h2>" + hero(cur, all, now) + "</div>";
       }
-      if (ups.length) h += '<div class="card cgq"><h2>Coming up <small>' + ups.length + "</small></h2>" + ups.map(function (g) { return listRow(g, all.indexOf(g), cur, now, 1); }).join("") + "</div>";
+      if (ups.length) h += '<div class="cgq"><h2>Coming up <small>' + ups.length + "</small></h2>" + ups.map(function (g) { return listRow(g, all.indexOf(g), cur, now, 1); }).join("") + "</div>";
       return h;
     }
 
