@@ -1468,14 +1468,14 @@ main:has(section[data-p="goals"]:not([hidden])) > p.tiny{display:none}
 .cgq .agr::after{content:"\203a";flex:none;font-size:22px;line-height:1;color:var(--mute)}
 .cgq .agr:active{background:rgba(var(--emr),.06)}
 /* coming up: minimal rows */
-.cgq .agr.up2{display:flex;align-items:baseline;gap:12px;margin:0;padding:12px 0;border:0;border-top:1px solid rgba(255,255,255,.06);border-radius:0;background:none}
-.cgq .agr.up2:last-child{margin:0;padding:12px 0 2px;border-bottom:0}
+.cgq .agr.up2{box-sizing:border-box;max-width:100%;display:flex;align-items:baseline;gap:12px;margin:0;padding:12px 10px;border:0;border-top:1px solid rgba(255,255,255,.06);border-radius:0;background:none}
+.cgq .agr.up2:last-child{margin:0;padding:12px 10px;border-bottom:0}
 .cgq .agr.up2::after{content:none}
 .cgq .up2 .agq{flex:none;width:18px;height:auto;background:none;border-radius:0;color:var(--mute);font:500 14px system-ui;display:inline;text-align:left}
 .cgq .up2 .u1{flex:1;min-width:0}
 .cgq .up2 .u1 b{display:block;font-size:16px;font-weight:600;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
 .cgq .up2 .u1 small{display:block;margin-top:3px;font-size:13px;color:var(--mute)}
-.cgq .agr.up2.on{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:12px;border-top-color:transparent;background:linear-gradient(90deg,rgba(var(--emr),.14),rgba(var(--emr),.03))}
+.cgq .agr.up2.on{margin:0;border-radius:12px;border-top-color:transparent;background:linear-gradient(90deg,rgba(var(--emr),.14),rgba(var(--emr),.03))}
 .cgq .agr.up2.on + .up2{border-top-color:transparent}
 .cgq .up2.on .agq{color:var(--em)}
 /* top card header matches the list rows */
@@ -1490,7 +1490,7 @@ main:has(section[data-p="goals"]:not([hidden])) > p.tiny{display:none}
 .cgtl .cgs{margin:4px 18px 0;padding-top:10px;justify-content:center;gap:28px}
 .cgtl .cgs b{font-size:16px}
 .cgtl .cgs span{gap:6px}
-.cgq{margin:16px 0 16px}
+.cgq{margin:0 0 16px}
 .cgq h2{margin:0 2px 4px}
 
 /* empty state: centred in the free space, History sits at the bottom with a gap */
@@ -1501,6 +1501,51 @@ section[data-p="goals"]:has(.cge){min-height:calc(100vh - 260px);min-height:calc
 section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column}
 #gbx .cge{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 10px;margin-bottom:18px}
 #gbx .cge .go{margin-top:6px}
+
+/* active challenge card: a themed background */
+.card.cgn{--cgc:var(--emr);position:relative;overflow:hidden;border:1px solid transparent;background:
+ radial-gradient(120% 80% at 0% 0%,rgba(var(--cgc),.34),transparent 62%) padding-box,
+ radial-gradient(90% 70% at 100% 100%,rgba(var(--cgc),.20),transparent 66%) padding-box,
+ linear-gradient(160deg,rgba(var(--cgc),.12),rgba(var(--cgc),.02)) padding-box,
+ linear-gradient(var(--card),var(--card)) padding-box,
+ linear-gradient(145deg,rgba(var(--cgc),.85),rgba(var(--cgc),.18) 55%,rgba(var(--cgc),.5)) border-box;
+ box-shadow:0 16px 36px -20px rgba(var(--cgc),.65)}
+.card.cgn.ok{--cgc:16,185,129}.card.cgn.fail{--cgc:239,68,68}
+.card.cgn::before{content:"";position:absolute;right:-18px;top:-18px;width:180px;height:180px;pointer-events:none;background:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.7px) 0 0/14px 14px;-webkit-mask-image:radial-gradient(circle at 68% 32%,#000,transparent 68%);mask-image:radial-gradient(circle at 68% 32%,#000,transparent 68%)}
+.card.cgn>*{position:relative;z-index:1}
+.cgn .agbd .agk:not(.live) .cgd i,.cgn .agbd .agk .cgd.st b{background:rgba(7,11,17,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.cgn .ctrk .tb{stroke:rgba(255,255,255,.18)}
+.cgn .ctrk:not(.ok):not(.fail) .tf circle,.cgn .ctrk:not(.ok):not(.fail) .tf rect{fill:rgba(255,255,255,.7)}
+.cgn .ctrk:not(.ok):not(.fail) .tf path{fill:#fff;stroke:#fff}
+.cgn .agc .ghold:not(:disabled){background:rgba(var(--emr),.2);border-color:rgba(var(--emr),.6)}
+
+/* challenge page: small caps labels for the sections, and every number in a minimal leaf box */
+.cgsh,.cgq>h2{justify-content:flex-start;gap:8px;font:800 11px system-ui;letter-spacing:1.4px;text-transform:uppercase;color:var(--em)}
+.cgsh{margin:0 2px 12px;gap:8px}
+.cgsh::before{content:"";flex:none;width:9px;height:9px;border-radius:35% 12% 35% 12%;background:currentColor}
+.cgsh.ok{color:var(--ok,#10b981)}.cgsh.fail{color:var(--red)}
+.cgq>h2::before{content:"";flex:none;width:9px;height:9px;border-radius:35% 12% 35% 12%;background:var(--mute);opacity:.7}
+.cgq>h2{margin:0 2px 12px}
+.cgq>h2 small,.cgy summary small{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:4px;border-radius:35% 12% 35% 12%;background:rgba(var(--emr),.14);color:var(--em);font:700 12px system-ui;letter-spacing:0}
+.cgn .agc .agq,.cgq .up2 .agq{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:35% 12% 35% 12%;background:rgba(var(--emr),.14);color:var(--em);font:700 12px system-ui;text-align:center}
+.cgq .up2 .agq{background:rgba(255,255,255,.06);color:var(--mute)}
+.cgq .up2.on .agq{background:rgba(var(--emr),.2);color:var(--em)}
+/* challenges: quieter selected card + big faint number, centred list numbers */
+.card.cgn{border:1px solid rgba(var(--cgc),.28);background:linear-gradient(160deg,rgba(var(--cgc),.07),rgba(var(--cgc),.015)),var(--card);box-shadow:none}
+.card.cgn::before{content:attr(data-n);right:14px;top:auto;bottom:-22px;left:auto;width:auto;height:auto;background:none;-webkit-mask-image:none;mask-image:none;font:800 128px/1 system-ui;letter-spacing:-4px;color:rgba(var(--cgc),.12)}
+.cgq .agr.up2{align-items:center}
+.card.cgn::before{display:none}
+.cgq .agr.up2{position:relative;overflow:hidden}
+.cgq .agr.up2::after{content:attr(data-n);position:absolute;right:10px;top:50%;transform:translateY(-50%);font:700 34px/1 system-ui;letter-spacing:0;color:transparent;-webkit-text-stroke:1px rgba(var(--emr),.28);pointer-events:none}
+.cgq .up2 .u1{position:relative;z-index:1;padding-right:46px}
+.cgq .up2 .agq{display:none}
+.card.cgn{margin-bottom:36px}
+.cgy summary small{margin:0 auto 0 8px}
+.cgq .uo{display:flex;align-items:center;gap:6px;width:fit-content;margin-top:8px;padding:3px 10px 3px 8px;border-radius:9px 3px 9px 3px;font:600 12px system-ui;color:var(--em)}
+.cgq .uo i{font-style:normal}.cgq .uo svg{flex:none}
+.cgq .uo.wt{border:1px dashed rgba(var(--emr),.5)}
+.cgq .uo.lv{border:1px solid transparent;background:rgba(var(--emr),.16)}
+.cgq .uo .ud{flex:none;width:6px;height:6px;border-radius:50%;background:var(--em);box-shadow:0 0 0 3px rgba(var(--emr),.25)}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -3835,7 +3880,7 @@ clock();setInterval(clock,1000);
     }
     var cs = function (d) { return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
     var CI = { ok: cs('<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>'), bad: cs('<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>'), pc: cs('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12h.01"/>'), fl: cs('<path d="M8.500 14.500A2.500 2.500 0 0011 12c0-1.400-.5-2-1-3-1.100-2.100-.2-4.100 2-6 .5 2.500 2 4.900 4 6.500 2 1.600 3 3.500 3 5.500a7 7 0 11-14 0c0-1.200.4-2.300 1-3a2.500 2.500 0 002.500 2.500z"/>') };
-    var SEL = "", COLL = false, PICK = "", HO = false;
+    var SEL = "", COLL = false, PICK = "", HO = false, LASTLIVE = "";
 
     function holdBtn(a, g, text) { return '<button type="button" class="ghold" data-a="' + a + '" data-g="' + g.id + '"><span>' + text + "</span></button>"; }
     function stat(n, l) { return "<span><b>" + n + "</b><u>" + l + "</u></span>"; }
@@ -3887,8 +3932,7 @@ clock();setInterval(clock,1000);
       else if (live) act = holdBtn("dn", g, "Hold to mark done");
       else act = '<button type="button" class="ghold" disabled><span>Opens at ' + tf(g.s) + ", " + dsh(g.s) + "</span></button>";
       var foot = "";
-      if (s === "up" && wait) foot = '<button type="button" class="ged" data-a="ed" data-g="' + g.id + '">Edit challenge</button>';
-      else if (live) foot = '<p class="cgh">Locked while it is running. Finish it before the time ends.</p>';
+      if (s === "up") foot = '<button type="button" class="ged" data-a="ed" data-g="' + g.id + '">Edit challenge</button>';
       else foot = '<button type="button" class="ged" data-a="rm" data-g="' + g.id + '">Remove from history</button>';
       var when = dsh(g.s) + " · " + tf(g.s) + " \u2192 " + tf(g.e) + (dsh(g.s) === dsh(g.e) ? "" : ", " + dsh(g.e));
       return '<div class="agc ' + s + '"><div class="agr agh"><i class="agq">' + n + '</i><span class="agy"><b>' + esc(g.t) + "</b><small>" + when + '</small></span></div><div class="agbd">' + (g.why ? '<div class="agw">' + esc(g.why) + "</div>" : "")
@@ -3897,20 +3941,23 @@ clock();setInterval(clock,1000);
         + act + foot + "</div></div>";
     }
 
+    var LOCK = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+    function opensIn(ms) { var m = Math.max(1, Math.ceil(ms / 6e4)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60); m = m % 60; return "Opens in " + (d ? d + "d " + h + "h" : h ? h + "h " + m + "m" : m + "m"); }
     function listRow(g, i, cur, now, plain) {
       if (plain) {
         var one = dsh(g.s) === dsh(g.e);
-        return '<button type="button" class="agr up2' + (g === cur ? " on" : "") + '" data-s="' + g.id + '"><i class="agq">' + (i + 1) + '</i><span class="u1"><b>' + esc(g.t) + "</b><small>" + dsh(g.s) + " · " + tf(g.s) + " \u2192 " + tf(g.e) + (one ? "" : ", " + dsh(g.e)) + "</small></span></button>";
+        var uo = g.s > now ? '<span class="uo wt" data-o="' + g.s + '">' + LOCK + "<i>" + opensIn(g.s - now) + "</i></span>" : '<span class="uo lv"><i class="ud"></i><i>Open now</i></span>';
+        return '<button type="button" class="agr up2' + (g === cur ? " on" : "") + '" data-n="' + (i + 1) + '" data-s="' + g.id + '"><i class="agq">' + (i + 1) + '</i><span class="u1"><b>' + esc(g.t) + "</b><small>" + dsh(g.s) + " · " + tf(g.s) + " \u2192 " + tf(g.e) + (one ? "" : ", " + dsh(g.e)) + "</small>" + uo + "</span></button>";
       }
       var sx = dsh(g.s) + " · " + tf(g.s) + " to " + tf(g.e) + (dsh(g.s) === dsh(g.e) ? "" : ", " + dsh(g.e));
       return '<button type="button" class="agr" data-s="' + g.id + '"><i class="agq">' + (i + 1) + '</i><span class="agy"><b>' + esc(g.t) + "</b><small>" + sx + (plain ? "" : ' · <em class="' + st(g, now) + '">' + LAB[st(g, now)] + "</em>") + "</small></span></button>";
     }
 
     function agenda(all, cur, now) {
-      var h = "", ups = all.filter(function (g) { return st(g, now) === "up"; }), c0 = st(cur, now), show = c0 === "up" || PICK === cur.id;
+      var h = "", ups = all.filter(function (g) { return st(g, now) === "up"; }), c0 = st(cur, now), show = isLive(cur, now) || PICK === cur.id;
       if (show) {
         var ttl = c0 === "ok" ? "Completed" : c0 === "fail" ? "Failed" : isLive(cur, now) ? "Happening now" : "Up next";
-        h += '<div class="card cgn"><h2>' + ttl + "</h2>" + hero(cur, all, now) + "</div>";
+        h += '<h2 class="cgsh ' + c0 + '">' + ttl + '</h2><div class="card cgn ' + c0 + '" data-n="' + (all.indexOf(cur) + 1) + '">' + hero(cur, all, now) + "</div>";
       }
       if (ups.length) h += '<div class="cgq"><h2>Coming up <small>' + ups.length + "</small></h2>" + ups.map(function (g) { return listRow(g, all.indexOf(g), cur, now, 1); }).join("") + "</div>";
       return h;
@@ -3936,7 +3983,12 @@ clock();setInterval(clock,1000);
       sortAll();
       var h = "";
       if (all.length) {
-        var cur = find(SEL); if (!cur || (st(cur, now) !== "up" && PICK !== SEL)) cur = nearest(all, now); SEL = cur.id;
+        var cur = find(SEL); if (!cur || (st(cur, now) !== "up" && PICK !== SEL)) cur = nearest(all, now);
+        var lv = all.filter(function (g) { return isLive(g, now); })[0];
+        if (!lv) LASTLIVE = "";
+        else if (LASTLIVE !== lv.id) { LASTLIVE = lv.id; cur = lv; PICK = ""; }
+        else if (!isLive(cur, now) && st(cur, now) === "up" && PICK !== cur.id) cur = lv;
+        SEL = cur.id;
         var ups = all.filter(function (g) { return st(g, now) === "up"; }), past = all.filter(function (g) { return st(g, now) !== "up"; });
         var okn = past.filter(function (g) { return st(g, now) === "ok"; }).length, fln = past.length - okn;
         var run = 0; for (var q = past.length - 1; q >= 0 && st(past[q], now) === "ok"; q--) run++;
@@ -3960,7 +4012,10 @@ clock();setInterval(clock,1000);
     /* the timer and the walking figure move every second without redrawing the page */
     setInterval(function () {
       var sec = document.querySelector('section[data-p="goals"]'), b = $("cgbig");
-      if (!D || !sec || sec.hidden || !b || !b.dataset.m) return;
+      if (!D || !sec || sec.hidden) return;
+      var os = sec.querySelectorAll(".uo[data-o]"), n0 = Date.now(), q;
+      for (q = 0; q < os.length; q++) { var ts = +os[q].dataset.o; if (n0 >= ts) { drawGoals(); return; } os[q].lastChild.textContent = opensIn(ts - n0); }
+      if (!b || !b.dataset.m) return;
       var s = +b.dataset.t0, e = +b.dataset.t1, now = Date.now();
       if (b.dataset.m === "wait") { if (now >= s) { drawGoals(); return; } b.innerHTML = tiles(s - now); }
       else { if (now > e) { drawGoals(); return; } b.innerHTML = tiles(e - now); var t = $("cgtrk"); if (t) { t.style.setProperty("--p", Math.max(0, Math.min(1, (now - s) / (e - s))).toFixed(4)); walk(); } }
@@ -4000,7 +4055,7 @@ clock();setInterval(clock,1000);
 
     /* ----- add / edit form ----- */
     function openForm(id, pre) {
-      var g = id ? find(id) : null; if (g && g.s <= Date.now()) return;   /* a started challenge cannot be changed */
+      var g = id ? find(id) : null; if (g && g.res) return;   /* a finished challenge cannot be changed */
       var now = Date.now(), s0 = Math.ceil((now + MIN) / (30 * MIN)) * 30 * MIN, v = g || pre || { t: "", why: "", s: s0, e: s0 + 36e5 };
       modal('<div class="gfm"><div class="gfh"><h3>' + (g ? "Edit challenge" : "New challenge") + '</h3><button type="button" class="gx" id="gcn" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
         + '<label for="gt">Your challenge</label><input id="gt" class="in" maxlength="60" value="' + esc(v.t || "") + '" placeholder="Example: Wake up for Fajr and pray in the masjid">'
@@ -4018,10 +4073,13 @@ clock();setInterval(clock,1000);
         var t = $("gt").value.trim(); if (!t) return bad("Write what you will do.");
         var s = new Date($("gs").value).getTime(), e = new Date($("ge").value).getTime(), n2 = Date.now();
         if (!isFinite(s) || !isFinite(e)) return bad("Choose both the start and the end time.");
-        if (s < n2 - MIN) return bad("The start time cannot be in the past.");
+        var keep = g && g.s <= n2 && dl(s) === dl(g.s);   /* a running challenge keeps the start it already has */
+        if (keep) s = g.s;
+        else if (s < n2 - MIN) return bad("The start time cannot be in the past.");
         if (e <= s) return bad("The end time must be after the start time.");
+        if (e <= n2) return bad("The end time must be in the future.");
         if (e - s > 31 * DAYMS) return bad("A challenge can be at most 31 days long.");
-        if (s < n2) s = n2;
+        if (!keep && s < n2) s = n2;
         var o = { t: t.slice(0, 60), why: $("gw").value.trim().slice(0, 200), s: s, e: e };
         if (g) { Object.keys(o).forEach(function (x) { g[x] = o[x]; }); }
         else {
