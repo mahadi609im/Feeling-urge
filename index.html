@@ -1499,8 +1499,17 @@ main:has(section[data-p="goals"]:not([hidden])) > p.tiny{display:none}
 .cgtl .cgs{margin-top:8px;padding-top:12px}
 section[data-p="goals"]:has(.cge){min-height:calc(100vh - 260px);min-height:calc(100dvh - 260px);display:flex;flex-direction:column}
 section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column}
-#gbx .cge{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 10px;margin-bottom:18px}
-#gbx .cge .go{margin-top:6px}
+#gbx .cge{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 0 20px;margin-bottom:18px}
+#gbx .cge .go{width:100%;max-width:320px;margin-top:0;padding:0 30px;border-radius:18px 4px 18px 4px}
+.cge .cgei{position:relative;width:150px;height:90px;margin-bottom:22px}
+.cge .cgei::before{content:"";position:absolute;inset:-26px -44px;background:radial-gradient(closest-side,rgba(var(--emr),.16),transparent)}
+.cge .cgei svg{position:relative;display:block}
+.cge b{font-size:20px;letter-spacing:-.2px}
+.cge p{max-width:none;margin:8px 0 22px;padding:0 10px;line-height:1.65}
+.cge .cgeq{width:100%;margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.cge .cgeq .fi{display:grid;gap:8px;text-align:left}
+.cge .cgeq .chip{display:block;width:100%;margin:0;padding:12px 16px;text-align:left;font-size:14px;border-radius:14px 4px 14px 4px}
+.cge .cgeq span{display:block;margin-bottom:12px;font:800 11px system-ui;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute)}
 
 /* active challenge card: a themed background */
 .card.cgn{--cgc:var(--emr);position:relative;overflow:hidden;border:1px solid transparent;background:
@@ -3931,6 +3940,15 @@ clock();setInterval(clock,1000);
       return '<div class="path cpath" id="ctl" data-x="' + xs(ci) + '" style="margin-bottom:6px">' + h + "</svg></div>";
     }
 
+    function fitEmpty() {
+      var sc = document.querySelector('section[data-p="goals"]'), nv = $("bn");
+      if (!sc) return;
+      sc.style.minHeight = "";
+      if (!sc.querySelector(".cge") || !nv) return;
+      var hh = nv.getBoundingClientRect().top - sc.getBoundingClientRect().top - (document.scrollingElement || document.documentElement).scrollTop - 16;
+      if (hh > 240) sc.style.minHeight = hh + "px";
+    }
+    window.addEventListener("resize", fitEmpty);
     function walk() {
       var t = $("cgtrk"); if (!t) return;
       var pa = t.querySelector(".tp"), dot = t.querySelector(".tw"); if (!pa || !dot) return;
@@ -4014,7 +4032,10 @@ clock();setInterval(clock,1000);
         h += '<div class="card cgtl"><h2>Your challenges <button type="button" class="gaddb" aria-label="New challenge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h2>' + timeline(all, cur, now);
         h += '<div class="cgs"><span class="ok" title="Complete" aria-label="Complete">' + CI.ok + "<b>" + okn + '</b></span><span class="bad" title="Failed" aria-label="Failed">' + CI.bad + "<b>" + fln + '</b></span><span class="fl" title="Streak" aria-label="Streak">' + CI.fl + "<b>" + run + "</b></span></div></div>";
         var ag = agenda(all, cur, now);
-        h += ag.length ? ag : '<div class="cge"><b>' + (ups.length ? "" : "You are all caught up") + "</b><p>" + (ups.length ? "" : "No challenge is waiting. Make a new promise when you are ready.") + '</p><button type="button" class="go" id="gnew2">New challenge</button></div>';
+        var CGE_IMG = '<svg viewBox="0 0 150 90" width="150" height="90" fill="none" aria-hidden="true"><path d="M4 62C26 40 46 40 64 58S104 78 146 46" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" opacity=".55"/><rect x="63" y="20" width="2.4" height="38" rx="1.2" fill="#1fa971"/><path d="M65.4 20H100L92 32L100 44H65.4Z" fill="#1fa971"/><path d="M72 32l5 5 9-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="58" r="4.5" fill="#fff" stroke="#3b82f6" stroke-width="2.5"/></svg>';
+        h += ag.length ? ag : '<div class="cge"><div class="cgei">' + CGE_IMG + "</div><b>You are all caught up</b><p>No challenge is waiting. Make a new promise when you are ready.</p>"
+          + '<button type="button" class="go" id="gnew2">New challenge</button>'
+          + '<div class="cgeq"><span>Quick start</span><div class="fi">' + EX().slice(0, 4).map(function (e, i) { return '<button type="button" class="chip" data-ex="' + i + '">' + esc(e.t) + "</button>"; }).join("") + "</div></div></div>";
         if (past.length) h += '<details class="card cgy"' + (HO ? " open" : "") + '><summary>History <small>' + past.length + '</small></summary>' + past.slice().reverse().map(function (g) { return listRow(g, all.indexOf(g), cur, now); }).join("") + "</details>";
       } else {
         h += '<div class="emp"><b>No challenges yet</b><p>Make a promise to your nafs: do one thing inside one time window. When the time is over, it is either Complete or Failed.</p>'
@@ -4022,6 +4043,7 @@ clock();setInterval(clock,1000);
           + '<button type="button" class="go" id="gnew2" style="margin-top:10px">Start a challenge</button></div>';
       }
       box.innerHTML = h;
+      fitEmpty();
       var pth = box.querySelector(".cpath"); if (pth) pth.scrollLeft = +pth.dataset.x > pth.clientWidth - 50 ? +pth.dataset.x - pth.clientWidth / 2 : 0;
       wireHold();
       walk();
