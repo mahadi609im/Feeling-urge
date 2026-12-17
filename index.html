@@ -1540,6 +1540,18 @@ section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column
 .cgq .up2 .u1{position:relative;z-index:1;padding-right:46px}
 .cgq .up2 .agq{display:none}
 .card.cgn{margin-bottom:36px}
+.card.cgtl{margin-bottom:34px}
+/* Journal tree: "View Day tasks" is a solid button */
+.td .vm{--bc:var(--em);position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin-top:16px;padding:0 8px 0 10px;border:0;border-radius:16px 5px 16px 5px;background:var(--bc);color:#06120d;font:800 14.5px system-ui;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.28);-webkit-tap-highlight-color:transparent;transition:transform .12s,filter .12s}
+.td .vm:active{transform:scale(.98);filter:brightness(.92)}
+.td.good .vm{--bc:var(--ok,#10b981)}.td.small .vm{--bc:var(--or,#f59e0b)}.td.slip .vm{--bc:var(--red,#ef4444);color:#fff}
+.td.none .vm{--bc:var(--dark,#1f2633);color:#9aa5b5;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.td .vm .vi{display:grid;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.16);color:inherit}
+.td .vm .vmt{flex:1;text-align:left}
+.td .vm .va{width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.16)!important;color:inherit!important;font-size:20px}
+.cgn .ctrk:not(.ok):not(.fail) .tf circle,.cgn .ctrk:not(.ok):not(.fail) .tf rect{fill:#3a465c}
+.cgn .ctrk:not(.ok):not(.fail) .tf path{fill:#3a465c;stroke:#3a465c;stroke-width:2;stroke-linejoin:round}
+.card.cgtl{border:1px solid transparent;background:radial-gradient(90% 55% at 0 0,rgba(var(--emr),.13),transparent 70%) padding-box,radial-gradient(80% 50% at 100% 100%,rgba(var(--emr),.08),transparent 70%) padding-box,linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(145deg,rgba(var(--emr),.65),rgba(var(--emr),.16) 38%,rgba(var(--emr),.16) 62%,rgba(var(--emr),.5)) border-box}
 .cgy summary small{margin:0 auto 0 8px}
 .cgq .uo{display:flex;align-items:center;gap:6px;width:fit-content;margin-top:8px;padding:3px 10px 3px 8px;border-radius:9px 3px 9px 3px;font:600 12px system-ui;color:var(--em)}
 .cgq .uo i{font-style:normal}.cgq .uo svg{flex:none}
@@ -1734,6 +1746,10 @@ var MOOD={good:{v:[40,40,90],n:[[659.25,0],[880,.11],[1174.7,.22]],t:"sine"},
  small:{v:[60],n:[[523.25,0],[493.88,.16]],t:"triangle"},
  slip:{v:[110],n:[[392,0],[329.63,.18],[261.63,.36]],t:"sine"},
  step:{v:[250,120,250,120,250],n:[[1046.5,0],[1046.5,.3],[1046.5,.6]],t:"triangle",g:.8,bell:1},
+ cOpen:{v:[60,40,60],n:[[659.25,0],[987.8,.14]],t:"sine"},
+ cDone:{v:[40,40,40,40,140],n:[[523.25,0],[659.25,.11],[783.99,.22],[1046.5,.33]],t:"triangle",g:.12},
+ cFail:{v:[120,60,220],n:[[392,0],[311.13,.18],[233.08,.36]],t:"sine"},
+ cSoon:{v:[80,60,80],n:[[880,0],[880,.22]],t:"triangle"},
  urge:{v:[300,150,300,150,300,150,500],n:[[784,0],[987.8,.22],[1174.7,.44],[1568,.66],[1568,1.05],[1568,1.4]],t:"triangle",g:.8,bell:1}};
 /* the browser only allows sound after a tap, so the urge timer wakes the sound system when it starts */
 function wake(){var Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;try{if(!AC||AC.state==="closed")AC=new Audio();if(AC.state!=="running")AC.resume().catch(function(){})}catch(e){}}
@@ -3475,6 +3491,9 @@ clock();setInterval(clock,1000);
   /* the Feeling urge timer uses these: ask once when it starts, tell the phone when a step ends */
   window.urgeNotify = function () { return Promise.resolve(false); };
   window.urgeAsk = function () {};
+  /* the Challenges page uses its own pair: ask once when a challenge is made, tell the phone when one opens, runs low or ends */
+  window.chAsk = function () { askPermission(function () {}); };
+  window.chNotify = function (heading, body, tag, vib) { return systemNotify(heading, body, tag, vib); };
   /* a box inside the page, used only when a notification cannot be shown */
   function showInPage(tag, heading, body, info) {
     info = info || {};
@@ -4021,17 +4040,56 @@ clock();setInterval(clock,1000);
       else { if (now > e) { drawGoals(); return; } b.innerHTML = tiles(e - now); var t = $("cgtrk"); if (t) { t.style.setProperty("--p", Math.max(0, Math.min(1, (now - s) / (e - s))).toFixed(4)); walk(); } }
     }, 1000);
 
+    /* sound, vibration and a notification when a challenge opens, runs low or ends, even if another page is open */
+    var chSeen = {}, chSoon = {}, chOwner = null, chFirst = true;
+    function chToast(title, body) {
+      var host = $("xts"); if (!host) return;
+      var box = document.createElement("div"); box.className = "xtoast"; box.setAttribute("role", "alert"); box.dataset.tag = "ch";
+      box.innerHTML = '<div class="xth"><span class="xti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><div class="xtt"><b>' + esc(title) + "</b><p>" + esc(body) + '</p></div></div><div class="xacts"><button type="button" class="go xopen">Open challenges</button><button type="button" class="sec xclose">Close</button></div>';
+      [].forEach.call(host.children, function (o) { if (o.dataset.tag === "ch") o.remove(); });
+      host.appendChild(box);
+      box.querySelector(".xclose").onclick = function () { box.remove(); };
+      box.querySelector(".xopen").onclick = function () { box.remove(); try { tab("goals"); } catch (x) {} };
+      setTimeout(function () { if (box.parentNode) box.remove(); }, 12000);
+    }
+    function chEvent(kind, g, num) {
+      var T = {
+        open: ["Challenge " + num + " is open", g.t + ". Hold to mark it done before " + tf(g.e) + ".", "cOpen", [200, 100, 200]],
+        soon: ["10 minutes left", g.t + " ends at " + tf(g.e) + ".", "cSoon", [150, 80, 150, 80, 150]],
+        fail: ["Time is over", g.t + " was not marked done.", "cFail", [400, 150, 400]]
+      }[kind];
+      try { mood(T[2]); } catch (x) { buzz(T[3]); }
+      var sec = document.querySelector('section[data-p="goals"]'), onPage = sec && !sec.hidden && !document.hidden;
+      if (document.hidden) { if (window.chNotify) window.chNotify(T[0], T[1], "ch-" + g.id + kind, T[3]); }
+      else if (!onPage) chToast(T[0], T[1]);
+    }
+    setInterval(function () {
+      if (!D || !Array.isArray(D.ch)) return;
+      if (chOwner !== D) { chOwner = D; chSeen = {}; chSoon = {}; chFirst = true; }
+      var now = Date.now();
+      D.ch.forEach(function (g, i) {
+        var s0 = st(g, now), c = s0 === "up" ? (isLive(g, now) ? "live" : "wait") : s0, p = chSeen[g.id];
+        chSeen[g.id] = c;
+        if (c === "live" && g.e - g.s >= 30 * 60000 && g.e - now <= 10 * 60000 && !chSoon[g.id]) { chSoon[g.id] = 1; if (!chFirst) chEvent("soon", g, i + 1); }
+        if (chFirst || p === undefined || p === c) return;
+        if (p === "wait" && c === "live") chEvent("open", g, i + 1);
+        else if (p === "live" && c === "fail" && !g.res) chEvent("fail", g, i + 1);
+      });
+      chFirst = false;
+    }, 1000);
+
     function wireHold() {
       [].forEach.call(document.querySelectorAll("#gbx .ghold[data-a]"), function (b) {
-        var raf = 0, t0 = 0, run = false;
+        var raf = 0, t0 = 0, run = false, half = false;
         var stop = function () { run = false; cancelAnimationFrame(raf); b.style.setProperty("--p", 0); };
         var step = function (ts) {
           if (!run) return; if (!t0) t0 = ts;
           var p = Math.min(1, (ts - t0) / 700); b.style.setProperty("--p", p);
+          if (p >= 0.5 && !half) { half = true; buzz(10); }
           if (p >= 1) { run = false; buzz([18, 40, 18]); act(b.dataset.a, b.dataset.g); return; }
           raf = requestAnimationFrame(step);
         };
-        b.addEventListener("pointerdown", function () { run = true; t0 = 0; buzz(8); raf = requestAnimationFrame(step); });
+        b.addEventListener("pointerdown", function () { run = true; t0 = 0; half = false; buzz(8); try { wake(); } catch (x) {} raf = requestAnimationFrame(step); });
         ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { b.addEventListener(ev, stop); });
         b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
         b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(b.dataset.a, b.dataset.g); } });
@@ -4045,7 +4103,7 @@ clock();setInterval(clock,1000);
       }
     }
     function celebrate(g) {
-      buzz([30, 60, 30, 60, 90]);
+      try { mood("cDone"); } catch (x) { buzz([30, 60, 30, 60, 90]); }
       modal('<div class="gcel" style="--gc:var(--em);--gr:var(--emr);--mL:var(--em);--mM:rgba(var(--emr),.6)"><svg viewBox="0 0 120 120" width="112" height="112" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="rgba(var(--gr),.12)" stroke="rgba(var(--gr),.3)" stroke-width="3"/><path class="gck" d="M38 62l15 15 30-32" fill="none" stroke="var(--gc)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
         + '<h3 style="margin:14px 0 4px">Challenge complete</h3><p style="margin:0;font-weight:700">' + esc(g.t) + '</p><p style="margin:6px 0 0;color:var(--mute);font-size:14px">Done at ' + tf(g.at) + ", " + dfy(g.at) + "</p>"
         + '<textarea class="in" id="gnote" maxlength="300" rows="3" style="margin-top:16px" placeholder="What did you tell your nafs? (optional)"></textarea><button type="button" class="go" id="gok">Alhamdulillah</button></div>');
@@ -4087,7 +4145,8 @@ clock();setInterval(clock,1000);
           if (L().length >= 200) return bad("Too many challenges saved.");
           SEL = "g" + n2.toString(36); L().push({ id: SEL, t: o.t, why: o.why, s: o.s, e: o.e, res: "", at: 0, note: "", made: n2 });
         }
-        sortAll(); save(); close(); drawGoals(); buzz(12);
+        sortAll(); save(); close(); drawGoals(); buzz([12, 40, 12]);
+        if (!g) { try { wake(); window.chAsk(); } catch (x) {} }
       };
     }
 
@@ -4095,7 +4154,7 @@ clock();setInterval(clock,1000);
     var box0 = $("gbx");
     box0.addEventListener("click", function (e) {
       var t = e.target, b;
-      if ((b = t.closest("[data-s]"))) { COLL = b.dataset.c ? !COLL : false; SEL = b.dataset.s; PICK = SEL; drawGoals(); try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (x) {} return; }
+      if ((b = t.closest("[data-s]"))) { COLL = b.dataset.c ? !COLL : false; SEL = b.dataset.s; PICK = SEL; buzz(6); drawGoals(); try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (x) {} return; }
       if ((b = t.closest(".ged"))) {
         var g = find(b.dataset.g); if (!g) return;
         if (b.dataset.a === "ed") return openForm(g.id);
