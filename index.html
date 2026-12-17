@@ -1440,7 +1440,7 @@ main:has(section[data-p="goals"]:not([hidden])) > p.tiny{display:none}
 .ctrk .tf circle,.ctrk .tf rect{fill:#2f3a4e}
 .ctrk .fd,.ctrk .ff{stroke-width:1.5;stroke-linejoin:round}
 .ctrk .fd{fill:#1a2130;stroke:#1a2130}.ctrk .ff{fill:#3a4660;stroke:#3a4660}
-.ctrk .fg{fill:url(#gGl);stroke:none;pointer-events:none}
+.ctrk .fg{fill:url(#gGl);stroke:none;pointer-events:none;transform:none;position:static}
 .ctrk.wt .fg{opacity:.3}
 .ctrk.ok .tf circle,.ctrk.ok .tf rect{fill:#065f46}.ctrk.ok .fd{fill:#065f46;stroke:#065f46}.ctrk.ok .ff{fill:url(#gOk);stroke:url(#gOk)}
 .ctrk.fail .tf circle,.ctrk.fail .tf rect{fill:#7f1d1d}.ctrk.fail .fd{fill:#7f1d1d;stroke:#7f1d1d}.ctrk.fail .ff{fill:url(#gBad);stroke:url(#gBad)}
@@ -1583,6 +1583,11 @@ section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column
 .cgq .uo.wt{border:1px dashed rgba(var(--emr),.5)}
 .cgq .uo.lv{border:1px solid transparent;background:rgba(var(--emr),.16)}
 .cgq .uo .ud{flex:none;width:6px;height:6px;border-radius:50%;background:var(--em);box-shadow:0 0 0 3px rgba(var(--emr),.25)}
+.mb.lp{padding:0;background:none;border:0;box-shadow:none;overflow:visible;max-width:380px}
+.mb.lp .td{margin:0;padding:18px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.mb.lp .td.none{background:var(--card)}
+.mb.lp .td>div:first-child b{font-size:22px}
+.lf.on{outline:2px solid rgba(255,255,255,.9);outline-offset:3px}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -1847,17 +1852,24 @@ $("pgp").onclick=function(){page=Math.max(page-1,0);drawGrid()};$("pgx").onclick
 var open2=null,treeAll=false,demo=false,REAL=null,wrOpen=false;
 /* one block in the leaf details; empty facts are left out */
 function fact(type,label,lines){return lines.length?'<div class="fact '+type+'"><em>'+label+'</em>'+lines.map(function(t){return'<span>'+esc(t)+'</span>'}).join("")+'</div>':''}
-function hist(){var src=Object.assign({},D.days);for(var q=1;q<dayNo(today);q++){var qk=add(D.start,q-1);if(!src[qk])src[qk]={c:{},mood:"",wrong:[],slip:false,hard:"",note:""}}var ks=Object.keys(src).filter(function(k){var r=src[k];return dayNo(k)>=1&&k<=today&&(k<today||r.mood||r.note||r.slip)}).sort().reverse(),h="",el=$("hist");
- if(!ks.length){el.className="";el.innerHTML='<p class="tiny">Your tree is empty. Choose how a day went, and a leaf will grow here.</p>';return}
- el.className="tree";var total=ks.length;if(!treeAll)ks=ks.slice(0,10);
- ks.forEach(function(k,i){var r=src[k],mo=r.mood||(r.slip?"slip":""),op=open2===k,mm=miss().filter(function(m){return m.m==="r"&&!(r.c&&r.c[m.id])});
-  h+='<div class="tr '+(i%2?"r":"l")+'"><button class="lf '+(mo||"none")+(op?" on":"")+'" data-k="'+k+'" aria-expanded="'+op+'">Day '+dayNo(k)+'</button></div>';
-  if(op)h+='<div class="td '+(mo||"none")+'"><div style="display:flex;justify-content:space-between;gap:8px"><b>Day '+dayNo(k)+'</b><span style="color:var(--'+(mo==="good"?"ok":mo==="small"?"or":mo==="slip"?"red":"mute")+')">'+(MOODS[mo]||"No entry")+'</span></div><div class="tiny" style="text-align:left;margin:2px 0 6px">'+k+' \u00b7 '+cnt(r)+'/'+miss().length+' tasks</div>'
+var HSRC={};
+/* leaf details open in a popup; the leaf stays marked in the tree after it closes */
+function leafPop(k){var r=HSRC[k]||D.days[k]||{c:{},wrong:[]},mo=r.mood||(r.slip?"slip":""),mm=miss().filter(function(m){return m.m==="r"&&!(r.c&&r.c[m.id])});
+ var h='<div class="td '+(mo||"none")+'"><div style="display:flex;justify-content:space-between;gap:8px"><b>Day '+dayNo(k)+'</b><span style="color:var(--'+(mo==="good"?"ok":mo==="small"?"or":mo==="slip"?"red":"mute")+')">'+(MOODS[mo]||"No entry")+'</span></div><div class="tiny" style="text-align:left;margin:2px 0 6px">'+k+' \u00b7 '+cnt(r)+'/'+miss().length+' tasks</div>'
    +(k<today?fact("missed","Missed",mm.map(function(m){return m.t})):'')
    +fact("mistake","Small mistake",(r.wrong||[]).map(title))
    +fact("hardest","Hardest time",r.hard?[r.hard]:[])
    +fact("mynote","Note",r.note?[r.note]:[])
-   +'<button class="vm" data-v="'+k+'"><span class="vi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="vmt">View Day '+dayNo(k)+' tasks</span><span class="va">\u203a</span></button></div>'});
+   +'<button class="vm" data-v="'+k+'"><span class="vi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="vmt">View Day '+dayNo(k)+' tasks</span><span class="va">\u203a</span></button><button class="sec" id="lpc" style="width:100%;margin-top:8px">Close</button></div>';
+ modal(h);$("mbx").className="mb lp";
+ $("mbx").querySelector(".vm").onclick=function(){close();sel=k;tab("today");render();$("missions").scrollIntoView({behavior:"smooth"})};
+ $("lpc").onclick=close}
+function hist(){var src=Object.assign({},D.days);for(var q=1;q<dayNo(today);q++){var qk=add(D.start,q-1);if(!src[qk])src[qk]={c:{},mood:"",wrong:[],slip:false,hard:"",note:""}}var ks=Object.keys(src).filter(function(k){var r=src[k];return dayNo(k)>=1&&k<=today&&(k<today||r.mood||r.note||r.slip)}).sort().reverse(),h="",el=$("hist");
+ if(!ks.length){el.className="";el.innerHTML='<p class="tiny">Your tree is empty. Choose how a day went, and a leaf will grow here.</p>';return}
+ el.className="tree";HSRC=src;var total=ks.length;if(!treeAll)ks=ks.slice(0,10);
+ ks.forEach(function(k,i){var r=src[k],mo=r.mood||(r.slip?"slip":""),op=open2===k,mm=miss().filter(function(m){return m.m==="r"&&!(r.c&&r.c[m.id])});
+  h+='<div class="tr '+(i%2?"r":"l")+'"><button class="lf '+(mo||"none")+(op?" on":"")+'" data-k="'+k+'" aria-expanded="'+op+'">Day '+dayNo(k)+'</button></div>';
+});
  if(total>10)h+='<div class="mr"><button class="more" data-more="1">'+(treeAll?"Show less \u25b4":"Show all "+total+" days \u25be")+'</button></div>';el.innerHTML=h;drawVine()}
 /* The trunk swings away from each leaf and a curved branch reaches back to it.
    It is measured from the page, so it also fits when a leaf is open. */
@@ -1879,7 +1891,7 @@ function drawVine(){var el=$("hist"),old=el.querySelector(".vine");if(old)old.re
 if(window.ResizeObserver)new ResizeObserver(function(){drawVine()}).observe($("hist"));
 $("jp").onclick=function(e){var b=e.target.closest(".pt");if(b)insPop(+b.dataset.i)};
 $("gtip").onclick=function(e){var b=e.target.closest("#gop");if(!b)return;sel=b.getAttribute("data-k");tab("today");render();$("missions").scrollIntoView({behavior:"smooth"})};
-$("hist").onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.k){open2=open2===b.dataset.k?null:b.dataset.k;hist()}else if(b.dataset.more){treeAll=!treeAll;hist()}else if(b.dataset.v){sel=b.dataset.v;tab("today");render();$("missions").scrollIntoView({behavior:"smooth"})}};
+$("hist").onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.k){open2=b.dataset.k;hist();leafPop(open2)}else if(b.dataset.more){treeAll=!treeAll;hist()}else if(b.dataset.v){sel=b.dataset.v;tab("today");render();$("missions").scrollIntoView({behavior:"smooth"})}};
 function topN(o,n){var l=[];for(var id in o)l.push([id,o[id]]);l.sort(function(a,b){return b[1]-a[1]});return l.slice(0,n)}
 var INS=[],INX=[];function tile(color,svg,label,val,note){var i=INS.length;INS.push({c:color,s:svg,l:label,v:val,n:note});return'<button class="pt" style="--c:'+color+'" data-i="'+i+'" aria-label="'+label+'">'+svg.replace('width="16" height="16"','width="21" height="21"')+'</button>'}
 function insPop(i){var d=INS[i],x=INX[i];if(!d)return;
@@ -3936,7 +3948,7 @@ clock();setInterval(clock,1000);
     var FW0 = "M1 -36C9 -39 19 -33 29 -36L24 -27L29 -18C19 -15 9 -21 1 -18Z", FW1 = "M1 -36C9 -33 19 -39 29 -36L24 -27L29 -18C19 -21 9 -15 1 -18Z", FS = "M1 -36H29L24 -27L29 -18H1Z";
     /* a flag = darker depth layer + gradient face + white gloss on top; waves when active or running */
     function flagArt(wave, calm) {
-      var an = wave && !calm ? '<animate attributeName="d" dur="1.1s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1" values="' + FW0 + ";" + FW1 + ";" + FW0 + '"/>' : "", d = wave ? FW0 : FS;
+      var an = wave && !calm ? '<animate attributeName="d" dur="1.6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1" values="' + FW0 + ";" + FW1 + ";" + FW0 + '"/>' : "", d = wave ? FW0 : FS;
       return '<path class="nfd" transform="translate(0 2)" d="' + d + '">' + an + '</path><path class="nfl" d="' + d + '">' + an + '</path><path class="nfg" d="' + d + '">' + an + "</path>";
     }
     function timeline(all, cur, now) {
@@ -3982,9 +3994,9 @@ clock();setInterval(clock,1000);
     }
     /* the flag at the end of the trail: a wavy swallow-tail banner (depth + gradient face + gloss) */
     function heroFlag(wave) {
-      var W0 = "M1 -28C6 -31 11 -25 16 -28S21 -30 26 -28L21.5 -21.5L26 -15C21 -13 19 -17 16 -15S6 -12 1 -15Z", W1 = "M1 -28C6 -25 11 -31 16 -28S21 -26 26 -28L21.5 -21.5L26 -15C21 -17 19 -13 16 -15S6 -18 1 -15Z", calm = false;
+      var W0 = "M1 -28C4 -29 8 -26.5 11 -28S17 -29.5 21 -28L18 -23.5L21 -19C17 -17.5 14 -20.5 11 -19S4 -17.5 1 -19Z", W1 = "M1 -28C4 -27 8 -29.5 11 -28S17 -26.5 21 -28L18.8 -23.5L21 -19C17 -20.5 14 -17.5 11 -19S4 -20.5 1 -19Z", calm = false;
       try { calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { }
-      var an = wave && !calm ? '<animate attributeName="d" dur="1.6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1" values="' + W0 + ";" + W1 + ";" + W0 + '"/>' : "";
+      var an = !calm ? '<animate attributeName="d" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1" values="' + W0 + ";" + W1 + ";" + W0 + '"/>' : "";
       return '<path class="fd" transform="translate(0 2)" d="' + W0 + '">' + an + '</path><path class="ff" d="' + W0 + '">' + an + '</path><path class="fg" d="' + W0 + '">' + an + "</path>";
     }
     function hero(g, all, now) {
