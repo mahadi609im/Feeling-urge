@@ -1413,7 +1413,7 @@ main:has(section[data-p="goals"]:not([hidden])) > p.tiny{display:none}
 .cpath .ph{fill:#3b82f6;opacity:.35}
 .nf{cursor:pointer;-webkit-tap-highlight-color:transparent}.nf:focus{outline:0}
 .nf .zm{transform-box:fill-box;transform-origin:50% 100%;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
-.nf.sel .zm{transform:scale(1.12)}.nf.sel .ndt{stroke:var(--ink);stroke-width:2}
+.nf.sel .zm{transform:scale(1.12)}
 .nf .npo{fill:#2a3344}.nf .ndt{fill:#6b7690}
 .nf .nfl{fill:var(--lkf);stroke:var(--lkf);stroke-width:2;stroke-linejoin:round}
 .nf .nnt{font:800 11px system-ui;fill:var(--mute);text-anchor:middle;dominant-baseline:central;pointer-events:none}
@@ -1654,7 +1654,7 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 <nav class="bn" id="bn" aria-label="Main">
 <button aria-label="Today" data-t="today" class="on"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></i></button>
 <button aria-label="Challenges" data-t="goals"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i></button>
-<button aria-label="Learn" data-t="learn"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21.500h4"/><path d="M12 3a6 6 0 00-3.600 10.800c.7.600 1.100 1.300 1.100 2.200h5c0-.9.4-1.600 1.100-2.200A6 6 0 0012 3z"/></svg></i></button>
+<button aria-label="Learn" data-t="learn"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></i></button>
 
 <button aria-label="Progress" data-t="progress"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i></button>
 <button aria-label="Tasks" id="tasksb"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></i></button>
@@ -3937,7 +3937,7 @@ clock();setInterval(clock,1000);
         h += '<g class="nf ' + c + (g.id === cur.id ? " sel" : "") + '" data-s="' + g.id + '" role="button" aria-label="Challenge ' + k + ", " + LAB[s0] + '" transform="translate(' + xs(k) + " " + ys(k) + ')">'
           + '<g class="pop" style="animation-delay:' + (an ? Math.round(k / Math.max(1, reach) * 1300) : 0) + 'ms"><g class="zm"><rect x="-18" y="-40" width="50" height="48" fill="transparent"/>'
           + (live ? '<circle class="nph" r="7.500"/>' : "") + '<rect class="npo" x="-1" y="-36" width="2" height="36" rx="1"/><circle class="ndt" r="3.500"/>'
-          + (c === "cur" ? '<path class="nfl" d="M1 -36C9 -39 19 -33 29 -36L24 -27L29 -18C19 -15 9 -21 1 -18Z">' + (calm ? "" : '<animate attributeName="d" dur="1.1s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1" values="M1 -36C9 -39 19 -33 29 -36L24 -27L29 -18C19 -15 9 -21 1 -18Z;M1 -36C9 -33 19 -39 29 -36L24 -27L29 -18C19 -21 9 -15 1 -18Z;M1 -36C9 -39 19 -33 29 -36L24 -27L29 -18C19 -15 9 -21 1 -18Z"/>') + "</path>" : '<path class="nfl" d="M1 -36H29L24 -27L29 -18H1Z"/>')
+          + ((c === "cur" || g.id === cur.id) ? '<path class="nfl" d="M1 -36C9 -39 19 -33 29 -36L24 -27L29 -18C19 -15 9 -21 1 -18Z">' + (calm ? "" : '<animate attributeName="d" dur="1.1s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1" values="M1 -36C9 -39 19 -33 29 -36L24 -27L29 -18C19 -15 9 -21 1 -18Z;M1 -36C9 -33 19 -39 29 -36L24 -27L29 -18C19 -21 9 -15 1 -18Z;M1 -36C9 -39 19 -33 29 -36L24 -27L29 -18C19 -15 9 -21 1 -18Z"/>') + "</path>" : '<path class="nfl" d="M1 -36H29L24 -27L29 -18H1Z"/>')
           + '<text class="nnt" x="13" y="-26.500">' + k + "</text></g>"
           + "</g></g>";
       });
