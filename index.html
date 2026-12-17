@@ -1422,15 +1422,28 @@ main:has(section[data-p="goals"]:not([hidden])) > p.tiny{display:none}
 .nf.cur .npo{fill:#1d4ed8}.nf.cur .ndt{fill:#3b82f6}.nf.cur .nfl{fill:url(#gCur);stroke:url(#gCur)}
 .nf.ok .nnt,.nf.bad .nnt,.nf.cur .nnt{fill:#fff}
 .nf .nph{fill:none;stroke:#3b82f6;stroke-width:2;opacity:.5}
+.nf .nfd{fill:var(--lkd);stroke:var(--lkd);stroke-width:2;stroke-linejoin:round}
+.nf.ok .nfd{fill:#065f46;stroke:#065f46}.nf.bad .nfd{fill:#7f1d1d;stroke:#7f1d1d}.nf.cur .nfd{fill:#1d4ed8;stroke:#1d4ed8}
+.nf .nfg{fill:url(#gGl);stroke:none;pointer-events:none}
+.nf.lock .nfg{opacity:.3}
 /* challenge timer: a winding trail, the flag at the end stays grey until the time is over */
 .ctrk{height:auto;margin:14px 0 2px}.ctrk svg{display:block;width:100%;height:auto;overflow:visible}
-.ctrk .tb,.ctrk .tp{fill:none;stroke-width:3;stroke-linecap:round}
-.ctrk .tb{stroke:var(--line)}.ctrk .tp{stroke:#3b82f6;stroke-dasharray:1;stroke-dashoffset:1}
-.ctrk.ok .tp{stroke:var(--ok,#10b981)}.ctrk.fail .tp{stroke:var(--red)}
+.ctrk .td,.ctrk .tb,.ctrk .tpd,.ctrk .tp,.ctrk .th{fill:none;stroke-linecap:round}
+.ctrk .td{stroke:rgba(0,0,0,.4);stroke-width:3;transform:translateY(1.8px)}
+.ctrk .tb{stroke:var(--line);stroke-width:3}
+.ctrk .tpd,.ctrk .tp,.ctrk .th{stroke-dasharray:1;stroke-dashoffset:1}
+.ctrk .tpd{stroke:#1d4ed8;stroke-width:3;transform:translateY(1.8px)}
+.ctrk .tp{stroke:url(#gCur);stroke-width:3}
+.ctrk .th{stroke:#fff;stroke-opacity:.4;stroke-width:1;transform:translateY(-.8px)}
+.ctrk.ok .tpd{stroke:#065f46}.ctrk.ok .tp{stroke:url(#gOk)}.ctrk.fail .tpd{stroke:#7f1d1d}.ctrk.fail .tp{stroke:url(#gBad)}
 .ctrk .tw{fill:#3b82f6;stroke:var(--card);stroke-width:2}.ctrk.ok .tw,.ctrk.fail .tw{display:none}
-.ctrk .tf circle,.ctrk .tf rect{fill:#2a3344}.ctrk .tf path{fill:#2a3344;stroke:#2a3344;stroke-width:1.5;stroke-linejoin:round}
-.ctrk.ok .tf circle,.ctrk.ok .tf rect{fill:#065f46}.ctrk.ok .tf path{fill:url(#gOk);stroke:url(#gOk)}
-.ctrk.fail .tf circle,.ctrk.fail .tf rect{fill:#7f1d1d}.ctrk.fail .tf path{fill:url(#gBad);stroke:url(#gBad)}
+.ctrk .tf circle,.ctrk .tf rect{fill:#2f3a4e}
+.ctrk .fd,.ctrk .ff{stroke-width:1.5;stroke-linejoin:round}
+.ctrk .fd{fill:#1a2130;stroke:#1a2130}.ctrk .ff{fill:#3a4660;stroke:#3a4660}
+.ctrk .fg{fill:url(#gGl);stroke:none;pointer-events:none}
+.ctrk.wt .fg{opacity:.3}
+.ctrk.ok .tf circle,.ctrk.ok .tf rect{fill:#065f46}.ctrk.ok .fd{fill:#065f46;stroke:#065f46}.ctrk.ok .ff{fill:url(#gOk);stroke:url(#gOk)}
+.ctrk.fail .tf circle,.ctrk.fail .tf rect{fill:#7f1d1d}.ctrk.fail .fd{fill:#7f1d1d;stroke:#7f1d1d}.ctrk.fail .ff{fill:url(#gBad);stroke:url(#gBad)}
 .agbd .agk{display:grid;gap:10px;margin:14px 0 0;padding:0;background:none;border-radius:0}
 .agbd .agk small{font:700 12px system-ui;letter-spacing:.4px;text-transform:none;color:var(--mute)}
 .agbd .agk span{font-size:13px;color:var(--mute)}
@@ -1543,7 +1556,7 @@ section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column
 .cgq .up2 .agq{background:rgba(255,255,255,.06);color:var(--mute)}
 .cgq .up2.on .agq{background:rgba(var(--emr),.2);color:var(--em)}
 /* challenges: quieter selected card + big faint number, centred list numbers */
-.card.cgn{border:1px solid rgba(var(--cgc),.28);background:linear-gradient(160deg,rgba(var(--cgc),.07),rgba(var(--cgc),.015)),var(--card);box-shadow:none}
+.card.cgn{border:1px solid rgba(var(--cgc),.28);background:var(--card);box-shadow:none}
 .card.cgn::before{content:attr(data-n);right:14px;top:auto;bottom:-22px;left:auto;width:auto;height:auto;background:none;-webkit-mask-image:none;mask-image:none;font:800 128px/1 system-ui;letter-spacing:-4px;color:rgba(var(--cgc),.12)}
 .cgq .agr.up2{align-items:center}
 .card.cgn::before{display:none}
@@ -1573,7 +1586,7 @@ section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gOk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient><linearGradient id="gPart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gCur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="gPur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b4fe"/><stop offset=".45" stop-color="#a855f7"/><stop offset="1" stop-color="#7e22ce"/></linearGradient><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gWin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mL)"/><stop offset=".5" style="stop-color:var(--mM)"/><stop offset="1" style="stop-color:var(--mD)"/></linearGradient><linearGradient id="gBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#dc2626"/></linearGradient><linearGradient id="gVine" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="52"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gTh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gBonus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--b1)"/><stop offset="1" style="stop-color:var(--b2)"/></linearGradient><linearGradient id="gSm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="gOk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient><linearGradient id="gPart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gCur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="gPur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b4fe"/><stop offset=".45" stop-color="#a855f7"/><stop offset="1" stop-color="#7e22ce"/></linearGradient><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gWin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mL)"/><stop offset=".5" style="stop-color:var(--mM)"/><stop offset="1" style="stop-color:var(--mD)"/></linearGradient><linearGradient id="gBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#dc2626"/></linearGradient><linearGradient id="gVine" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="52"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gTh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gBonus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--b1)"/><stop offset="1" style="stop-color:var(--b2)"/></linearGradient><linearGradient id="gSm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient></defs></svg>
 <div class="tbar"><span><span id="dl">Day</span> <b id="hd">1</b> of 100</span><span class="tm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg><span style="font-weight:500">Next day in</span><code id="cd">--:--:--</code></span></div>
 <main>
 <header><div style="display:flex;align-items:center"><b>Feeling <em>urge</em></b></div><div style="display:flex;align-items:center;gap:8px"><button class="dm on" id="dmo" hidden aria-label="Exit demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.9l12-7.5a1 1 0 000-1.8l-12-7.5A1 1 0 007 4.5z"/></svg><span id="dml">Exit demo</span></button><button type="button" id="sos" aria-label="Feeling an urge. Slide to open." style="margin:0;padding:0;position:relative;box-sizing:border-box;width:94px;height:38px;flex:none;overflow:hidden;border:1px solid rgba(var(--emr),.35);border-radius:999px;background:rgba(var(--emr),.12);box-shadow:none;display:flex;align-items:center;cursor:pointer;color:var(--em);touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:width .3s ease"><span id="sosf" style="position:absolute;left:0;top:0;bottom:0;width:0;background:var(--em);opacity:.4"></span><span id="sosk" style="position:absolute;left:3px;top:3px;width:30px;height:30px;border-radius:50%;background:var(--em);color:var(--onem,#06150f);display:grid;place-items:center;z-index:2"><svg id="sosi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><path d="M7 17l6-6"/></svg></span><span id="sosx" style="position:relative;flex:1;margin-left:36px;margin-right:6px;display:flex;align-items:center;justify-content:center;gap:3px"><span style="font:600 13px/1 system-ui">Urge</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l5 5-5 5M13 7l5 5-5 5"/></svg></span></button></div></header>
@@ -3920,6 +3933,12 @@ clock();setInterval(clock,1000);
     function stat(n, l) { return "<span><b>" + n + "</b><u>" + l + "</u></span>"; }
     function icon(s) { return s === "ok" ? I.ok : s === "fail" ? I.x : ""; }
 
+    var FW0 = "M1 -36C9 -39 19 -33 29 -36L24 -27L29 -18C19 -15 9 -21 1 -18Z", FW1 = "M1 -36C9 -33 19 -39 29 -36L24 -27L29 -18C19 -21 9 -15 1 -18Z", FS = "M1 -36H29L24 -27L29 -18H1Z";
+    /* a flag = darker depth layer + gradient face + white gloss on top; waves when active or running */
+    function flagArt(wave, calm) {
+      var an = wave && !calm ? '<animate attributeName="d" dur="1.1s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1" values="' + FW0 + ";" + FW1 + ";" + FW0 + '"/>' : "", d = wave ? FW0 : FS;
+      return '<path class="nfd" transform="translate(0 2)" d="' + d + '">' + an + '</path><path class="nfl" d="' + d + '">' + an + '</path><path class="nfg" d="' + d + '">' + an + "</path>";
+    }
     function timeline(all, cur, now) {
       var calm = false; try { calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { }
       var n = all.length, T = Math.max(7, n + 2), STEP = 52, X0 = 30, MY = 62, AM = 9, W = X0 * 2 + (T - 1) * STEP, an = !timeline.d, j;
@@ -3937,7 +3956,7 @@ clock();setInterval(clock,1000);
         h += '<g class="nf ' + c + (g.id === cur.id ? " sel" : "") + '" data-s="' + g.id + '" role="button" aria-label="Challenge ' + k + ", " + LAB[s0] + '" transform="translate(' + xs(k) + " " + ys(k) + ')">'
           + '<g class="pop" style="animation-delay:' + (an ? Math.round(k / Math.max(1, reach) * 1300) : 0) + 'ms"><g class="zm"><rect x="-18" y="-40" width="50" height="48" fill="transparent"/>'
           + (live ? '<circle class="nph" r="7.500"/>' : "") + '<rect class="npo" x="-1" y="-36" width="2" height="36" rx="1"/><circle class="ndt" r="3.500"/>'
-          + ((c === "cur" || g.id === cur.id) ? '<path class="nfl" d="M1 -36C9 -39 19 -33 29 -36L24 -27L29 -18C19 -15 9 -21 1 -18Z">' + (calm ? "" : '<animate attributeName="d" dur="1.1s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1" values="M1 -36C9 -39 19 -33 29 -36L24 -27L29 -18C19 -15 9 -21 1 -18Z;M1 -36C9 -33 19 -39 29 -36L24 -27L29 -18C19 -21 9 -15 1 -18Z;M1 -36C9 -39 19 -33 29 -36L24 -27L29 -18C19 -15 9 -21 1 -18Z"/>') + "</path>" : '<path class="nfl" d="M1 -36H29L24 -27L29 -18H1Z"/>')
+          + flagArt(c === "cur" || g.id === cur.id, calm)
           + '<text class="nnt" x="13" y="-26.500">' + k + "</text></g>"
           + "</g></g>";
       });
@@ -3959,7 +3978,14 @@ clock();setInterval(clock,1000);
       var t = $("cgtrk"); if (!t) return;
       var pa = t.querySelector(".tp"), dot = t.querySelector(".tw"); if (!pa || !dot) return;
       var p = parseFloat(t.style.getPropertyValue("--p")) || 0, len = pa.getTotalLength(), pt = pa.getPointAtLength(len * p);
-      pa.style.strokeDashoffset = String(1 - p); dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+      pa.style.strokeDashoffset = String(1 - p); [".tpd", ".th"].forEach(function (q) { var e = t.querySelector(q); if (e) e.style.strokeDashoffset = String(1 - p); }); dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+    }
+    /* the flag at the end of the trail: a wavy swallow-tail banner (depth + gradient face + gloss) */
+    function heroFlag(wave) {
+      var W0 = "M1 -28C6 -31 11 -25 16 -28S21 -30 26 -28L21.5 -21.5L26 -15C21 -13 19 -17 16 -15S6 -12 1 -15Z", W1 = "M1 -28C6 -25 11 -31 16 -28S21 -26 26 -28L21.5 -21.5L26 -15C21 -17 19 -13 16 -15S6 -18 1 -15Z", calm = false;
+      try { calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { }
+      var an = wave && !calm ? '<animate attributeName="d" dur="1.6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1" values="' + W0 + ";" + W1 + ";" + W0 + '"/>' : "";
+      return '<path class="fd" transform="translate(0 2)" d="' + W0 + '">' + an + '</path><path class="ff" d="' + W0 + '">' + an + '</path><path class="fg" d="' + W0 + '">' + an + "</path>";
     }
     function hero(g, all, now) {
       var s = st(g, now), n = all.indexOf(g) + 1, live = isLive(g, now), wait = s === "up" && now < g.s;
@@ -3980,7 +4006,7 @@ clock();setInterval(clock,1000);
       var when = dsh(g.s) + " · " + tf(g.s) + " \u2192 " + tf(g.e) + (dsh(g.s) === dsh(g.e) ? "" : ", " + dsh(g.e));
       return '<div class="agc ' + s + '"><div class="agr agh"><i class="agq">' + n + '</i><span class="agy"><b>' + esc(g.t) + "</b><small>" + when + '</small></span></div><div class="agbd">' + (g.why ? '<div class="agw">' + esc(g.why) + "</div>" : "")
         + '<div class="agk ' + (mode || "done") + '"><div class="cgl"><small>' + (mode === "live" ? "<i></i>" : "") + lab + "</small>" + (mode ? "" : "<span>" + cap + "</span>") + '</div><div class="cgd' + (mode ? "" : " st") + '" id="cgbig" data-m="' + mode + '" data-t0="' + g.s + '" data-t1="' + g.e + '">' + (mode ? tiles(mode === "wait" ? g.s - now : g.e - now) : "<b>" + big + "</b>") + "</div></div>"
-        + '<div class="ctrk ' + s + '" id="cgtrk" style="--p:' + p.toFixed(4) + '"><svg viewBox="0 0 280 56" role="img" aria-label="Time progress"><path class="tb" d="M12 40C42 40 42 16 72 16S102 40 132 40S162 16 192 16S222 40 252 40"/><path class="tp" pathLength="1" d="M12 40C42 40 42 16 72 16S102 40 132 40S162 16 192 16S222 40 252 40"/><circle class="tw" r="4.5" cx="12" cy="40"/><g class="tf" transform="translate(252 40)"><circle r="3.5"/><rect x="-1.1" y="-26" width="2.2" height="26" rx="1.1"/><path d="M1 -26H17L13 -20L17 -14H1Z"/></g></svg></div>'
+        + '<div class="ctrk ' + s + (wait ? " wt" : "") + '" id="cgtrk" style="--p:' + p.toFixed(4) + '"><svg viewBox="0 0 280 56" role="img" aria-label="Time progress"><path class="td" d="M12 40C42 40 42 16 72 16S102 40 132 40S162 16 192 16S222 40 252 40"/><path class="tb" d="M12 40C42 40 42 16 72 16S102 40 132 40S162 16 192 16S222 40 252 40"/><path class="tpd" pathLength="1" d="M12 40C42 40 42 16 72 16S102 40 132 40S162 16 192 16S222 40 252 40"/><path class="tp" pathLength="1" d="M12 40C42 40 42 16 72 16S102 40 132 40S162 16 192 16S222 40 252 40"/><path class="th" pathLength="1" d="M12 40C42 40 42 16 72 16S102 40 132 40S162 16 192 16S222 40 252 40"/><circle class="tw" r="4.5" cx="12" cy="40"/><g class="tf" transform="translate(252 40)"><circle r="3.5"/><rect x="-1.1" y="-28" width="2.2" height="28" rx="1.1"/><circle cy="-29.5" r="2.2"/>' + heroFlag(live) + "</g></svg></div>"
         + act + foot + "</div></div>";
     }
 
