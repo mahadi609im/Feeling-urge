@@ -1602,7 +1602,7 @@ section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column
 .lpd{margin-top:8px;padding-right:40px;font:800 28px/1.1 system-ui;letter-spacing:-.5px;color:var(--mc)}
 .lps{margin-top:5px;font-size:12.5px;color:var(--mute)}
 .mb.lp .td .fact{margin-top:14px}
-.cge .cgdg{filter:drop-shadow(0 0 3px rgba(var(--emr),.9)) drop-shadow(0 0 8px rgba(var(--emr),.55))}
+.cge .cgdg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 
 /* ===== Tasks | Habits switch and the habit week board ===== */
 [data-g][hidden]{display:none!important}
@@ -1799,6 +1799,9 @@ section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column
 #habits .hsum em{gap:1px}#habits .hsum em svg{margin-right:-2px}
 #habits .hc.n,.hleg .n{opacity:1;background:rgba(148,163,184,.04);border:1.5px dashed rgba(148,163,184,.22)}
 #habits .hc.n::after,.hleg .n::after{content:"";width:8px;height:2px;border-radius:2px;background:rgba(148,163,184,.4)}
+.hdc.fu,.hdc.fu:active{transform:none;background:none;border-color:transparent;box-shadow:none;cursor:not-allowed}
+.hdc.fu small,.hdc.fu b{color:rgba(148,163,184,.5);opacity:1}
+#habits .hc.n.tb{border-color:var(--em)}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -4048,15 +4051,15 @@ clock();setInterval(clock,1000);
       for (k = r[0]; k <= r[1] && g < 400; k = add(k, 1), g++) {
         d = toDate(k);
         act = list().filter(function (h) { return on(h, k); });
-        c = (k === today ? "t " : k < today ? "pa" : "");
+        c = (k === today ? "t " : k < today ? "pa" : "fu");
         small = k === today ? "Today" : (d.getDate() === 1 || k === r[0]) ? d.toLocaleDateString("en-US", { month: "short" }) : d.toLocaleDateString("en-US", { weekday: "short" });
-        o += '<button type="button" class="hdc ' + c + '" data-day="' + k + '" aria-label="' + longDay(k) + '"><small>' + small + "</small><b>" + d.getDate() + "</b></button>";
+        o += '<button type="button" class="hdc ' + c + '" data-day="' + k + '"' + (k > today ? ' disabled aria-disabled="true"' : "") + ' aria-label="' + longDay(k) + '"><small>' + small + "</small><b>" + d.getDate() + "</b></button>";
       }
       return '<div class="hrw hd" id="hhd">' + o + "</div>";
     }
     function cell(h, k) {
       var v = val(h, k), s0 = h.s || today, c, g = "", lab;
-      if (v >= h.n) { c = "d"; g = "\u2713"; lab = "done"; } else if (v > 0) { c = "p"; g = v; lab = v + " of " + h.n + " done"; } else if (k > today) { c = "n"; lab = "not yet"; } else if (h.e && k > h.e) { c = "n"; lab = "after the end date"; } else if (k === today) { c = "t"; lab = "not done yet"; } else if (k < s0) { c = "n"; lab = "before you started"; } else { c = "x"; g = "\u00d7"; lab = "missed"; }
+      if (v >= h.n) { c = "d"; g = "\u2713"; lab = "done"; } else if (v > 0) { c = "p"; g = v; lab = v + " of " + h.n + " done"; } else if (k > today) { c = "n"; lab = "not yet"; } else if (h.e && k > h.e) { c = "n"; lab = "after the end date"; } else if (k < s0) { c = k === today ? "n tb" : "n"; lab = k === today ? "starts " + pretty(s0) : "before you started"; } else if (k === today) { c = "t"; lab = "not done yet"; } else { c = "x"; g = "\u00d7"; lab = "missed"; }
       return '<button type="button" class="hc ' + c + '" data-h="' + h.id + '" data-k="' + k + '" aria-label="' + esc(h.t) + ", " + longDay(k) + ": " + lab + '">' + g + "</button>";
     }
     function block(h, r) {
@@ -4218,7 +4221,7 @@ clock();setInterval(clock,1000);
       $("tsw").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; showTab(b.dataset.v); if (b.dataset.v === "habits") render(); });
       box.addEventListener("click", function (e) {
         if (e.target.closest("#hadd")) { form(null); return; }
-        var dc = e.target.closest("[data-day]"); if (dc) { daySheet(dc.dataset.day); return; }
+        var dc = e.target.closest("[data-day]"); if (dc) { if (!dc.disabled) daySheet(dc.dataset.day); return; }
         var mo = e.target.closest("[data-more]"); if (mo) { var hm = find(mo.dataset.more); if (hm) info(hm); return; }
         var c = e.target.closest(".hc"); if (!c) return;
         var h = find(c.dataset.h); if (!h) return;
@@ -4530,6 +4533,7 @@ clock();setInterval(clock,1000);
       ];
     };
 
+    var CGE_IMG = '<svg viewBox="0 0 150 90" width="150" height="90" fill="none" aria-hidden="true"><defs><linearGradient id="cgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc4ff"/><stop offset=".45" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e4fb8"/></linearGradient><linearGradient id="cgP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f7a53"/><stop offset=".4" stop-color="#7ff0c0"/><stop offset="1" stop-color="#0f7a53"/></linearGradient><linearGradient id="cgF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5df0b4"/><stop offset=".5" stop-color="#1fa971"/><stop offset="1" stop-color="#0c6e48"/></linearGradient><radialGradient id="cgD" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs><path d="M4 62C26 40 46 40 64 58S104 78 146 46" stroke="url(#cgL)" stroke-width="4.5" stroke-linecap="round"/><path d="M4 60.6C26 38.6 46 38.6 64 56.6S104 76.6 146 44.6" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/><rect x="63" y="16" width="3" height="43" rx="1.5" fill="url(#cgP)"/><circle cx="64.5" cy="14.5" r="3.4" fill="url(#cgF)"/><circle cx="63.6" cy="13.5" r="1.1" fill="#fff" fill-opacity=".85"/><g class="cgfl"><path d="M66 20C76 16 90 24 104 20C106 27 102 35 104 42C90 46 76 38 66 42Z" fill="url(#cgF)"/><path d="M66 20C76 16 90 24 104 20C101 22 90 27 66 25Z" fill="#fff" fill-opacity=".28"/><path d="M77 31.5l3.4 3.4 6.4-7.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><circle class="cgdg" cx="64.5" cy="58.4" r="5.4" style="fill:var(--em)"/><circle cx="64.5" cy="58.4" r="5.4" fill="url(#cgD)"/><ellipse cx="62.5" cy="56" rx="2.5" ry="1.5" fill="#fff" fill-opacity=".9"/><circle cx="64.5" cy="58.4" r="5.4" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".8"/></svg>';
     window.drawGoals = function () {
       var box = $("gbx"), sec = document.querySelector('section[data-p="goals"]');
       if (!box || !D || !sec || sec.hidden) return;
@@ -4551,15 +4555,14 @@ clock();setInterval(clock,1000);
         h += '<div class="card cgtl"><h2>Your challenges <button type="button" class="gaddb" aria-label="New challenge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h2>' + timeline(all, cur, now);
         h += '<div class="cgs"><span class="ok" title="Complete" aria-label="Complete">' + CI.ok + "<b>" + okn + '</b></span><span class="bad" title="Failed" aria-label="Failed">' + CI.bad + "<b>" + fln + '</b></span><span class="fl" title="Streak" aria-label="Streak">' + CI.fl + "<b>" + run + "</b></span></div></div>";
         var ag = agenda(all, cur, now);
-        var CGE_IMG = '<svg viewBox="0 0 150 90" width="150" height="90" fill="none" aria-hidden="true"><defs><linearGradient id="cgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc4ff"/><stop offset=".45" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e4fb8"/></linearGradient><linearGradient id="cgP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f7a53"/><stop offset=".4" stop-color="#7ff0c0"/><stop offset="1" stop-color="#0f7a53"/></linearGradient><linearGradient id="cgF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5df0b4"/><stop offset=".5" stop-color="#1fa971"/><stop offset="1" stop-color="#0c6e48"/></linearGradient></defs><path d="M4 62C26 40 46 40 64 58S104 78 146 46" stroke="url(#cgL)" stroke-width="4.5" stroke-linecap="round"/><path d="M4 60.6C26 38.6 46 38.6 64 56.6S104 76.6 146 44.6" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/><rect x="63" y="16" width="3" height="43" rx="1.5" fill="url(#cgP)"/><circle cx="64.5" cy="14.5" r="3.4" fill="url(#cgF)"/><circle cx="63.6" cy="13.5" r="1.1" fill="#fff" fill-opacity=".85"/><g class="cgfl"><path d="M66 20C76 16 90 24 104 20C106 27 102 35 104 42C90 46 76 38 66 42Z" fill="url(#cgF)"/><path d="M66 20C76 16 90 24 104 20C101 22 90 27 66 25Z" fill="#fff" fill-opacity=".28"/><path d="M77 31.5l3.4 3.4 6.4-7.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><circle class="cgdg" cx="64.5" cy="58" r="3" style="fill:var(--em)"/></svg>';
         h += ag.length ? ag : '<div class="cge"><div class="cgei">' + CGE_IMG + "</div><b>You are all caught up</b><p>No challenge is waiting. Make a new promise when you are ready.</p>"
           + '<button type="button" class="go" id="gnew2">New challenge</button>'
           + '<div class="cgeq"><span>Quick start</span><div class="fi">' + EX().slice(0, 4).map(function (e, i) { return '<button type="button" class="chip" data-ex="' + i + '">' + esc(e.t) + "</button>"; }).join("") + "</div></div></div>";
         if (past.length) h += '<details class="card cgy"' + (HO ? " open" : "") + '><summary>History <small>' + past.length + '</small></summary>' + past.slice().reverse().map(function (g) { return listRow(g, all.indexOf(g), cur, now); }).join("") + "</details>";
       } else {
-        h += '<div class="emp"><b>No challenges yet</b><p>Make a promise to your nafs: do one thing inside one time window. When the time is over, it is either Complete or Failed.</p>'
-          + '<div class="fi">' + EX().map(function (e, i) { return '<button type="button" class="chip" data-ex="' + i + '">' + esc(e.t) + "</button>"; }).join("") + "</div>"
-          + '<button type="button" class="go" id="gnew2" style="margin-top:10px">Start a challenge</button></div>';
+        h += '<div class="cge"><div class="cgei">' + CGE_IMG + "</div><b>No challenges yet</b><p>Make a promise to your nafs: do one thing inside one time window. When the time is over, it is either Complete or Failed.</p>"
+          + '<button type="button" class="go" id="gnew2">Start a challenge</button>'
+          + '<div class="cgeq"><span>Quick start</span><div class="fi">' + EX().map(function (e, i) { return '<button type="button" class="chip" data-ex="' + i + '">' + esc(e.t) + "</button>"; }).join("") + "</div></div></div>";
       }
       box.innerHTML = h;
       fitEmpty();
