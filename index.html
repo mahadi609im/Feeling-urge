@@ -1733,6 +1733,72 @@ section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column
 .tsw em:empty{display:none}
 @supports not selector(:has(a)){.tsw::before{display:none}.tsw button[aria-selected=true]{background:var(--em)}}
 @media (prefers-reduced-motion:reduce){.tsw::before,.tsw button{transition:none}}
+
+/* home tabs: a small icon switch on the right */
+#tsw.tsw{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;width:max-content;margin:0 0 12px auto;padding:3px;border:0;border-radius:999px;background:var(--tile);box-shadow:none;gap:0}
+#tsw.tsw::before{content:"";display:block;position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:rgba(var(--emr),.2);box-shadow:inset 0 0 0 1px rgba(var(--emr),.28);transition:transform .25s cubic-bezier(.3,1.15,.5,1)}
+#tsw.tsw:has(button[data-v=habits][aria-selected=true])::before{transform:translateX(100%)}
+#tsw.tsw button{position:relative;z-index:1;display:grid;place-items:center;width:40px;min-width:0;height:32px;min-height:0;margin:0;padding:0;border:0;border-radius:999px;background:none;box-shadow:none;color:var(--mute);font-size:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s}
+#tsw.tsw button[aria-selected=true]{background:none;color:var(--em)}
+#tsw.tsw button svg{width:18px;height:18px;stroke-width:2}
+#tsw.tsw em{display:none}
+/* Tasks | Habits: just two icons at the top right, no background */
+#tsw.tsw{position:static;display:flex;align-items:center;gap:4px;width:max-content;margin:0 0 4px auto;padding:0;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none}
+#tsw.tsw::before,#tsw.tsw::after{display:none}
+#tsw.tsw button{position:relative;display:grid;place-items:center;width:40px;min-width:0;height:36px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--mute);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tsw.tsw button::before,#tsw.tsw button::after{content:none;display:none}
+#tsw.tsw button svg{display:block;width:21px;height:21px;stroke-width:2;transition:transform .25s cubic-bezier(.3,1.5,.5,1),color .2s}
+#tsw.tsw button[aria-selected=true]{background:none;color:var(--em)}
+#tsw.tsw button[aria-selected=true] svg{transform:scale(1.2);stroke-width:2.3}
+#tsw.tsw button:active svg{transform:scale(.88)}
+@media (prefers-reduced-motion:reduce){#tsw.tsw button svg{transition:none}}
+/* habits: date strip is plain (no done / missed colours), passed days use the theme text colour; fills are leaf shaped like Task progress */
+.hdc.pa{color:var(--em)}.hdc.pa b{color:var(--em)}
+.hdc.t{background:rgba(var(--emr),.12);border-color:transparent;box-shadow:none;color:var(--em)}
+#habits .hc,.hcal button,.hpg i,.hdr i,.hleg i{border-radius:35% 12% 35% 12%}
+#habits .hc{max-width:26px;font-size:12px;border-width:1.2px}#habits .hc.x{font-size:13px}#habits .hcw{height:34px}#habits .hb{padding-bottom:2px}
+.hleg i{width:15px;height:15px;font-size:9px}
+#habits .hsc{margin-top:10px}#habits .hrw{gap:4px}#habits .hdc,#habits .hcw{width:38px}#habits .hdc{height:40px}#habits .hcw{height:30px}
+#habits .hb{padding:8px 0 0}#habits .hb+.hb{margin-top:4px;padding-top:12px}#habits .hbh{margin-bottom:6px}#habits .hrw.hd{padding-bottom:4px}
+#habits .hleg{padding-top:10px}#habits .hbig{margin-top:12px;min-height:46px}
+/* habits: more air, each habit clearly its own block */
+#habits .hsc{margin-top:16px}#habits .hrw{gap:6px}#habits .hdc,#habits .hcw{width:42px}#habits .hdc{height:46px}#habits .hcw{height:36px}
+#habits .hrw.hd{padding-bottom:10px}
+#habits .hb{padding:16px 0 8px}#habits .hb+.hb{margin-top:12px;padding-top:22px;border-top:1px solid rgba(var(--emr),.28)}
+#habits .hbh{margin-bottom:14px}
+#habits .hbh b{display:flex;align-items:center;gap:8px}#habits .hbh b::before{content:"";flex:none;width:9px;height:9px;border-radius:35% 12% 35% 12%;background:var(--em)}
+#habits .hbh .hsn{margin-left:17px}
+#habits .hleg{padding-top:16px;margin-top:6px}#habits .hbig{margin-top:18px;min-height:50px}
+/* habits: no boxes, habits are told apart by air, a fading line and a leaf accent beside the name */
+#habits .hb,#habits .hb+.hb{position:relative;margin:0;padding:22px 0 6px;border:0;background:none}
+#habits .hb+.hb{margin-top:10px}
+#habits .hb::before{content:"";display:none}
+#habits .hb+.hb::before{display:block;position:sticky;left:0;width:var(--bw,320px);height:1px;margin:0 0 22px;background:linear-gradient(90deg,transparent,rgba(var(--emr),.45) 30%,rgba(var(--emr),.45) 70%,transparent)}
+#habits .hb+.hb{padding-top:0}
+#habits .hb .hbh{left:0;width:var(--bw,320px);box-sizing:border-box;margin:0;padding:0 0 16px}
+#habits .hb .hrw{padding:0 0 4px}
+#habits .hrw.hd{padding:0 0 6px;border-bottom:0}
+#habits .hbh .nm{position:relative;padding-left:12px}
+#habits .hbh .nm::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:3px 1px 3px 1px;background:var(--em)}
+#habits .hleg{border-top:0;padding-top:18px;margin-top:6px}
+#habits .hbh b::before{display:none}#habits .hbh .hsn{margin-left:0}
+#habits .hsc{padding-bottom:0}
+#habits .hbh .nm{padding-left:0}#habits .hbh .nm::before{display:none}
+#habits .hsum{gap:12px}#habits .hsum em{margin-left:auto}#habits .hplus{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:35% 12% 35% 12%;background:rgba(var(--emr),.16);color:var(--em);cursor:pointer;-webkit-tap-highlight-color:transparent}#habits .hplus:active{transform:scale(.92)}#habits .hsum b:first-child{margin-right:auto}
+#habits .hc.n,.hleg .n{opacity:.6}
+/* habit popups: smaller, quieter fills */
+.hdl{gap:0}
+.hdr{padding:11px 0;gap:12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}.hdr:last-child{border-bottom:0}
+.hdr i{width:24px;height:24px;border-width:1.2px;font-size:12px}
+.hdr b{font-size:14.5px}.hdr small{font-size:11.5px}.hdr em{font-size:12px}
+.hcal{grid-template-columns:repeat(7,24px);justify-content:space-between;gap:10px 0}
+.hcal button{width:24px;height:24px;aspect-ratio:auto;border-width:1.2px}
+.hpg{grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:12px 6px}
+.hpg i{width:28px;height:28px;border-width:1.2px;font-size:12px}.hpg button{font-size:11.5px;gap:5px}
+#habits .hsum em{gap:6px;font-size:15px;font-weight:700;color:var(--or)}#habits .hsum em svg{width:28px;height:28px}
+#habits .hsum em{gap:1px}#habits .hsum em svg{margin-right:-2px}
+#habits .hc.n,.hleg .n{opacity:1;background:rgba(148,163,184,.04);border:1.5px dashed rgba(148,163,184,.22)}
+#habits .hc.n::after,.hleg .n::after{content:"";width:8px;height:2px;border-radius:2px;background:rgba(148,163,184,.4)}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -1751,7 +1817,7 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 
 
 
-<div class="tsw" id="tsw" role="tablist"><button type="button" role="tab" data-v="tasks" aria-selected="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l2 2 3-3M4 17l2 2 3-3M13 8h7M13 18h7"/></svg>Tasks</button><button type="button" role="tab" data-v="habits" aria-selected="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3M3 11V9a4 4 0 014-4h13M7 22l-3-3 3-3M21 13v2a4 4 0 01-4 4H4"/></svg>Habits<em id="htb"></em></button></div>
+<div class="tsw" id="tsw" role="tablist"><button type="button" role="tab" data-v="tasks" aria-selected="true" aria-label="Tasks" title="Tasks"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l2 2 3-3M4 17l2 2 3-3M13 8h7M13 18h7"/></svg></button><button type="button" role="tab" data-v="habits" aria-selected="false" aria-label="Habits" title="Habits"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3M3 11V9a4 4 0 014-4h13M7 22l-3-3 3-3M21 13v2a4 4 0 01-4 4H4"/></svg></button></div>
 
 <div class="card" id="missions" data-g="tasks">
  <div class="nav" style="display:flex;align-items:center;justify-content:center;gap:6px"><b id="seld">Day 1</b><button id="lkb" hidden aria-label="Lock or unlock this day"></button></div>
@@ -3982,7 +4048,7 @@ clock();setInterval(clock,1000);
       for (k = r[0]; k <= r[1] && g < 400; k = add(k, 1), g++) {
         d = toDate(k);
         act = list().filter(function (h) { return on(h, k); });
-        c = (k === today ? "t " : "") + (k <= today && act.length ? (act.every(function (h) { return met(h, k); }) ? "g" : k === today ? "" : "r") : "");
+        c = (k === today ? "t " : k < today ? "pa" : "");
         small = k === today ? "Today" : (d.getDate() === 1 || k === r[0]) ? d.toLocaleDateString("en-US", { month: "short" }) : d.toLocaleDateString("en-US", { weekday: "short" });
         o += '<button type="button" class="hdc ' + c + '" data-day="' + k + '" aria-label="' + longDay(k) + '"><small>' + small + "</small><b>" + d.getDate() + "</b></button>";
       }
@@ -4020,17 +4086,17 @@ clock();setInterval(clock,1000);
         return;
       }
       cb = combo(); var rg = range(), oldsc = $("hsc"); if (oldsc && oldsc.clientWidth) hsl = oldsc.scrollLeft;
-      h = '<div class="hsum"><b>' + (ac.length ? dn + "<span> of " + ac.length + " done today</span>" : "<span>No habit is active today</span>") + "</b>" + (cb ? "<em>" + FLAME + cb + " day all-habit streak</em>" : "") + "</div>"
+      h = '<div class="hsum"><b>' + (ac.length ? dn + "<span>/" + ac.length + " today</span>" : "<span>No habit today</span>") + "</b>" + (cb ? "<em aria-label=\"" + cb + " day all-habit streak\">" + FLAME + cb + (cb === 1 ? " day" : " days") + "</em>" : "") + '<button type="button" class="hplus" id="hadd" aria-label="Add a habit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>'
         + '<div class="bar" style="margin:8px 0 0"><i style="width:' + (ac.length ? dn / ac.length * 100 : 0) + '%"></i></div>'
         + '<div class="hsc" id="hsc"><div class="hin">' + head(rg) + hs.map(function (x) { return block(x, rg); }).join("") + "</div></div>"
         + '<div class="hleg"><span><i class="d">\u2713</i>Done</span><span><i class="x">\u00d7</i>Missed</span><span><i class="t"></i>Today</span><span><i class="n"></i>Before start</span></div>'
-        + '<button type="button" class="hbig" id="hadd">+ Add a habit</button>';
+;
       box.innerHTML = h; layout(r0(rg));
     }
     function r0(rg) { return rg; }
     function layout() {
       var sc = $("hsc"); if (!sc || !sc.clientWidth) return;
-      sc.style.setProperty("--bw", sc.clientWidth + "px");
+      sc.style.setProperty("--bw", sc.clientWidth + "px"); [].forEach.call(sc.querySelectorAll(".hb"), function (b) { b.style.setProperty("--th", b.offsetHeight + "px"); });
       if (hsl === null) { var t = sc.querySelector(".hdc.t"); hsl = t ? Math.max(0, t.offsetLeft - (sc.clientWidth - t.offsetWidth) / 2) : 0; }
       sc.scrollLeft = hsl;
     }
@@ -4071,8 +4137,8 @@ clock();setInterval(clock,1000);
       modal('<div class="hf"><div class="hfh"><h3>' + esc(h.t) + '</h3><button type="button" class="hx" id="hcn" aria-label="Close">' + XIC + "</button></div>"
         + '<p class="hhelp">' + longDay(k) + " \u00b7 " + v + " of " + h.n + " done. Tap each one you finished.</p>"
         + '<div class="hpg" id="hpg">' + o + "</div>"
-        + '<div class="hbt"><button type="button" id="hcl">Clear</button><button type="button" class="pri" id="hok">Done</button></div></div>');
-      $("hcn").onclick = $("hok").onclick = close;
+        + '<div class="hbt one"><button type="button" id="hcl">Clear</button></div></div>');
+      $("hcn").onclick = close;
       $("hcl").onclick = function () { set(h, k, 0); dayPick(h, k); };
       $("hpg").onclick = function (e) { var b = e.target.closest("[data-i]"); if (!b) return; var i = +b.dataset.i; set(h, k, v === i + 1 ? i : i + 1); dayPick(h, k); };
     }
@@ -4136,8 +4202,8 @@ clock();setInterval(clock,1000);
         + '<p class="hhelp">Done on ' + st.hit + " of " + st.tot + " day" + (st.tot === 1 ? "" : "s") + " (" + st.rate + "%)</p>"
         + "<label>Last 5 weeks</label>" + '<div class="hcal" id="hcal">' + cells + "</div>"
         + '<p class="hhelp">Filled = done. Tap a tracked day to fix it. Other days are off.</p>'
-        + '<div class="hbt"><button type="button" id="hed">Edit habit</button><button type="button" class="pri" id="hok">Close</button></div></div>');
-      $("hcn").onclick = $("hok").onclick = close;
+        + '<div class="hbt one"><button type="button" id="hed">Edit habit</button></div></div>');
+      $("hcn").onclick = close;
       $("hed").onclick = function () { form(h); };
       $("hcal").onclick = function (e) {
         var b = e.target.closest("[data-k]"); if (!b || b.disabled) return; var d = b.dataset.k;
@@ -4157,6 +4223,7 @@ clock();setInterval(clock,1000);
         var c = e.target.closest(".hc"); if (!c) return;
         var h = find(c.dataset.h); if (!h) return;
         var k = c.dataset.k, v = val(h, k);
+        if (k < today) return;   /* passed days are changed from the day popup only */
         if (k > today || k < (h.s || today) || (h.e && k > h.e)) { buzz(20); return; }
         if (h.n > 1) dayPick(h, k); else set(h, k, v >= 1 ? 0 : 1);
       });
