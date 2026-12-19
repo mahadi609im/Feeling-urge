@@ -1839,6 +1839,7 @@ section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column
 .hzm span{display:grid;justify-items:center;gap:4px;padding:10px 4px;border:1px solid var(--line);border-radius:14px 4px 14px 4px;background:var(--tile);font-size:11px;color:var(--mute);opacity:.55}
 .hzm span.got{opacity:1;color:var(--ink);border-color:var(--ic)}.hzm svg{width:24px;height:24px}
 .hzbig{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;border:2px solid var(--ic);background:rgba(255,255,255,.04)}.hzbig svg{width:38px;height:38px}
+.hpz{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.hpz::-webkit-scrollbar{display:none}.hpz button{flex:none;white-space:nowrap}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -4105,7 +4106,6 @@ clock();setInterval(clock,1000);
       var o = [];
       if (h.q) o.push("Goal " + fmt(h.n) + " " + (h.u || "")); else if (h.n > 1) o.push(h.n + " times a day");
       if (h.d) o.push(daysText(h.d));
-      if (h.rt) o.push("Reminder " + t12(h.rt));
       return o;
     }
     function stepOf(n) { return n >= 100 ? 10 : n >= 20 ? 5 : n >= 5 ? 1 : .5; }
@@ -4330,9 +4330,9 @@ clock();setInterval(clock,1000);
       var inp = $("hv"), note = function () { var x = parseFloat(inp.value) || 0; $("hvh").textContent = fmt(x) + " of " + fmt(h.n) + " " + (h.u || "") + (x >= h.n - 1e-9 ? " \u00b7 goal reached" : ""); };
       note(); inp.oninput = note;
       $("hcn").onclick = close;
-      $("hmn").onclick = function () { inp.value = Math.max(0, Math.round(((parseFloat(inp.value) || 0) - step) * 100) / 100); note(); };
-      $("hpl").onclick = function () { inp.value = Math.round(((parseFloat(inp.value) || 0) + step) * 100) / 100; note(); };
-      $("hgl").onclick = function () { inp.value = h.n; note(); };
+      $("hmn").onclick = function () { inp.value = Math.max(0, Math.round(((parseFloat(inp.value) || 0) - step) * 100) / 100); buzz(6); note(); };
+      $("hpl").onclick = function () { inp.value = Math.round(((parseFloat(inp.value) || 0) + step) * 100) / 100; buzz(6); note(); };
+      $("hgl").onclick = function () { inp.value = h.n; buzz(8); note(); };
       $("hcl").onclick = function () { set(h, k, 0); close(); };
       $("hsv").onclick = function () { set(h, k, Math.max(0, parseFloat(inp.value) || 0)); close(); };
     }
@@ -4347,24 +4347,23 @@ clock();setInterval(clock,1000);
         + "<label>How do you track it?</label>" + '<div class="hzs" id="hty"><button type="button" data-ty="0" class="' + (q ? "" : "on") + '">Times a day</button><button type="button" data-ty="1" class="' + (q ? "on" : "") + '">An amount</button></div>'
         + '<div id="hgt"' + (q ? " hidden" : "") + '><label for="hn">How many times a day?</label><div class="hnr"><button type="button" id="hmn" aria-label="Less">\u2212</button><input id="hn" class="in" type="number" inputmode="numeric" min="1" max="20" value="' + (q ? 1 : v.n) + '"><button type="button" id="hpl" aria-label="More">+</button></div></div>'
         + '<div id="hga"' + (q ? "" : " hidden") + '><label for="hg">Goal for each day</label><div class="hzg"><input id="hg" class="in" type="number" inputmode="decimal" min="0" step="any" value="' + (q ? v.n : "") + '" placeholder="7"><input id="hu" class="in" maxlength="12" value="' + esc(q ? v.u || "" : "") + '" placeholder="hours"></div></div>'
-        + "<label>Which days?</label>" + '<div class="hzd" id="hzd">' + chips + "</div>" + '<p class="hhelp">A day you switch off is a rest day. It is never counted as missed.</p>'
-        + '<label for="hr">Reminder time (optional)</label><input id="hr" class="in" type="time" value="' + (v.rt || "") + '">'
-        + '<label for="hw">Why do you do this? (optional)</label><input id="hw" class="in" maxlength="120" value="' + esc(v.w || "") + '" placeholder="Example: My body is an amanah">'
+        + "<label>Which days?</label>" + '<div class="hzd" id="hzd">' + chips + "</div>" 
+        + '<label for="hwy">Why do you do this? (optional)</label><input id="hwy" class="in" maxlength="120" value="' + esc(v.w || "") + '" placeholder="Example: My body is an amanah">'
         + '<label for="hs">Start date</label><input id="hs" class="in" type="date" value="' + (v.s || today) + '">'
         + '<label for="he">End date (optional)</label><input id="he" class="in" type="date" value="' + (v.e || "") + '">'
         + '<p id="hm" class="hmsg"></p>'
         + '<div class="hbt' + (h ? "" : " one") + '">' + (h ? '<button type="button" class="dan" id="hdl">Delete</button>' : "") + '<button type="button" class="pri" id="hsv">Save</button></div></div>');
-      var bad = function (t) { $("hm").textContent = t; };
+      var bad = function (t) { $("hm").textContent = t; if (t) buzz([20, 40, 20]); };
       $("hcn").onclick = close;
-      $("hmn").onclick = function () { $("hn").value = Math.max(1, (+$("hn").value || 1) - 1); lab = null; };
-      $("hpl").onclick = function () { $("hn").value = Math.min(20, (+$("hn").value || 1) + 1); lab = null; };
+      $("hmn").onclick = function () { $("hn").value = Math.max(1, (+$("hn").value || 1) - 1); lab = null; buzz(6); };
+      $("hpl").onclick = function () { $("hn").value = Math.min(20, (+$("hn").value || 1) + 1); lab = null; buzz(6); };
       var setType = function (x) {
         q = x; lab = null;
         [].forEach.call($("hty").querySelectorAll("button"), function (b) { b.classList.toggle("on", (b.dataset.ty === "1") === q); });
         $("hgt").hidden = q; $("hga").hidden = !q;
       };
-      $("hty").onclick = function (e) { var b = e.target.closest("[data-ty]"); if (b) setType(b.dataset.ty === "1"); };
-      $("hzd").onclick = function (e) { var b = e.target.closest("[data-d]"); if (b) b.classList.toggle("on"); };
+      $("hty").onclick = function (e) { var b = e.target.closest("[data-ty]"); if (b) { buzz(6); setType(b.dataset.ty === "1"); } };
+      $("hzd").onclick = function (e) { var b = e.target.closest("[data-d]"); if (b) { b.classList.toggle("on"); buzz(6); } };
       if ($("hpz")) $("hpz").onclick = function (e) {
         var b = e.target.closest("[data-p]"); if (!b) return; var p = PRESETS[+b.dataset.p];
         $("ht").value = p.t; setType(!!p.q);
@@ -4377,11 +4376,11 @@ clock();setInterval(clock,1000);
           if (D.hlog) Object.keys(D.hlog).forEach(function (k) { delete D.hlog[k][h.id]; if (!Object.keys(D.hlog[k]).length) delete D.hlog[k]; });
           if (D.hmr) Object.keys(D.hmr).forEach(function (k) { delete D.hmr[k][h.id]; if (!Object.keys(D.hmr[k]).length) delete D.hmr[k]; });
           if (D.hms) delete D.hms[h.id];
-          save(); close(); render();
+          buzz([30, 40, 30]); save(); close(); render();
         });
       };
       $("hsv").onclick = function () {
-        var t = $("ht").value.trim().slice(0, 40), n, u = "", dd = [], rt = $("hr").value, w = $("hw").value.trim().slice(0, 120);
+        var t = $("ht").value.trim().slice(0, 40), n, u = "", dd = [], rt = "", w = $("hwy").value.trim().slice(0, 120);
         if (!t) return bad("Write the habit name.");
         if (q) {
           n = Math.round(parseFloat($("hg").value) * 100) / 100; u = $("hu").value.trim().slice(0, 12);
@@ -4409,12 +4408,12 @@ clock();setInterval(clock,1000);
         if (ev) o.e = ev; else delete o.e;
         if (q) { o.q = true; o.u = u; } else { delete o.q; delete o.u; }
         if (dd.length < 7) o.d = dd.sort(); else delete o.d;
-        if (rt) o.rt = rt; else delete o.rt;
+        delete o.rt;   /* no reminders */
         if (w) o.w = w; else delete o.w;
         if (!q && lab && lab.length === n) o.l = lab; else delete o.l;
         if (!h) D.habits.push(o);
         if (rt && window.chAsk) try { window.chAsk(); } catch (e) { }
-        save(); close(); render();
+        buzz([12, 40, 12]); save(); close(); render();
       };
       setTimeout(function () { try { if (!h) $("ht").focus(); } catch (e) { } }, 250);
     }
@@ -4439,10 +4438,6 @@ clock();setInterval(clock,1000);
         + '<p class="hhelp">' + esc(mt.concat([span(h).replace(/^Since/, "since")]).join(" \u00b7 ")) + "</p>"
         + (h.w ? '<p class="hwhy">' + esc(h.w) + "</p>" : "")
         + '<div class="hst"><span><b>' + st.cur + "</b>day streak</span><span><b>" + st.best + "</b>best streak</span><span><b>" + st.missed + "</b>missed days</span></div>"
-        + "<label>" + (st.win < 30 ? "Since the start" : "Last 30 days") + "</label>"
-        + '<div class="bar" style="margin:0"><i style="width:' + st.rate + '%"></i></div>'
-        + '<p class="hhelp">Done on ' + st.hit + " of " + st.tot + " day" + (st.tot === 1 ? "" : "s") + " (" + st.rate + "%)</p>"
-        + (h.q ? "<label>Last 14 days (dashed line = goal)</label>" + bars(h) : "")
         + "<label>Why you miss</label>"
         + (st.missed ? (wy || '<p class="hhelp">Tap a missed day in the board to say why. You will see the pattern here.</p>') + (mx >= 2 ? '<p class="hhelp">You miss most on <b>' + WD[mi] + "</b> (" + mx + " of " + st.missed + " missed days).</p>" : "") : '<p class="hhelp">No missed days. Keep going.</p>')
         + "<label>Milestones</label>" + '<div class="hzm">' + tiles + "</div>"
@@ -4450,7 +4445,7 @@ clock();setInterval(clock,1000);
         + '<p class="hhelp">Filled = done. Tap a tracked day to fix it. Faint = rest day.</p>'
         + '<div class="hbt one"><button type="button" id="hed">Edit habit</button></div></div>');
       $("hcn").onclick = close;
-      $("hed").onclick = function () { form(h); };
+      $("hed").onclick = function () { buzz(6); form(h); };
       $("hcal").onclick = function (e) {
         var b = e.target.closest("[data-k]"); if (!b || b.disabled) return; var d = b.dataset.k;
         pick(h, d, function () { info(h); });
@@ -4517,7 +4512,7 @@ clock();setInterval(clock,1000);
       if (typeof D === "undefined" || !D || (typeof demo !== "undefined" && demo)) return;
       var st = remState(), d = new Date(), hm = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
       list().forEach(function (h) {
-        if (!h.rt || h.rt > hm || st[h.id] === today || !due(h, today) || met(h, today)) return;
+        if (true || h.rt > hm || st[h.id] === today || !due(h, today) || met(h, today)) return;
         var body = h.w || (h.q ? "Goal " + fmt(h.n) + " " + (h.u || "") : h.n > 1 ? h.n + " times today" : "It is time for your habit.");
         if (document.hidden) {
           (window.chNotify ? window.chNotify("Habit: " + h.t, body, "habit-" + h.id, [150, 80, 150]) : Promise.resolve(false)).then(function (ok) { if (ok) remMark(h.id); });
@@ -4530,18 +4525,18 @@ clock();setInterval(clock,1000);
     var wired = false;
     function wire() {
       var box = $("habits"); if (!box || wired) return; wired = true;
-      $("tsw").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; showTab(b.dataset.v); if (b.dataset.v === "habits") render(); });
+      $("tsw").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; buzz(6); showTab(b.dataset.v); if (b.dataset.v === "habits") render(); });
       box.addEventListener("click", function (e) {
-        if (e.target.closest("#hadd")) { form(null); return; }
-        if (e.target.closest("#hrep")) { report(); return; }
+        if (e.target.closest("#hadd")) { buzz(8); form(null); return; }
+        if (e.target.closest("#hrep")) { buzz(8); report(); return; }
         var wy = e.target.closest("[data-why]");
         if (wy) {
           var qb = wy.closest(".hzq"), hh = qb && find(qb.dataset.h);
           if (hh) { setWhy(hh, qb.dataset.k, wy.dataset.why); render(); }
           return;
         }
-        var dc = e.target.closest("[data-day]"); if (dc) { if (!dc.disabled) daySheet(dc.dataset.day); return; }
-        var mo = e.target.closest("[data-more]"); if (mo) { var hm = find(mo.dataset.more); if (hm) info(hm); return; }
+        var dc = e.target.closest("[data-day]"); if (dc) { if (!dc.disabled) { buzz(6); daySheet(dc.dataset.day); } return; }
+        var mo = e.target.closest("[data-more]"); if (mo) { var hm = find(mo.dataset.more); if (hm) { buzz(6); info(hm); } return; }
         var c = e.target.closest(".hc"); if (!c) return;
         var h = find(c.dataset.h); if (!h) return;
         var k = c.dataset.k;
