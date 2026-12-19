@@ -1802,6 +1802,43 @@ section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column
 .hdc.fu,.hdc.fu:active{transform:none;background:none;border-color:transparent;box-shadow:none;cursor:not-allowed}
 .hdc.fu small,.hdc.fu b{color:rgba(148,163,184,.5);opacity:1}
 #habits .hc.n.tb{border-color:var(--em)}
+/* ===== habits v2: rest days, why chips, amounts, reminders, report, milestones ===== */
+#habits .hc.r{background:none;border:1.5px solid var(--line);opacity:.55}
+#habits .hc.r::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--mute);opacity:.7}
+.hleg .r{background:none;border:1.5px solid var(--line);opacity:.6}
+.hdr.r i{background:none;opacity:.6}.hdr.r em{color:var(--mute)}
+.hzb{display:flex;align-items:center;gap:8px}
+.hzq{position:relative;margin:14px 0 0;padding:12px 40px 12px 14px;border:1px solid var(--line);border-radius:14px 4px 14px 4px;background:var(--tile)}
+.hzq p{margin:0;font-size:13.5px;line-height:1.45}.hzq .hzw{margin-top:8px;font-size:12.5px;font-style:italic;color:var(--mute)}
+.hzc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hzc button,.hzy button{min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 13px system-ui;cursor:pointer}
+.hzc button.on,.hzy button.on{background:rgba(var(--emr),.16);border-color:var(--em);color:var(--em)}
+.hzx{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer}
+.hzy{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 12px 36px;border-bottom:1px solid var(--line)}
+.hzy span{margin-right:2px;font-size:12px;color:var(--mute)}
+.hzs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:3px;border:1px solid var(--line);border-radius:12px 4px 12px 4px;background:var(--tile)}
+.hzs button{min-height:38px;border:0;border-radius:9px 3px 9px 3px;background:none;color:var(--mute);font:600 13.5px system-ui;cursor:pointer}
+.hzs button.on{color:var(--ink);background:rgba(var(--emr),.16);box-shadow:inset 0 0 0 1px rgba(var(--emr),.5)}
+.hzg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.hzd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.hzd button{min-height:40px;padding:0;border:1px solid var(--line);border-radius:10px 3px 10px 3px;background:none;color:var(--mute);font:600 12px system-ui;cursor:pointer}
+.hzd button.on{background:rgba(var(--emr),.16);border-color:var(--em);color:var(--em)}
+.hwhy{margin:0;padding:10px 12px;border-left:3px solid var(--em);border-radius:0 12px 12px 0;background:var(--tile);font-size:13.5px;line-height:1.5;font-style:italic}
+.hzbar{position:relative;display:flex;align-items:flex-end;gap:4px;height:64px;padding-top:4px;border-bottom:1px solid var(--line)}
+.hzbar span{flex:1;min-width:0;border-radius:4px 4px 0 0;background:rgba(var(--emr),.3)}.hzbar span.d{background:var(--em)}
+.hzbar::before{content:"";position:absolute;left:0;right:0;top:4px;border-top:1px dashed var(--mute);opacity:.5}
+.hzr{display:grid;gap:8px}.hzr div{display:grid;grid-template-columns:72px minmax(0,1fr) 26px;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}
+.hzr i{display:block;height:6px;border-radius:3px;background:rgba(var(--emr),.25)}.hzr u{display:block;height:100%;border-radius:3px;background:var(--em);text-decoration:none}
+.hzr b{font-size:12.5px;color:var(--ink);text-align:right}
+.hzw7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:96px}
+.hzw7 div{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:4px;height:100%;font-size:11px;color:var(--mute)}
+.hzw7 span{align-self:end;width:100%;border-radius:5px 5px 0 0;background:rgba(var(--emr),.3)}.hzw7 .lo span{background:var(--red)}.hzw7 .lo{color:var(--red)}
+.hzt{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;max-width:min(92vw,380px);padding:12px 18px;border:1px solid var(--em);border-radius:16px 5px 16px 5px;background:var(--card);color:var(--ink);font:600 14px system-ui;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer}
+.hmj{margin-top:14px}.hmj b{display:block;margin-bottom:8px;font-size:14.5px}
+.hzm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hzm span{display:grid;justify-items:center;gap:4px;padding:10px 4px;border:1px solid var(--line);border-radius:14px 4px 14px 4px;background:var(--tile);font-size:11px;color:var(--mute);opacity:.55}
+.hzm span.got{opacity:1;color:var(--ink);border-color:var(--ic)}.hzm svg{width:24px;height:24px}
+.hzbig{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;border:2px solid var(--ic);background:rgba(255,255,255,.04)}.hzbig svg{width:38px;height:38px}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -1869,6 +1906,7 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 <div class="seg2" role="tablist" aria-label="Progress views"><button type="button" data-go="progress" class="">Days</button><button type="button" data-go="journal" class="on">Journal</button></div>
 <div class="card" id="jg"></div>
 <div class="card"><h2>Milestones <small id="xmsn"></small></h2><ul class="xms" id="xms"></ul></div>
+<div class="card" id="xhm" hidden></div>
 <details class="card" id="xcd" open><summary class="bnf">কার্ড সংগ্রহ <small id="xcn"></small></summary><div id="xdk"></div></details>
 <div class="card"><h2>Journal tree</h2><div class="tree" id="hist"></div>
  </div>
@@ -1998,7 +2036,12 @@ var MOOD={good:{v:[40,40,90],n:[[659.25,0],[880,.11],[1174.7,.22]],t:"sine"},
  cDone:{v:[40,40,40,40,140],n:[[523.25,0],[659.25,.11],[783.99,.22],[1046.5,.33]],t:"triangle",g:.12},
  cFail:{v:[120,60,220],n:[[392,0],[311.13,.18],[233.08,.36]],t:"sine"},
  cSoon:{v:[80,60,80],n:[[880,0],[880,.22]],t:"triangle"},
- urge:{v:[300,150,300,150,300,150,500],n:[[784,0],[987.8,.22],[1174.7,.44],[1568,.66],[1568,1.05],[1568,1.4]],t:"triangle",g:.8,bell:1}};
+ urge:{v:[300,150,300,150,300,150,500],n:[[784,0],[987.8,.22],[1174.7,.44],[1568,.66],[1568,1.05],[1568,1.4]],t:"triangle",g:.8,bell:1},
+ hStep:{v:[25],n:[[587.33,0]],t:"sine"},
+ hDone:{v:[40,40,90],n:[[659.25,0],[880,.1]],t:"sine"},
+ hAll:{v:[40,40,40,40,140],n:[[523.25,0],[659.25,.11],[783.99,.22],[1046.5,.33],[1318.5,.44]],t:"triangle",g:.12},
+ hOff:{v:[20],n:[[392,0]],t:"sine"},
+ hMile:{v:[60,40,60,40,200],n:[[523.25,0],[659.25,.12],[783.99,.24],[1046.5,.36],[1318.5,.5],[1568,.64]],t:"triangle",g:.14}};
 /* the browser only allows sound after a tap, so the urge timer wakes the sound system when it starts */
 function wake(){var Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;try{if(!AC||AC.state==="closed")AC=new Audio();if(AC.state!=="running")AC.resume().catch(function(){})}catch(e){}}
 function mood(v){var m=MOOD[v];if(!m)return;buzz(m.v);var Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
@@ -3913,6 +3956,7 @@ clock();setInterval(clock,1000);
     }).join("");
     $("xmsn").textContent = got + " of " + MSJ.length + " done";
     learnInit(); renderDeck(); $("xcn").textContent = bn(doneDays()) + " / " + bn(T);
+    if (window.drawHabitMilestones) window.drawHabitMilestones();
   }
 
   /* ---------- 6. journey report (one dark page, save as PDF) ---------- */
@@ -3989,19 +4033,35 @@ clock();setInterval(clock,1000);
     if (input.ns6) out.ns6 = 1;
     if (input.cb && DATE_RE.test(input.cb.start)) out.cb = { start: input.cb.start };
     if (Number.isInteger(input.urgeMin) && input.urgeMin >= 1 && input.urgeMin <= URGE_MAX) out.urgeMin = input.urgeMin;
-    out.habits = []; out.hlog = {};
+    out.habits = []; out.hlog = {}; out.hmr = {}; out.hms = {};
     (Array.isArray(input.habits) ? input.habits : []).slice(0, 30).forEach(function (h) {
-      if (!h || !ID_RE.test(h.id) || !text(h.t, 40) || !Number.isInteger(h.n) || h.n < 1 || h.n > 20 || !DATE_RE.test(h.s)) return;
-      var o = { id: h.id, t: text(h.t, 40), n: h.n, s: h.s };
-      if (Array.isArray(h.l) && h.l.length === h.n) o.l = h.l.map(function (x) { return text(x, 12); });
+      if (!h || !ID_RE.test(h.id) || !text(h.t, 40) || !DATE_RE.test(h.s)) return;
+      var q = h.q === true;
+      if (q ? !(typeof h.n === "number" && h.n > 0 && h.n <= 100000) : !(Number.isInteger(h.n) && h.n >= 1 && h.n <= 20)) return;
+      var o = { id: h.id, t: text(h.t, 40), n: q ? Math.round(h.n * 100) / 100 : h.n, s: h.s };
+      if (q) { o.q = true; o.u = text(h.u, 12).trim() || "units"; }
+      else if (Array.isArray(h.l) && h.l.length === h.n) o.l = h.l.map(function (x) { return text(x, 12); });
       if (DATE_RE.test(h.e) && h.e >= h.s) o.e = h.e;
+      if (Array.isArray(h.d)) { var dd = h.d.filter(function (x, i) { return Number.isInteger(x) && x >= 0 && x <= 6 && h.d.indexOf(x) === i; }).sort(); if (dd.length && dd.length < 7) o.d = dd; }
+      if (typeof h.rt === "string" && TIME_RE.test(h.rt)) o.rt = h.rt;
+      if (text(h.w, 120).trim()) o.w = text(h.w, 120).trim();
       out.habits.push(o);
     });
     entries(input.hlog).forEach(function (k) {
       var row = input.hlog[k], c = {};
       if (!DATE_RE.test(k) || !row || typeof row !== "object") return;
-      entries(row).forEach(function (id) { if (ID_RE.test(id) && Number.isInteger(row[id]) && row[id] > 0 && row[id] <= 20) c[id] = row[id]; });
+      entries(row).forEach(function (id) { var x = row[id]; if (ID_RE.test(id) && typeof x === "number" && isFinite(x) && x > 0 && x <= 100000) c[id] = Math.round(x * 100) / 100; });
       if (Object.keys(c).length) out.hlog[k] = c;
+    });
+    entries(input.hmr).forEach(function (k) {
+      var row = input.hmr[k], c = {};
+      if (!DATE_RE.test(k) || !row || typeof row !== "object") return;
+      entries(row).forEach(function (id) { if (ID_RE.test(id) && ["tired", "busy", "forgot", "sick", "other", "skip"].indexOf(row[id]) > -1) c[id] = row[id]; });
+      if (Object.keys(c).length) out.hmr[k] = c;
+    });
+    entries(input.hms).forEach(function (id) {
+      var a2 = input.hms[id];
+      if (ID_RE.test(id) && Array.isArray(a2)) { var m = a2.filter(function (x) { return [7, 21, 40, 100].indexOf(x) > -1; }); if (m.length) out.hms[id] = m; }
     });
     return out;
   };
@@ -4011,32 +4071,103 @@ clock();setInterval(clock,1000);
   /* ---------- habits: a separate tab, a week board with streak, progress and missed days ---------- */
   (function () {
     var PRAY = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
-    var PRESETS = [{ t: "Gym", n: 1 }, { t: "5 daily prayers", n: 5, l: PRAY }, { t: "Sleep early", n: 1 }, { t: "Read Quran", n: 1 }, { t: "Drink water", n: 8 }, { t: "Walk", n: 1 }];
+    var PRESETS = [{ t: "Gym", n: 1 }, { t: "5 daily prayers", n: 5, l: PRAY }, { t: "Sleep early", n: 1 }, { t: "Read Quran", n: 1 }, { t: "Drink water", n: 8 }, { t: "Walk", n: 1 },
+      { t: "Sleep", q: 1, u: "hours", n: 7 }, { t: "Read", q: 1, u: "pages", n: 10 }, { t: "Workout", q: 1, u: "min", n: 30 }];
+    var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], WDO = [1, 2, 3, 4, 5, 6, 0];
+    var REASONS = [["tired", "Tired"], ["busy", "Busy"], ["forgot", "Forgot"], ["sick", "Sick"], ["other", "Other"]];
+    var LOCKP = '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>';
+    var MILES = [[7, "On fire", "#fb923c", '<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>'],
+      [21, "Locked in", "#38bdf8", '<path d="M12 3 4.5 6v5.5c0 4.5 3 8 7.5 9.5 4.5-1.5 7.5-5 7.5-9.5V6Z"/>'],
+      [40, "Unstoppable", "#a78bfa", '<path d="M13 2.5 5 13.5h6l-.5 8 8.5-11.5h-6Z"/>'],
+      [100, "Legend", "#fbbf24", '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>']];
     var FLAME = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>';
     var XIC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     var CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    var REPIC = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>';
     var tt = "tasks";
+    function art(p, c) { return '<svg viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>"; }
     function list() { return Array.isArray(D.habits) ? D.habits : []; }
     function find(id) { return list().filter(function (h) { return h.id === id; })[0]; }
-    function val(h, k) { var r = D.hlog && D.hlog[k]; return r ? (r[h.id] | 0) : 0; }
-    function met(h, k) { return val(h, k) >= h.n; }
+    function fmt(x) { x = Math.round(x * 100) / 100; return x >= 1000 ? (Math.round(x / 100) / 10) + "k" : String(x); }
+    function val(h, k) { var r = D.hlog && D.hlog[k], v = r ? +r[h.id] || 0 : 0; return v > 0 ? Math.round(v * 100) / 100 : 0; }
+    function met(h, k) { return val(h, k) >= h.n - 1e-9; }
+    function sch(h, k) { return !h.d || h.d.indexOf(toDate(k).getDay()) > -1; }
     function pretty(k) { return toDate(k).toLocaleDateString("en-US", { day: "numeric", month: "short" }); }
     function longDay(k) { return toDate(k).toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" }); }
+    function t12(hm) { var p = hm.split(":"), H = +p[0]; return ((H + 11) % 12 + 1) + ":" + p[1] + (H < 12 ? " AM" : " PM"); }
+    function daysText(d) {
+      var s = d.slice().sort().join("");
+      if (s === "12345") return "Weekdays";
+      if (s === "06") return "Weekends";
+      return WDO.filter(function (x) { return d.indexOf(x) > -1; }).map(function (x) { return WD[x]; }).join(" ");
+    }
+    function meta(h) {
+      var o = [];
+      if (h.q) o.push("Goal " + fmt(h.n) + " " + (h.u || "")); else if (h.n > 1) o.push(h.n + " times a day");
+      if (h.d) o.push(daysText(h.d));
+      if (h.rt) o.push("Reminder " + t12(h.rt));
+      return o;
+    }
+    function stepOf(n) { return n >= 100 ? 10 : n >= 20 ? 5 : n >= 5 ? 1 : .5; }
 
-    /* streak = days in a row done (today only counts once it is done), missed = past days not done since the habit began */
+    function on(h, k) { return (h.s || today) <= k && (!h.e || k <= h.e); }
+    function due(h, k) { return on(h, k) && sch(h, k); }
+    function dueList(k) { return list().filter(function (h) { return due(h, k); }); }
+    function span(h) { var s0 = h.s || today; return h.e ? pretty(s0) + " \u2192 " + pretty(h.e) + (h.e < today ? " \u00b7 ended" : "") : "Since " + pretty(s0) + (s0 === today ? " (today)" : ""); }
+
+    /* streak = days in a row done (today only counts once it is done), missed = past scheduled days not done.
+       A rest day (not in the schedule) never breaks the streak and is never missed; if it is done anyway it counts as a bonus. */
     function stats(h) {
-      var s0 = h.s || today, fin = h.e && h.e < today ? h.e : today, run = 0, best = 0, missed = 0, hit = 0, tot = 0, k, g = 0, k0, win = 0;
+      var s0 = h.s || today, fin = h.e && h.e < today ? h.e : today, run = 0, best = 0, missed = 0, hit = 0, tot = 0, k, g = 0, k0, win = 0, got, wk = [0, 0, 0, 0, 0, 0, 0];
       for (k = s0; k <= fin && g < 5000; k = add(k, 1), g++) {
-        if (met(h, k)) { run++; if (run > best) best = run; } else if (k < today) { run = 0; missed++; }
+        got = met(h, k);
+        if (!sch(h, k)) { if (got) { run++; if (run > best) best = run; } continue; }
+        if (got) { run++; if (run > best) best = run; } else if (k < today) { run = 0; missed++; wk[toDate(k).getDay()]++; }
       }
       k0 = add(fin, -29); if (k0 < s0) k0 = s0;
-      for (k = k0, g = 0; k <= fin && g < 40; k = add(k, 1), g++) { win++; if (k === today && !met(h, k)) continue; tot++; if (met(h, k)) hit++; }
-      return { cur: run, best: best, missed: missed, hit: hit, tot: tot, win: win, rate: tot ? Math.round(hit / tot * 100) : 0 };
+      for (k = k0, g = 0; k <= fin && g < 40; k = add(k, 1), g++) {
+        win++; got = met(h, k);
+        if (!sch(h, k) && !got) continue;
+        if (k === today && !got) continue;
+        tot++; if (got) hit++;
+      }
+      return { cur: run, best: best, missed: missed, hit: hit, tot: tot, win: win, wk: wk, rate: tot ? Math.round(hit / tot * 100) : 0 };
     }
-    function on(h, k) { return (h.s || today) <= k && (!h.e || k <= h.e); }
-    function span(h) { var s0 = h.s || today; return h.e ? pretty(s0) + " \u2192 " + pretty(h.e) + (h.e < today ? " \u00b7 ended" : "") : "Since " + pretty(s0) + (s0 === today ? " (today)" : ""); }
-    function allMet(k) { var hs = list().filter(function (h) { return on(h, k); }); return hs.length > 0 && hs.every(function (h) { return met(h, k); }); }
-    function combo() { var k = today, c = 0, g = 0; if (!allMet(k)) k = add(k, -1); while (g++ < 5000 && allMet(k)) { c++; k = add(k, -1); } return c; }
+    function allMet(k) { var hs = dueList(k); return hs.length > 0 && hs.every(function (h) { return met(h, k); }); }
+    function combo() {
+      var k = today, c = 0, g = 0, first = today, hs;
+      list().forEach(function (h) { if ((h.s || today) < first) first = h.s || today; });
+      while (k >= first && g++ < 5000) {
+        hs = dueList(k);
+        if (hs.length) {
+          if (hs.every(function (h) { return met(h, k); })) c++; else if (k !== today) break;
+        }
+        k = add(k, -1);
+      }
+      return c;
+    }
+
+    /* why a day was missed: one tap */
+    function why(h, k) { return (D.hmr && D.hmr[k] && D.hmr[k][h.id]) || ""; }
+    function setWhy(h, k, code) {
+      if (!D.hmr) D.hmr = {};
+      var r = D.hmr[k] || (D.hmr[k] = {});
+      if (code === "skip" || (code && r[h.id] !== code)) r[h.id] = code; else delete r[h.id];
+      if (!Object.keys(r).length) delete D.hmr[k];
+      buzz(15); save();
+    }
+    function askBox() {
+      var y = add(today, -1), hs = list(), i, h, c;
+      for (i = 0; i < hs.length; i++) {
+        h = hs[i];
+        if (due(h, y) && !met(h, y) && !why(h, y)) {
+          c = REASONS.map(function (r) { return '<button type="button" data-why="' + r[0] + '">' + r[1] + "</button>"; }).join("");
+          return '<div class="hzq" data-h="' + h.id + '" data-k="' + y + '"><p><b>Yesterday you missed ' + esc(h.t) + ".</b> Why?</p>" + '<div class="hzc">' + c + "</div>"
+            + (h.w ? '<p class="hzw">Remember why: ' + esc(h.w) + "</p>" : "") + '<button type="button" class="hzx" data-why="skip" aria-label="Skip">' + XIC + "</button></div>";
+        }
+      }
+      return "";
+    }
 
     var hsl = null;
     function range() {
@@ -4047,10 +4178,9 @@ clock();setInterval(clock,1000);
       return [a, b];
     }
     function head(r) {
-      var o = "", k, g = 0, d, act, dn2, c, small;
+      var o = "", k, g = 0, d, c, small;
       for (k = r[0]; k <= r[1] && g < 400; k = add(k, 1), g++) {
         d = toDate(k);
-        act = list().filter(function (h) { return on(h, k); });
         c = (k === today ? "t " : k < today ? "pa" : "fu");
         small = k === today ? "Today" : (d.getDate() === 1 || k === r[0]) ? d.toLocaleDateString("en-US", { month: "short" }) : d.toLocaleDateString("en-US", { weekday: "short" });
         o += '<button type="button" class="hdc ' + c + '" data-day="' + k + '"' + (k > today ? ' disabled aria-disabled="true"' : "") + ' aria-label="' + longDay(k) + '"><small>' + small + "</small><b>" + d.getDate() + "</b></button>";
@@ -4058,17 +4188,21 @@ clock();setInterval(clock,1000);
       return '<div class="hrw hd" id="hhd">' + o + "</div>";
     }
     function cell(h, k) {
-      var v = val(h, k), s0 = h.s || today, c, g = "", lab;
-      if (v >= h.n) { c = "d"; g = "\u2713"; lab = "done"; } else if (v > 0) { c = "p"; g = v; lab = v + " of " + h.n + " done"; } else if (k > today) { c = "n"; lab = "not yet"; } else if (h.e && k > h.e) { c = "n"; lab = "after the end date"; } else if (k < s0) { c = k === today ? "n tb" : "n"; lab = k === today ? "starts " + pretty(s0) : "before you started"; } else if (k === today) { c = "t"; lab = "not done yet"; } else { c = "x"; g = "\u00d7"; lab = "missed"; }
+      var v = val(h, k), s0 = h.s || today, c, g = "", lab, u = h.q ? " " + (h.u || "") : "";
+      if (v >= h.n - 1e-9) { c = "d"; g = "\u2713"; lab = "done"; }
+      else if (v > 0) { c = "p"; g = h.q ? fmt(v) : v; lab = fmt(v) + " of " + fmt(h.n) + u + " done"; }
+      else if (k > today) { c = "n"; lab = "not yet"; }
+      else if (h.e && k > h.e) { c = "n"; lab = "after the end date"; }
+      else if (k < s0) { c = k === today ? "n tb" : "n"; lab = k === today ? "starts " + pretty(s0) : "before you started"; }
+      else if (!sch(h, k)) { c = "r"; lab = "rest day"; }
+      else if (k === today) { c = "t"; lab = "not done yet"; }
+      else { c = "x"; g = "\u00d7"; lab = "missed"; }
       return '<button type="button" class="hc ' + c + '" data-h="' + h.id + '" data-k="' + k + '" aria-label="' + esc(h.t) + ", " + longDay(k) + ": " + lab + '">' + g + "</button>";
     }
     function block(h, r) {
-      var st = stats(h), k, g = 0, cells = "", sub = [];
+      var st = stats(h), k, g = 0, cells = "", mt = meta(h);
       for (k = r[0]; k <= r[1] && g < 400; k = add(k, 1), g++) cells += '<span class="hcw">' + cell(h, k) + "</span>";
-      if (h.n > 1) sub.push(h.n + " times a day");
-      sub.push(st.missed + " missed");
-      sub.push(st.tot ? st.rate + "% " + (st.win < 30 ? "since start" : "last 30 days") : "just started");
-      var since = '<span class="hsn">' + span(h) + (h.n > 1 ? " \u00b7 " + h.n + " times a day" : "") + "</span>";
+      var since = '<span class="hsn">' + span(h) + (mt.length ? " \u00b7 " + esc(mt.join(" \u00b7 ")) : "") + "</span>";
       return '<section class="hb"><button type="button" class="hbh" data-more="' + h.id + '" aria-label="Details of ' + esc(h.t) + '"><span class="nm"><b>' + esc(h.t) + "</b>" + since + '</span><span class="sk' + (st.cur ? "" : " no") + '" aria-label="' + st.cur + ' day streak">' + FLAME + (st.cur ? st.cur : "0") + '</span><span class="ch">' + CHEV + "</span></button>"
         + '<div class="hrw">' + cells + "</div></section>";
     }
@@ -4081,22 +4215,23 @@ clock();setInterval(clock,1000);
     }
     function render() {
       var box = $("habits"); if (!box) return;
-      var hs = list(), dn = 0, h, cb, ac = hs.filter(function (x) { return on(x, today); });
+      var hs = list(), dn = 0, h, cb, ac = dueList(today);
       ac.forEach(function (x) { if (met(x, today)) dn++; });
       if ($("htb")) $("htb").textContent = ac.length ? dn + "/" + ac.length : "";
+      try { drawHabitMilestones(); } catch (e) { }
       if (!hs.length) {
         box.innerHTML = '<div class="emp"><b>No habits yet</b><p>Track what you want to do every day, like Gym, 5 daily prayers or sleeping early. You will see your streak and missed days.</p><button type="button" class="go" id="hadd">Add your first habit</button></div>';
         return;
       }
       cb = combo(); var rg = range(), oldsc = $("hsc"); if (oldsc && oldsc.clientWidth) hsl = oldsc.scrollLeft;
-      h = '<div class="hsum"><b>' + (ac.length ? dn + "<span>/" + ac.length + " today</span>" : "<span>No habit today</span>") + "</b>" + (cb ? "<em aria-label=\"" + cb + " day all-habit streak\">" + FLAME + cb + (cb === 1 ? " day" : " days") + "</em>" : "") + '<button type="button" class="hplus" id="hadd" aria-label="Add a habit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>'
+      h = '<div class="hsum"><b>' + (ac.length ? dn + "<span>/" + ac.length + " today</span>" : "<span>No habit today</span>") + "</b>" + (cb ? "<em aria-label=\"" + cb + " day all-habit streak\">" + FLAME + cb + (cb === 1 ? " day" : " days") + "</em>" : "")
+        + '<span class="hzb"><button type="button" class="hplus" id="hrep" aria-label="Weekly report">' + REPIC + '</button><button type="button" class="hplus" id="hadd" aria-label="Add a habit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span></div>'
         + '<div class="bar" style="margin:8px 0 0"><i style="width:' + (ac.length ? dn / ac.length * 100 : 0) + '%"></i></div>'
+        + askBox()
         + '<div class="hsc" id="hsc"><div class="hin">' + head(rg) + hs.map(function (x) { return block(x, rg); }).join("") + "</div></div>"
-        + '<div class="hleg"><span><i class="d">\u2713</i>Done</span><span><i class="x">\u00d7</i>Missed</span><span><i class="t"></i>Today</span><span><i class="n"></i>Before start</span></div>'
-;
-      box.innerHTML = h; layout(r0(rg));
+        + '<div class="hleg"><span><i class="d">\u2713</i>Done</span><span><i class="x">\u00d7</i>Missed</span><span><i class="t"></i>Today</span><span><i class="r"></i>Rest day</span><span><i class="n"></i>Before start</span></div>';
+      box.innerHTML = h; layout();
     }
-    function r0(rg) { return rg; }
     function layout() {
       var sc = $("hsc"); if (!sc || !sc.clientWidth) return;
       sc.style.setProperty("--bw", sc.clientWidth + "px"); [].forEach.call(sc.querySelectorAll(".hb"), function (b) { b.style.setProperty("--th", b.offsetHeight + "px"); });
@@ -4105,32 +4240,68 @@ clock();setInterval(clock,1000);
     }
     window.addEventListener("resize", function () { try { layout(); } catch (e) { } });
 
-    /* tap a date: every habit tracked on that day, with its state */
+    /* tap a date: every habit tracked on that day, with its state. A missed day can get a reason with one tap. */
     function daySheet(k) {
       var act = list().filter(function (h) { return on(h, k); }), o = "", n = 0;
       act.forEach(function (h) {
-        var v = val(h, k), ok = v >= h.n, st = ok ? "Done" : v > 0 ? v + " of " + h.n : k > today ? "Not yet" : k === today ? "Not done yet" : "Missed";
+        var v = val(h, k), ok = v >= h.n - 1e-9, sc = sch(h, k), miss = k < today && sc && !ok;
+        var st = ok ? "Done" : v > 0 ? fmt(v) + " of " + fmt(h.n) : k > today ? "Not yet" : !sc ? "Rest day" : k === today ? "Not done yet" : "Missed";
+        var cl = ok ? "d" : v > 0 ? "p" : k > today ? "f" : !sc ? "r" : k === today ? "t" : "x";
+        var gl = ok ? "\u2713" : v > 0 ? (h.q ? fmt(v) : v) : (k > today || k === today || !sc) ? "" : "\u00d7";
         if (ok) n++;
-        o += '<button type="button" class="hdr ' + (ok ? "d" : v > 0 ? "p" : k > today ? "f" : k === today ? "t" : "x") + '" data-h="' + h.id + '"><i>' + (ok ? "\u2713" : v > 0 ? v : k > today || k === today ? "" : "\u00d7") + '</i><span class="nm"><b>' + esc(h.t) + "</b><small>" + (h.n > 1 ? h.n + " times a day" : "Once a day") + '</small></span><em>' + st + "</em></button>";
+        o += '<button type="button" class="hdr ' + cl + '" data-h="' + h.id + '"><i>' + gl + '</i><span class="nm"><b>' + esc(h.t) + "</b><small>" + esc(meta(h).join(" \u00b7 ") || "Once a day") + "</small></span><em>" + st + "</em></button>";
+        if (miss) {
+          var cur = why(h, k);
+          o += '<div class="hzy" data-h="' + h.id + '" data-k="' + k + '"><span>Why?</span>' + REASONS.map(function (r) { return '<button type="button" data-why="' + r[0] + '" class="' + (cur === r[0] ? "on" : "") + '">' + r[1] + "</button>"; }).join("") + "</div>";
+        }
       });
       modal('<div class="hf"><div class="hfh"><h3>' + longDay(k) + '</h3><button type="button" class="hx" id="hcn" aria-label="Close">' + XIC + "</button></div>"
-        + (act.length ? '<p class="hhelp">' + n + " of " + act.length + " habit" + (act.length === 1 ? "" : "s") + " done" + (k > today ? "" : "") + "</p>" + '<div class="hdl" id="hdl2">' + o + "</div>" : '<p class="hhelp">No habit was tracked on this day.</p>')
+        + (act.length ? '<p class="hhelp">' + n + " of " + act.length + " habit" + (act.length === 1 ? "" : "s") + " done</p>" + '<div class="hdl" id="hdl2">' + o + "</div>" : '<p class="hhelp">No habit was tracked on this day.</p>')
         + "</div>");
       $("hcn").onclick = close;
       if ($("hdl2")) $("hdl2").onclick = function (e) {
-        var b = e.target.closest("[data-h]"); if (!b || k > today) return; var h = find(b.dataset.h); if (!h) return;
-        if (h.n > 1) { dayPick(h, k); return; }
-        set(h, k, val(h, k) >= 1 ? 0 : 1); daySheet(k);
+        var wy = e.target.closest("[data-why]");
+        if (wy) { var bx = wy.closest(".hzy"), hw = bx && find(bx.dataset.h); if (hw) { setWhy(hw, k, wy.dataset.why); render(); daySheet(k); } return; }
+        var b = e.target.closest(".hdr[data-h]"); if (!b || k > today) return; var h = find(b.dataset.h); if (!h) return;
+        pick(h, k, function () { daySheet(k); });
       };
+    }
+    /* one place that decides how a habit is logged: amount, several times, or done / not done */
+    function pick(h, k, back) {
+      if (h.q) { amtPick(h, k); return; }
+      if (h.n > 1) { dayPick(h, k); return; }
+      set(h, k, val(h, k) >= 1 ? 0 : 1); if (back) back();
+    }
+
+    /* a new streak milestone (7, 21, 40, 100 days) is remembered, played and added to the Journal */
+    function newMile(h) {
+      var cur = stats(h).cur, got = (D.hms && D.hms[h.id]) || [], fresh = MILES.filter(function (m) { return cur >= m[0] && got.indexOf(m[0]) < 0; });
+      if (!fresh.length) return null;
+      if (!D.hms) D.hms = {};
+      D.hms[h.id] = got.concat(fresh.map(function (m) { return m[0]; }));
+      return fresh[fresh.length - 1];
+    }
+    function celebrate(h, m) {
+      mood("hMile");
+      modal('<div class="hf" style="text-align:center;justify-items:center"><div class="hzbig" style="--ic:' + m[2] + '">' + art(m[3], m[2]) + "</div><h3>" + m[0] + "-day streak!</h3>"
+        + '<p class="hhelp">' + esc(h.t) + " \u00b7 " + m[1] + ". A new card was added to your Journal.</p>"
+        + '<div class="hbt one"><button type="button" class="pri" id="hok">Nice</button></div></div>');
+      $("hok").onclick = close;
     }
 
     function set(h, k, v) {
       if (!D.hlog) D.hlog = {};
-      var r = D.hlog[k] || (D.hlog[k] = {});
-      if (v > 0) r[h.id] = Math.min(v, h.n); else delete r[h.id];
+      var wasAll = allMet(k), r = D.hlog[k] || (D.hlog[k] = {}), ms = null;
+      v = h.q ? Math.round(Math.max(0, Math.min(v, 100000)) * 100) / 100 : Math.min(v, h.n);
+      if (v > 0) r[h.id] = v; else delete r[h.id];
       if (!Object.keys(r).length) delete D.hlog[k];
-      buzz(v >= h.n ? [40, 40, 90] : 40);
+      var done = v >= h.n - 1e-9;
+      if (done && D.hmr && D.hmr[k] && D.hmr[k][h.id]) { delete D.hmr[k][h.id]; if (!Object.keys(D.hmr[k]).length) delete D.hmr[k]; }
+      if (done) ms = newMile(h);
+      /* vibration + sound: soft tick for one step, two notes when a habit is done, a tune when all habits of the day are done, a low note when undone */
+      if (!ms) mood(v <= 0 ? "hOff" : done ? (!wasAll && allMet(k) ? "hAll" : "hDone") : "hStep");
       save(); render();
+      if (ms) celebrate(h, ms);
     }
 
     /* habits done several times a day: pick each time for that day (like each prayer) */
@@ -4139,19 +4310,46 @@ clock();setInterval(clock,1000);
       for (q = 0; q < h.n; q++) o += '<button type="button" data-i="' + q + '" class="' + (v > q ? "on" : "") + '"><i>\u2713</i>' + esc(h.l && h.l[q] ? h.l[q] : String(q + 1)) + "</button>";
       modal('<div class="hf"><div class="hfh"><h3>' + esc(h.t) + '</h3><button type="button" class="hx" id="hcn" aria-label="Close">' + XIC + "</button></div>"
         + '<p class="hhelp">' + longDay(k) + " \u00b7 " + v + " of " + h.n + " done. Tap each one you finished.</p>"
+        + (h.w ? '<p class="hwhy">' + esc(h.w) + "</p>" : "")
         + '<div class="hpg" id="hpg">' + o + "</div>"
         + '<div class="hbt one"><button type="button" id="hcl">Clear</button></div></div>');
       $("hcn").onclick = close;
       $("hcl").onclick = function () { set(h, k, 0); dayPick(h, k); };
       $("hpg").onclick = function (e) { var b = e.target.closest("[data-i]"); if (!b) return; var i = +b.dataset.i; set(h, k, v === i + 1 ? i : i + 1); dayPick(h, k); };
     }
+    /* habits counted in an amount (hours, pages, minutes): type or step the number for that day */
+    function amtPick(h, k) {
+      var v = val(h, k), step = stepOf(h.n), u = esc(h.u || "");
+      modal('<div class="hf"><div class="hfh"><h3>' + esc(h.t) + '</h3><button type="button" class="hx" id="hcn" aria-label="Close">' + XIC + "</button></div>"
+        + '<p class="hhelp">' + longDay(k) + " \u00b7 goal " + fmt(h.n) + " " + u + "</p>"
+        + (h.w ? '<p class="hwhy">' + esc(h.w) + "</p>" : "")
+        + '<div class="hnr"><button type="button" id="hmn" aria-label="Less">\u2212</button><input id="hv" class="in" type="number" inputmode="decimal" min="0" step="any" value="' + (v || "") + '" placeholder="0"><button type="button" id="hpl" aria-label="More">+</button></div>'
+        + '<p class="hhelp" id="hvh"></p>'
+        + '<div class="hbt"><button type="button" id="hcl">Clear</button><button type="button" class="pri" id="hsv">Save</button></div>'
+        + '<div class="hbt one"><button type="button" id="hgl">Set to goal (' + fmt(h.n) + " " + u + ")</button></div></div>");
+      var inp = $("hv"), note = function () { var x = parseFloat(inp.value) || 0; $("hvh").textContent = fmt(x) + " of " + fmt(h.n) + " " + (h.u || "") + (x >= h.n - 1e-9 ? " \u00b7 goal reached" : ""); };
+      note(); inp.oninput = note;
+      $("hcn").onclick = close;
+      $("hmn").onclick = function () { inp.value = Math.max(0, Math.round(((parseFloat(inp.value) || 0) - step) * 100) / 100); note(); };
+      $("hpl").onclick = function () { inp.value = Math.round(((parseFloat(inp.value) || 0) + step) * 100) / 100; note(); };
+      $("hgl").onclick = function () { inp.value = h.n; note(); };
+      $("hcl").onclick = function () { set(h, k, 0); close(); };
+      $("hsv").onclick = function () { set(h, k, Math.max(0, parseFloat(inp.value) || 0)); close(); };
+    }
 
     function form(h) {
-      var v = h || { t: "", n: 1 }, lab = h && h.l ? h.l : null, used = list().map(function (x) { return x.t.toLowerCase(); });
+      var v = h || { t: "", n: 1 }, q = !!v.q, lab = h && h.l ? h.l : null, used = list().map(function (x) { return x.t.toLowerCase(); });
+      var days = v.d ? v.d : [0, 1, 2, 3, 4, 5, 6];
+      var chips = WDO.map(function (d) { return '<button type="button" data-d="' + d + '" class="' + (days.indexOf(d) > -1 ? "on" : "") + '">' + WD[d] + "</button>"; }).join("");
       modal('<div class="hf"><div class="hfh"><h3>' + (h ? "Edit habit" : "New habit") + '</h3><button type="button" class="hx" id="hcn" aria-label="Close">' + XIC + "</button></div>"
         + (h ? "" : '<label>Quick add</label><div class="hpz" id="hpz">' + PRESETS.map(function (p, i) { return used.indexOf(p.t.toLowerCase()) > -1 ? "" : '<button type="button" data-p="' + i + '">' + esc(p.t) + "</button>"; }).join("") + "</div>")
         + '<label for="ht">Habit name</label><input id="ht" class="in" maxlength="40" value="' + esc(v.t) + '" placeholder="Example: Gym">'
-        + '<label for="hn">How many times a day?</label><div class="hnr"><button type="button" id="hmn" aria-label="Less">\u2212</button><input id="hn" class="in" type="number" inputmode="numeric" min="1" max="20" value="' + v.n + '"><button type="button" id="hpl" aria-label="More">+</button></div>'
+        + "<label>How do you track it?</label>" + '<div class="hzs" id="hty"><button type="button" data-ty="0" class="' + (q ? "" : "on") + '">Times a day</button><button type="button" data-ty="1" class="' + (q ? "on" : "") + '">An amount</button></div>'
+        + '<div id="hgt"' + (q ? " hidden" : "") + '><label for="hn">How many times a day?</label><div class="hnr"><button type="button" id="hmn" aria-label="Less">\u2212</button><input id="hn" class="in" type="number" inputmode="numeric" min="1" max="20" value="' + (q ? 1 : v.n) + '"><button type="button" id="hpl" aria-label="More">+</button></div></div>'
+        + '<div id="hga"' + (q ? "" : " hidden") + '><label for="hg">Goal for each day</label><div class="hzg"><input id="hg" class="in" type="number" inputmode="decimal" min="0" step="any" value="' + (q ? v.n : "") + '" placeholder="7"><input id="hu" class="in" maxlength="12" value="' + esc(q ? v.u || "" : "") + '" placeholder="hours"></div></div>'
+        + "<label>Which days?</label>" + '<div class="hzd" id="hzd">' + chips + "</div>" + '<p class="hhelp">A day you switch off is a rest day. It is never counted as missed.</p>'
+        + '<label for="hr">Reminder time (optional)</label><input id="hr" class="in" type="time" value="' + (v.rt || "") + '">'
+        + '<label for="hw">Why do you do this? (optional)</label><input id="hw" class="in" maxlength="120" value="' + esc(v.w || "") + '" placeholder="Example: My body is an amanah">'
         + '<label for="hs">Start date</label><input id="hs" class="in" type="date" value="' + (v.s || today) + '">'
         + '<label for="he">End date (optional)</label><input id="he" class="in" type="date" value="' + (v.e || "") + '">'
         + '<p id="hm" class="hmsg"></p>'
@@ -4160,60 +4358,174 @@ clock();setInterval(clock,1000);
       $("hcn").onclick = close;
       $("hmn").onclick = function () { $("hn").value = Math.max(1, (+$("hn").value || 1) - 1); lab = null; };
       $("hpl").onclick = function () { $("hn").value = Math.min(20, (+$("hn").value || 1) + 1); lab = null; };
+      var setType = function (x) {
+        q = x; lab = null;
+        [].forEach.call($("hty").querySelectorAll("button"), function (b) { b.classList.toggle("on", (b.dataset.ty === "1") === q); });
+        $("hgt").hidden = q; $("hga").hidden = !q;
+      };
+      $("hty").onclick = function (e) { var b = e.target.closest("[data-ty]"); if (b) setType(b.dataset.ty === "1"); };
+      $("hzd").onclick = function (e) { var b = e.target.closest("[data-d]"); if (b) b.classList.toggle("on"); };
       if ($("hpz")) $("hpz").onclick = function (e) {
         var b = e.target.closest("[data-p]"); if (!b) return; var p = PRESETS[+b.dataset.p];
-        $("ht").value = p.t; $("hn").value = p.n; lab = p.l || null; bad(""); buzz(6);
+        $("ht").value = p.t; setType(!!p.q);
+        if (p.q) { $("hg").value = p.n; $("hu").value = p.u; } else $("hn").value = p.n;
+        lab = p.l || null; bad(""); buzz(6);
       };
       if ($("hdl")) $("hdl").onclick = function () {
         confirmBox("Delete this habit? Its streak and history will be removed. This cannot be undone.", "Delete", function () {
           D.habits = list().filter(function (x) { return x.id !== h.id; });
           if (D.hlog) Object.keys(D.hlog).forEach(function (k) { delete D.hlog[k][h.id]; if (!Object.keys(D.hlog[k]).length) delete D.hlog[k]; });
+          if (D.hmr) Object.keys(D.hmr).forEach(function (k) { delete D.hmr[k][h.id]; if (!Object.keys(D.hmr[k]).length) delete D.hmr[k]; });
+          if (D.hms) delete D.hms[h.id];
           save(); close(); render();
         });
       };
       $("hsv").onclick = function () {
-        var t = $("ht").value.trim().slice(0, 40), n = Math.round(+$("hn").value);
+        var t = $("ht").value.trim().slice(0, 40), n, u = "", dd = [], rt = $("hr").value, w = $("hw").value.trim().slice(0, 120);
         if (!t) return bad("Write the habit name.");
-        if (!(n >= 1 && n <= 20)) return bad("Times per day must be from 1 to 20.");
+        if (q) {
+          n = Math.round(parseFloat($("hg").value) * 100) / 100; u = $("hu").value.trim().slice(0, 12);
+          if (!(n > 0 && n <= 100000)) return bad("Write the goal for each day, like 7.");
+          if (!u) return bad("Write the unit, like hours or pages.");
+        } else {
+          n = Math.round(+$("hn").value);
+          if (!(n >= 1 && n <= 20)) return bad("Times per day must be from 1 to 20.");
+        }
+        [].forEach.call($("hzd").querySelectorAll(".on"), function (b) { dd.push(+b.dataset.d); });
+        if (!dd.length) return bad("Choose at least one day.");
+        if (rt && !/^([01]\d|2[0-3]):[0-5]\d$/.test(rt)) return bad("The reminder time is not valid.");
         var sv = $("hs").value, ev = $("he").value;
         if (!/^\d{4}-\d{2}-\d{2}$/.test(sv)) return bad("Choose the start date.");
         if (ev && !/^\d{4}-\d{2}-\d{2}$/.test(ev)) return bad("The end date is not valid.");
         if (ev && ev < sv) return bad("The end date must be on or after the start date.");
         if (sv > add(today, 365)) return bad("The start date is too far away.");
-        if (h) { h.t = t; h.n = n; h.s = sv; if (ev) h.e = ev; else delete h.e; if (lab && lab.length === n) h.l = lab; else delete h.l; }
-        else {
+        var o = h;
+        if (!o) {
           if (!Array.isArray(D.habits)) D.habits = [];
           if (D.habits.length >= 30) return bad("You can keep up to 30 habits.");
-          var o = { id: "h" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), t: t, n: n, s: sv };
-          if (ev) o.e = ev;
-          if (lab && lab.length === n) o.l = lab;
-          D.habits.push(o);
+          o = { id: "h" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36) };
         }
+        o.t = t; o.n = n; o.s = sv;
+        if (ev) o.e = ev; else delete o.e;
+        if (q) { o.q = true; o.u = u; } else { delete o.q; delete o.u; }
+        if (dd.length < 7) o.d = dd.sort(); else delete o.d;
+        if (rt) o.rt = rt; else delete o.rt;
+        if (w) o.w = w; else delete o.w;
+        if (!q && lab && lab.length === n) o.l = lab; else delete o.l;
+        if (!h) D.habits.push(o);
+        if (rt && window.chAsk) try { window.chAsk(); } catch (e) { }
         save(); close(); render();
       };
       setTimeout(function () { try { if (!h) $("ht").focus(); } catch (e) { } }, 250);
     }
 
+    function bars(h) {
+      var o = "", i, k, v;
+      for (i = 13; i >= 0; i--) { k = add(today, -i); v = val(h, k); o += '<span class="' + (v >= h.n - 1e-9 ? "d" : "") + '" style="height:' + (v > 0 ? Math.max(8, Math.min(100, Math.round(v / h.n * 100))) : 3) + '%" title="' + pretty(k) + ": " + fmt(v) + '"></span>'; }
+      return '<div class="hzbar">' + o + "</div>";
+    }
+    function missWhy(h) {
+      var c = {}, tot = 0;
+      Object.keys(D.hmr || {}).forEach(function (k) { var r = D.hmr[k][h.id]; if (r && r !== "skip") { c[r] = (c[r] || 0) + 1; tot++; } });
+      if (!tot) return "";
+      return '<div class="hzr">' + REASONS.filter(function (r) { return c[r[0]]; }).sort(function (a, b) { return c[b[0]] - c[a[0]]; }).map(function (r) { return "<div><span>" + r[1] + '</span><i><u style="width:' + Math.round(c[r[0]] / tot * 100) + '%"></u></i><b>' + c[r[0]] + "</b></div>"; }).join("") + "</div>";
+    }
     function info(h) {
-      var st = stats(h), cells = "", i, k, cl, off, s0 = h.s || today;
-      for (i = 34; i >= 0; i--) { k = add(today, -i); off = k < s0 || k > today || (h.e && k > h.e); cl = off ? "n" : met(h, k) ? "d" : val(h, k) > 0 ? "p" : k === today ? "t" : "x"; cells += '<button type="button" class="' + cl + '"' + (off ? " disabled" : "") + ' data-k="' + k + '" aria-label="' + longDay(k) + (off ? ", not tracked" : "") + '"></button>'; }
+      var st = stats(h), cells = "", i, k, cl, off, s0 = h.s || today, mx = 0, mi = -1, mt = meta(h);
+      for (i = 34; i >= 0; i--) { k = add(today, -i); off = k < s0 || k > today || (h.e && k > h.e); cl = off ? "n" : met(h, k) ? "d" : val(h, k) > 0 ? "p" : k === today ? "t" : !sch(h, k) ? "r" : "x"; cells += '<button type="button" class="' + cl + '"' + (off ? " disabled" : "") + ' data-k="' + k + '" aria-label="' + longDay(k) + (off ? ", not tracked" : "") + '"></button>'; }
+      st.wk.forEach(function (c, d) { if (c > mx) { mx = c; mi = d; } });
+      var wy = missWhy(h), tiles = MILES.map(function (m) { var ok = st.best >= m[0]; return '<span class="' + (ok ? "got" : "") + '" style="--ic:' + m[2] + '">' + art(ok ? m[3] : LOCKP, ok ? m[2] : "currentColor") + "<small>" + m[0] + " days</small></span>"; }).join("");
       modal('<div class="hf"><div class="hfh"><h3>' + esc(h.t) + '</h3><button type="button" class="hx" id="hcn" aria-label="Close">' + XIC + "</button></div>"
-        + '<p class="hhelp">' + (h.n > 1 ? h.n + " times a day" : "Once a day") + " \u00b7 " + span(h).replace(/^Since/, "since") + "</p>"
+        + '<p class="hhelp">' + esc(mt.concat([span(h).replace(/^Since/, "since")]).join(" \u00b7 ")) + "</p>"
+        + (h.w ? '<p class="hwhy">' + esc(h.w) + "</p>" : "")
         + '<div class="hst"><span><b>' + st.cur + "</b>day streak</span><span><b>" + st.best + "</b>best streak</span><span><b>" + st.missed + "</b>missed days</span></div>"
         + "<label>" + (st.win < 30 ? "Since the start" : "Last 30 days") + "</label>"
         + '<div class="bar" style="margin:0"><i style="width:' + st.rate + '%"></i></div>'
         + '<p class="hhelp">Done on ' + st.hit + " of " + st.tot + " day" + (st.tot === 1 ? "" : "s") + " (" + st.rate + "%)</p>"
+        + (h.q ? "<label>Last 14 days (dashed line = goal)</label>" + bars(h) : "")
+        + "<label>Why you miss</label>"
+        + (st.missed ? (wy || '<p class="hhelp">Tap a missed day in the board to say why. You will see the pattern here.</p>') + (mx >= 2 ? '<p class="hhelp">You miss most on <b>' + WD[mi] + "</b> (" + mx + " of " + st.missed + " missed days).</p>" : "") : '<p class="hhelp">No missed days. Keep going.</p>')
+        + "<label>Milestones</label>" + '<div class="hzm">' + tiles + "</div>"
         + "<label>Last 5 weeks</label>" + '<div class="hcal" id="hcal">' + cells + "</div>"
-        + '<p class="hhelp">Filled = done. Tap a tracked day to fix it. Other days are off.</p>'
+        + '<p class="hhelp">Filled = done. Tap a tracked day to fix it. Faint = rest day.</p>'
         + '<div class="hbt one"><button type="button" id="hed">Edit habit</button></div></div>');
       $("hcn").onclick = close;
       $("hed").onclick = function () { form(h); };
       $("hcal").onclick = function (e) {
         var b = e.target.closest("[data-k]"); if (!b || b.disabled) return; var d = b.dataset.k;
-        if (h.n > 1) { dayPick(h, d); return; }
-        set(h, d, val(h, d) >= h.n ? 0 : h.n); info(h);
+        pick(h, d, function () { info(h); });
       };
     }
+
+    /* weekly report: this week against last week, best and weakest habit, strongest and weakest weekday, why days were missed */
+    function pStat(a, b, only) {
+      var dueN = 0, done = 0, k, g = 0;
+      for (k = a; k <= b && g < 400; k = add(k, 1), g++) list().forEach(function (h) {
+        if ((only && only !== h) || !due(h, k)) return;
+        var ok = met(h, k); if (k === today && !ok) return;
+        dueN++; if (ok) done++;
+      });
+      return { due: dueN, done: done, rate: dueN ? Math.round(done / dueN * 100) : 0 };
+    }
+    function report() {
+      var a = add(today, -6), tw = pStat(a, today), lw = pStat(add(today, -13), add(today, -7)), rows = [], wd = [0, 0, 0, 0, 0, 0, 0], wn = [0, 0, 0, 0, 0, 0, 0], k, g = 0, low = -1, lr = 101, rs = {}, rt = 0;
+      list().forEach(function (h) { var p = pStat(a, today, h); if (p.due >= 2) rows.push({ h: h, p: p }); });
+      rows.sort(function (x, y) { return y.p.rate - x.p.rate; });
+      for (k = add(today, -55); k <= today && g < 60; k = add(k, 1), g++) list().forEach(function (h) {
+        if (!due(h, k)) return; var ok = met(h, k); if (k === today && !ok) return;
+        var d = toDate(k).getDay(); wn[d]++; if (ok) wd[d]++;
+      });
+      WDO.forEach(function (d) { if (wn[d] >= 3) { var r = Math.round(wd[d] / wn[d] * 100); if (r < lr) { lr = r; low = d; } } });
+      for (k = add(today, -27), g = 0; k <= today && g < 30; k = add(k, 1), g++) Object.keys((D.hmr && D.hmr[k]) || {}).forEach(function (id) { var r = D.hmr[k][id]; if (r && r !== "skip") { rs[r] = (rs[r] || 0) + 1; rt++; } });
+      var delta = lw.due ? tw.rate - lw.rate : null;
+      var w7 = WDO.map(function (d) { var r = wn[d] >= 1 ? Math.round(wd[d] / wn[d] * 100) : 0; return '<div class="' + (d === low ? "lo" : "") + '"><span style="height:' + Math.max(4, r) + '%"></span>' + WD[d].charAt(0) + "</div>"; }).join("");
+      var top = REASONS.filter(function (r) { return rs[r[0]]; }).sort(function (x, y) { return rs[y[0]] - rs[x[0]]; });
+      modal('<div class="hf"><div class="hfh"><h3>Weekly report</h3><button type="button" class="hx" id="hcn" aria-label="Close">' + XIC + "</button></div>"
+        + '<p class="hhelp">' + pretty(a) + " \u2013 " + pretty(today) + "</p>"
+        + (tw.due ? '<div class="hst"><span><b>' + tw.rate + "%</b>this week</span><span><b>" + (delta === null ? "\u2013" : (delta > 0 ? "+" : "") + delta + "%") + "</b>vs last week</span><span><b>" + tw.done + "/" + tw.due + "</b>done</span></div>" : '<p class="hhelp">Nothing to report yet. Tick a few habits and come back.</p>')
+        + (rows.length ? "<label>Habits this week</label>" + '<div class="hzr">' + rows.map(function (x) { return "<div><span>" + esc(x.h.t.slice(0, 9)) + '</span><i><u style="width:' + x.p.rate + '%"></u></i><b>' + x.p.rate + "</b></div>"; }).join("") + "</div>"
+          + (rows.length > 1 ? '<p class="hhelp">Strongest: <b>' + esc(rows[0].h.t) + "</b> (" + rows[0].p.rate + "%). Needs care: <b>" + esc(rows[rows.length - 1].h.t) + "</b> (" + rows[rows.length - 1].p.rate + "%).</p>" : "") : "")
+        + "<label>Your week (last 8 weeks)</label>" + '<div class="hzw7">' + w7 + "</div>"
+        + (low > -1 ? '<p class="hhelp">Your weakest day is <b>' + ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][low] + "</b> (" + lr + "% done). Plan it a little easier.</p>" : '<p class="hhelp">Keep tracking. Your pattern shows after a few weeks.</p>')
+        + (rt ? "<label>Why you missed (last 4 weeks)</label>" + '<div class="hzr">' + top.map(function (r) { return "<div><span>" + r[1] + '</span><i><u style="width:' + Math.round(rs[r[0]] / rt * 100) + '%"></u></i><b>' + rs[r[0]] + "</b></div>"; }).join("") + "</div>" : "")
+        + '<div class="hbt one"><button type="button" class="pri" id="hok">Close</button></div></div>');
+      $("hcn").onclick = $("hok").onclick = close;
+    }
+
+    /* Journal: a card for every habit streak milestone */
+    window.drawHabitMilestones = function () {
+      var box = $("xhm"); if (!box) return;
+      var hs = list(), got = 0;
+      if (!hs.length) { box.hidden = true; return; }
+      var rows = hs.map(function (h) {
+        var b = stats(h).best;
+        return '<div class="hmj"><b>' + esc(h.t) + '</b><div class="hzm">' + MILES.map(function (m) { var ok = b >= m[0]; if (ok) got++; return '<span class="' + (ok ? "got" : "") + '" style="--ic:' + m[2] + '">' + art(ok ? m[3] : LOCKP, ok ? m[2] : "currentColor") + "<small>" + m[0] + " days</small></span>"; }).join("") + "</div></div>";
+      }).join("");
+      box.hidden = false; box.innerHTML = "<h2>Habit milestones <small>" + got + " of " + hs.length * MILES.length + "</small></h2>" + rows;
+    };
+
+    /* reminders: a notification (or a note on the page) at the time you chose, once a day, only if the habit is due and not done */
+    function remState() { try { return JSON.parse(localStorage.getItem("m115_hrm") || "{}"); } catch (e) { return {}; } }
+    function remMark(id) { var s = remState(); s[id] = today; try { localStorage.setItem("m115_hrm", JSON.stringify(s)); } catch (e) { } }
+    function toast(msg) {
+      var old = document.getElementById("hztoast"); if (old) old.remove();
+      var t = document.createElement("button"); t.type = "button"; t.id = "hztoast"; t.className = "hzt"; t.setAttribute("role", "status"); t.textContent = msg;
+      t.onclick = function () { t.remove(); try { tab(""); } catch (e) { } showTab("habits"); render(); };
+      document.body.appendChild(t); setTimeout(function () { if (t.parentNode) t.remove(); }, 9000);
+    }
+    function remind() {
+      if (typeof D === "undefined" || !D || (typeof demo !== "undefined" && demo)) return;
+      var st = remState(), d = new Date(), hm = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+      list().forEach(function (h) {
+        if (!h.rt || h.rt > hm || st[h.id] === today || !due(h, today) || met(h, today)) return;
+        var body = h.w || (h.q ? "Goal " + fmt(h.n) + " " + (h.u || "") : h.n > 1 ? h.n + " times today" : "It is time for your habit.");
+        if (document.hidden) {
+          (window.chNotify ? window.chNotify("Habit: " + h.t, body, "habit-" + h.id, [150, 80, 150]) : Promise.resolve(false)).then(function (ok) { if (ok) remMark(h.id); });
+        } else { remMark(h.id); mood("cSoon"); toast("Habit time: " + h.t); }
+      });
+    }
+    setInterval(remind, 20000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) try { remind(); } catch (e) { } });
 
     var wired = false;
     function wire() {
@@ -4221,34 +4533,47 @@ clock();setInterval(clock,1000);
       $("tsw").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; showTab(b.dataset.v); if (b.dataset.v === "habits") render(); });
       box.addEventListener("click", function (e) {
         if (e.target.closest("#hadd")) { form(null); return; }
+        if (e.target.closest("#hrep")) { report(); return; }
+        var wy = e.target.closest("[data-why]");
+        if (wy) {
+          var qb = wy.closest(".hzq"), hh = qb && find(qb.dataset.h);
+          if (hh) { setWhy(hh, qb.dataset.k, wy.dataset.why); render(); }
+          return;
+        }
         var dc = e.target.closest("[data-day]"); if (dc) { if (!dc.disabled) daySheet(dc.dataset.day); return; }
         var mo = e.target.closest("[data-more]"); if (mo) { var hm = find(mo.dataset.more); if (hm) info(hm); return; }
         var c = e.target.closest(".hc"); if (!c) return;
         var h = find(c.dataset.h); if (!h) return;
-        var k = c.dataset.k, v = val(h, k);
+        var k = c.dataset.k;
         if (k < today) return;   /* passed days are changed from the day popup only */
         if (k > today || k < (h.s || today) || (h.e && k > h.e)) { buzz(20); return; }
-        if (h.n > 1) dayPick(h, k); else set(h, k, v >= 1 ? 0 : 1);
+        pick(h, k);
       });
     }
     window.renderHabits = function () { wire(); render(); showTab(tt); };
     /* the app can already be open (saved login) before this code loads: wire the switch now */
     wire(); try { if (D) { render(); showTab(tt); } } catch (e) { }
 
-    /* a few sample habits so the demo shows streaks, progress and missed days */
+    /* a few sample habits so the demo shows streaks, progress, rest days, reasons and an amount habit */
     window.seedDemoHabits = function (d) {
-      var sd = 11, rnd = function () { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }, i, k, log = {};
-      var hs = [{ id: "hd1", t: "Gym", n: 1, s: add(today, -44) }, { id: "hd2", t: "5 daily prayers", n: 5, s: add(today, -44), l: PRAY }, { id: "hd3", t: "Sleep early", n: 1, s: add(today, -30) }];
+      var sd = 11, rnd = function () { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }, i, k, log = {}, why2 = {}, RS = ["tired", "busy", "forgot", "tired", "sick"];
+      var hs = [{ id: "hd1", t: "Gym", n: 1, s: add(today, -44), d: [1, 3, 5, 6], rt: "17:00", w: "A strong body is an amanah." },
+        { id: "hd2", t: "5 daily prayers", n: 5, s: add(today, -44), l: PRAY },
+        { id: "hd3", t: "Sleep", n: 7, q: true, u: "hours", s: add(today, -30), rt: "22:30", w: "Rest so I can wake for Fajr." }];
       for (i = 44; i >= 1; i--) {
         k = add(today, -i);
         hs.forEach(function (h) {
           if (k < h.s) return;
-          var p = h.id === "hd1" ? .62 : h.id === "hd2" ? .85 : .7, v = h.n === 1 ? (rnd() < p ? 1 : 0) : (rnd() < p ? h.n : Math.round(rnd() * (h.n - 1)));
-          if (i <= 3 && h.id !== "hd1") v = h.n;
+          var p = h.id === "hd1" ? .62 : h.id === "hd2" ? .85 : .7, v;
+          if (h.d && h.d.indexOf(toDate(k).getDay()) < 0) { return; }
+          if (h.q) v = rnd() < p ? Math.round((7 + rnd() * 1.5) * 10) / 10 : Math.round((4.5 + rnd() * 2.2) * 10) / 10;
+          else v = h.n === 1 ? (rnd() < p ? 1 : 0) : (rnd() < p ? h.n : Math.round(rnd() * (h.n - 1)));
+          if (i <= 3 && h.id !== "hd1") v = h.q ? 7.5 : h.n;
           if (v) (log[k] = log[k] || {})[h.id] = v;
+          if (v < h.n - 1e-9 && i > 1 && rnd() < .6) (why2[k] = why2[k] || {})[h.id] = RS[Math.floor(rnd() * RS.length)];
         });
       }
-      d.habits = hs; d.hlog = log;
+      d.habits = hs; d.hlog = log; d.hmr = why2;
     };
   })();
 
