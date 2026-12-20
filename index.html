@@ -1857,7 +1857,9 @@ section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column
 
 /* habit details: small boxes across the full width, the same space sideways and down (the row gap is set from the real width in info()) */
 .hcal{grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:6px}
-.hcal .n{opacity:1;background:rgba(127,127,127,.08);border:1.2px dashed rgba(127,127,127,.16)}
+.hcal{position:relative;max-height:98px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:1px}
+.hcal .n{display:grid;place-items:center;opacity:1;background:rgba(148,163,184,.04);border:1.5px dashed rgba(148,163,184,.22)}
+.hcal .n::after{content:"";width:8px;height:2px;border-radius:2px;background:rgba(148,163,184,.4)}
 .hcal button{width:100%;height:auto;aspect-ratio:1;border-width:1.2px}
 /* habits: less space from one habit to the next */
 #habits .hb,#habits .hb+.hb{padding-bottom:0}
@@ -4497,6 +4499,7 @@ clock();setInterval(clock,1000);
         + '<div class="hbt one"><button type="button" id="hed">Edit habit</button></div></div>');
       $("hcn").onclick = close;
       $("hed").onclick = function () { form(h); };
+      setTimeout(function () { var g = $("hcal"), b = g && g.querySelector('[data-k="' + today + '"]'); if (g && b) g.scrollTop = Math.max(0, b.offsetTop - (g.clientHeight - b.offsetHeight) / 2); }, 60);
       $("hcal").onclick = function (e) {
         var b = e.target.closest("[data-k]"); if (!b || b.disabled) return; var d = b.dataset.k;
         pick(h, d, function () { info(h); });
