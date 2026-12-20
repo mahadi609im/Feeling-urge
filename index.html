@@ -1880,6 +1880,47 @@ section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column
 .hzn div{flex:none;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border:1px solid var(--line);border-radius:999px;background:var(--tile);font-size:12.5px;line-height:1.2;white-space:nowrap}
 .hzn small{flex:none;padding:3px 8px;border-radius:999px;background:rgba(var(--emr),.14);color:var(--em);font-size:11px;font-weight:700}
 .hzn span{color:var(--ink)}
+
+/* ===== Desktop and laptop screens (phones and small tablets keep the layout above, nothing changes for them) ===== */
+@media (min-width:900px) and (min-height:500px){
+ body{padding-left:84px}
+ main{max-width:1120px;padding:0 32px 56px}
+ header{padding:14px 0;margin-bottom:20px}
+ /* the bottom bar becomes a bar on the left side */
+ .bn{top:0;bottom:0;left:0;right:auto;width:84px;flex-direction:column;justify-content:center;align-items:stretch;gap:12px;padding:16px 8px;border-top:0;border-right:1px solid var(--line)}
+ .bn button{flex:none;width:100%;max-width:none}
+ .bn button[data-t="learn"] .bi{margin-top:0}
+ /* Today: streak on the left, tasks on the right */
+ section[data-p="today"]:not([hidden]){display:flow-root}
+ section[data-p="today"]>#stk{float:left;width:calc(42% - 10px)}
+ section[data-p="today"]>#tsw{float:right;width:calc(58% - 10px)}
+ section[data-p="today"]>#missions,section[data-p="today"]>#habits{float:right;clear:right;width:calc(58% - 10px)}
+ section[data-p="today"]>.card:not(#stk):not(#missions):not(#habits){float:left;clear:left;width:calc(42% - 10px)}
+ /* Progress: the ring and numbers on the left, the big calendar on the right */
+ section[data-p="progress"]:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:0 20px;align-items:start}
+ section[data-p="progress"]>*{grid-column:1}
+ section[data-p="progress"]>.seg2{grid-column:1/-1}
+ section[data-p="progress"]>.card:nth-child(3){grid-column:2;grid-row:2/span 4}
+ /* Journal, Challenges and Clean challenge: two columns */
+ section[data-p="journal"]:not([hidden]),#gbx,#ujn{display:block;column-count:2;column-gap:20px}
+ section[data-p="journal"]>*,#gbx>*,#ujn>*{break-inside:avoid;-webkit-column-break-inside:avoid}
+ section[data-p="journal"]>.seg2,#gbx>.cge,#ujn>.cha,#ujn>#clend{column-span:all}
+ #gbx>.cgsh{break-after:avoid;-webkit-column-break-after:avoid}
+ /* Learn: one comfortable reading column in the middle */
+ #lrn{max-width:720px;margin-left:auto;margin-right:auto}
+}
+
+/* ===== Extra big-screen fixes (media queries only, phones are not affected) ===== */
+@media (min-width:900px) and (min-height:500px){
+ /* milestones: show every badge inside the column instead of a hidden side-scroll */
+ #clm.mds{margin:0;padding:10px 0;flex-wrap:wrap;justify-content:center;overflow:visible;gap:10px 8px}
+ /* Learn icon sits flat in the side bar like the other icons */
+ .bn button[data-t="learn"] .bi{box-shadow:none;background:none}
+}
+@media (min-width:1600px) and (min-height:500px){
+ main{max-width:1320px}
+ #lrn{max-width:800px}
+}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -1911,7 +1952,7 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 
 <div class="card" id="habits" data-g="habits" hidden></div>
 
-<div class="card" data-g="tasks">
+<div class="card">
  <h2>How was this day? <small>saves automatically</small></h2>
  <div class="mds"><button class="md good" data-v="good"><span class="mi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></span>Good day</button><button class="md small" data-v="small"><span class="mi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>Small mistakes</button><button class="md slip" data-v="slip"><span class="mi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span>Slip</button></div>
  <div id="mp" hidden>
@@ -1928,7 +1969,7 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 <div class="seg2" role="tablist" aria-label="Progress views"><button type="button" data-go="progress" class="on">Days</button><button type="button" data-go="journal" class="">Journal</button></div>
 <div class="card"><h2 style="justify-content:center">🏅 100 Days</h2>
  <div class="rw"><svg class="pring" viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle id="rg" class="val" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/><circle id="rg2" class="shine" cx="60" cy="60" r="54" pathLength="326.7" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><b style="position:absolute;font-size:30px" id="rp">0%</b></div>
- <p class="tiny" style="font-size:14px"><span id="rt">0 / 100</span> Days Completed</p><p class="cs" style="text-align:center;margin:0">A day counts when all Mandatory tasks are done.</p></div>
+ <p class="tiny" style="font-size:14px"><span id="rt">0 / 100</span> Days Completed</p><p class="cs" style="text-align:center;margin:0">A day counts when all Mandatory tasks and your habits are done.</p></div>
 
 <div class="card">
  <div class="gh"><div class="daynav"><button type="button" class="step" id="pgp" aria-label="Earlier days"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="range"><span class="marks"><button type="button" data-pg="0" aria-label="Days 1 to 42"></button><button type="button" data-pg="1" aria-label="Days 43 to 84"></button><button type="button" data-pg="2" aria-label="Days 85 to 111"></button></span></div><button type="button" class="step" id="pgx" aria-label="Later days"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
@@ -1936,7 +1977,7 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
  <div class="grid" id="grid"></div><div class="tiny" id="gtip" hidden></div><div class="leg" style="justify-content:center;flex-wrap:wrap;margin-top:16px"><span style="color:var(--ok)">● Done</span><span style="color:var(--or)">● Incomplete</span><span style="color:var(--red)">● Slip</span><span style="color:var(--mute)"><i class="dk"></i>No entry</span></div>
 </div>
 
-<details class="card"><summary>Task progress</summary><p class="cs" style="margin:10px 0 0">The last 7 days of each task, and your total.</p><div id="goals" style="margin-top:14px"></div></details>
+<details class="card"><summary>Task and habit progress</summary><p class="cs" style="margin:10px 0 0">The last 7 days of each task and habit, and your total.</p><div id="goals" style="margin-top:14px"></div></details>
 
 <div class="card"><div class="xrow"><span class="xic" data-icon="file"></span><div><b>Journey report</b><small>Save your journey as a PDF.</small></div><button type="button" class="sec" id="xrpb">Open</button></div></div>
 
@@ -2051,13 +2092,15 @@ function cnt(r){var n=0;if(r)miss().forEach(function(m){if(r.c[m.id])n++});retur
 function left(r){if(!r)return 99;var n=0;miss().forEach(function(m){if(m.m==="r"&&!r.c[m.id])n++});return n}
 function mand(r){return miss().length>0&&left(r)===0}
 function hasEntry(r){return !!r&&(cnt(r)>0||!!r.mood||!!r.note||!!r.slip)}
-function brk(k){var r=D.days[k];if(r&&r.slip)return true;return k<today&&!hasEntry(r)}
-function state(k){var r=D.days[k];if(!r)return"";if(r.slip)return"sl";if(mand(r))return"ok";return hasEntry(r)?"part":"none"}
+function hbd(k){return window.hbDay?window.hbDay(k):{n:0,m:0}}
+function hdone(k){var h=hbd(k);return h.m>=h.n}
+function brk(k){var r=D.days[k];if(r&&r.slip)return true;return k<today&&(!hasEntry(r)||!hdone(k))}
+function state(k){var r=D.days[k];if(!r)return"";if(r.slip)return"sl";if(mand(r)&&hdone(k))return"ok";return hasEntry(r)?"part":"none"}
 function ds(k){if(k>today)return"lock";var s=state(k);if(k===today)return s==="ok"||s==="sl"?s:"cur";return s||"none"}
 var unl=null;function canEdit(k){return k===today||k===unl}
 function rec(){var r=D.days[sel];return r?JSON.parse(JSON.stringify(r)):{c:{},mood:"",wrong:[],slip:false,hard:"",note:""}}
 function commit(r){var was=state(sel)==="ok",hv=doneDays();D.days[sel]=r;save();render(true);if(!was&&state(sel)==="ok")popDone(sel);else if(sel===today&&doneDays()>hv&&doneDays()>seenN())openCard(doneDays())}
-function title(id){var m=miss().filter(function(x){return x.id===id})[0];return m?m.t:"(removed task)"}
+function title(id){var m=miss().filter(function(x){return x.id===id})[0];return m?m.t:(window.hbTitle&&window.hbTitle(id))||"(removed task)"}
 /* ===== feedback: a light vibration for a tick, a soft chime for a completed day ===== */
 function buzz(pattern){if(navigator.vibrate)try{navigator.vibrate(pattern)}catch(e){}}
 /* iPhone has no vibration API: a hidden switch toggle gives a light tap there (only used when a habit is filled) */
@@ -2158,9 +2201,9 @@ var open2=null,treeAll=false,demo=false,REAL=null,wrOpen=false;
 function fact(type,label,lines){return lines.length?'<div class="fact '+type+'"><em>'+label+'</em>'+lines.map(function(t){return'<span>'+esc(t)+'</span>'}).join("")+'</div>':''}
 var HSRC={};
 /* leaf details open in a popup; the leaf stays marked in the tree after it closes */
-function leafPop(k){var r=HSRC[k]||D.days[k]||{c:{},wrong:[]},mo=r.mood||(r.slip?"slip":""),mm=miss().filter(function(m){return m.m==="r"&&!(r.c&&r.c[m.id])});
- var h='<div class="td '+(mo||"none")+'"><button type="button" class="lpcx" id="lpc" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lpm">'+(MOODS[mo]||"No entry")+'</div><div class="lpd">Day '+dayNo(k)+'</div><div class="lps">'+k+' \u00b7 '+cnt(r)+'/'+miss().length+' tasks</div>'
-   +(k<today?fact("missed","Missed",mm.map(function(m){return m.t})):'')
+function leafPop(k){var r=HSRC[k]||D.days[k]||{c:{},wrong:[]},mo=r.mood||(r.slip?"slip":""),mm=miss().filter(function(m){return m.m==="r"&&!(r.c&&r.c[m.id])}),hm=(k<today&&window.hbMissed)?window.hbMissed(k):[],hq=hbd(k);
+ var h='<div class="td '+(mo||"none")+'"><button type="button" class="lpcx" id="lpc" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lpm">'+(MOODS[mo]||"No entry")+'</div><div class="lpd">Day '+dayNo(k)+'</div><div class="lps">'+k+' \u00b7 '+cnt(r)+'/'+miss().length+' tasks'+(hq.n?' \u00b7 '+hq.m+'/'+hq.n+' habits':'')+'</div>'
+   +(k<today?fact("missed","Missed",mm.map(function(m){return m.t}).concat(hm)):'')
    +fact("mistake","Small mistake",(r.wrong||[]).map(title))
    +fact("hardest","Hardest time",r.hard?[r.hard]:[])
    +fact("mynote","Note",r.note?[r.note]:[])
@@ -3231,14 +3274,16 @@ function drawPath(){$("ptip").textContent=PTIP;var tn=dayNo(today),last=0,k,STEP
  var p=$("path"),sl=p.scrollLeft;p.innerHTML=h;
  if(an){drawPath.d=1;var tg=Math.max(0,xs(S+1)-p.clientWidth/2);if(tg>60&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){p.scrollLeft=0;var t0=performance.now(),st=function(t){var k=Math.min(1,(t-t0)/1300);p.scrollLeft=tg*k;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}else p.scrollLeft=tg}else p.scrollLeft=sl}
 var PH={good:"How was your day? What went well? (optional)",small:"What went wrong, and what will I do tomorrow? (optional)",slip:"What triggered it? What will I do next time? No details. (optional)"};
-function render(fromTick){var r=rec(),N=miss().length,n=cnt(r),tn=Math.min(Math.max(dayNo(today),1),T),done=0,k;
+function render(fromTick){var r=rec(),N=miss().length,NN=N+hbd(sel).n,n=cnt(r),tn=Math.min(Math.max(dayNo(today),1),T),done=0,k;
  document.querySelectorAll(".m").forEach(function(b){b.classList.toggle("on",!!r.c[b.dataset.id]);b.classList.toggle("wr",r.mood==="small"&&(r.wrong||[]).indexOf(b.dataset.id)>-1)});
- $("tb").style.width=(N?n/N*100:0)+"%";$("tc").textContent=n+" of "+N;if(unl&&unl!==sel)unl=null;var ro=!canEdit(sel);document.body.classList.toggle("ro",ro);$("ro").hidden=sel===today;$("rot").textContent=ro?"Past day. Tap the lock icon to edit.":"Editing a past day. Tap the lock to lock it again.";$("lkb").hidden=sel===today;$("lkb").innerHTML=ro?LOCKED:UNLOCKED;$("lkb").style.color=ro?"var(--mute)":"var(--or)";$("hard").disabled=ro||!N;$("note").readOnly=ro||!N;document.querySelectorAll(".md").forEach(function(b){b.disabled=ro||!N});$("seld").textContent="Day "+dayNo(sel)+(sel===today?" · Today":(ro?" · View only":" · Editing"));
+ $("tb").style.width=(N?n/N*100:0)+"%";$("tc").textContent=n+" of "+N;if(unl&&unl!==sel)unl=null;var ro=!canEdit(sel);document.body.classList.toggle("ro",ro);$("ro").hidden=sel===today;$("rot").textContent=ro?"Past day. Tap the lock icon to edit.":"Editing a past day. Tap the lock to lock it again.";$("lkb").hidden=sel===today;$("lkb").innerHTML=ro?LOCKED:UNLOCKED;$("lkb").style.color=ro?"var(--mute)":"var(--or)";$("hard").disabled=ro||!NN;$("note").readOnly=ro||!NN;document.querySelectorAll(".md").forEach(function(b){b.disabled=ro||!NN});$("seld").textContent="Day "+dayNo(sel)+(sel===today?" · Today":(ro?" · View only":" · Editing"));
  var mo=r.mood||(r.slip?"slip":""),w=r.wrong||[];
  document.querySelectorAll(".md").forEach(function(b){b.classList.toggle("on",b.dataset.v===mo)});
  $("mp").hidden=!mo;$("wr").hidden=mo!=="small";$("hw").hidden=!(mo==="small"||mo==="slip");
- $("chips").innerHTML=miss().map(function(m){return'<button class="chip'+(w.indexOf(m.id)>-1?" on":"")+'" data-id="'+m.id+'">'+esc(m.t)+'</button>'}).join("");
- var pk=miss().filter(function(m){return w.indexOf(m.id)>-1});
+ var hbl=window.hbList?window.hbList(sel):[],items=miss().map(function(m){return{id:m.id,t:m.t}}).concat(hbl);
+ var wl=document.querySelector("#wt .wl");if(wl)wl.textContent=hbl.length?"Which tasks or habits went wrong?":"Which tasks went wrong?";
+ $("chips").innerHTML=items.map(function(m){return'<button class="chip'+(w.indexOf(m.id)>-1?" on":"")+'" data-id="'+m.id+'">'+esc(m.t)+'</button>'}).join("");
+ var pk=items.filter(function(m){return w.indexOf(m.id)>-1});
  $("wcn").textContent=pk.length?pk.length+" selected":"None selected";$("wcn").style.color=pk.length?"var(--or)":"var(--mute)";
  $("wsel").innerHTML=wrOpen?"":pk.map(function(m){return'<span class="wtg">'+esc(m.t)+'</span>'}).join("");
  $("chips").hidden=!wrOpen;$("wt").setAttribute("aria-expanded",wrOpen?"true":"false");
@@ -3250,12 +3295,13 @@ function render(fromTick){var r=rec(),N=miss().length,n=cnt(r),tn=Math.min(Math.
   for(q=6;q>=0;q--){var dk=add(today,-q),off=dayNo(dk)<1,hit=!off&&D.days[dk]&&D.days[dk].c[m.id],cl=off?"na":hit?"hit":dk===today?"now":"no";
    wk+='<span><small>'+toDate(dk).toLocaleDateString("en-US",{weekday:"narrow"})+'</small><i class="'+cl+'" title="'+(off?"Before day 1":"Day "+dayNo(dk)+(hit?": done":dk===today?": not yet":": not done"))+'">'+(hit?"\u2713":"")+'</i></span>'}
   g+='<div class="tk"><div class="th"><b>'+esc(m.t)+'</b><em class="'+(rate>=80?"hi":"")+'">'+rate+'%</em></div><div class="wks">'+wk+'</div><div class="tf">Done on '+c+' of '+tn+' day'+(tn>1?"s":"")+' so far</div></div>'});
- $("goals").innerHTML=g||'<p class="tiny">No tasks yet.</p>';
+ var hg=window.hbProgress?window.hbProgress():"";
+ $("goals").innerHTML=(g&&hg?'<p class="lb" style="margin:0 0 8px">Tasks</p>':'')+g+(hg?'<p class="lb" style="margin:'+(g?'18px':'0')+' 0 8px">Habits</p>'+hg:'')||'<p class="tiny">No tasks or habits yet.</p>';
  var m=$("msg");
  if(!N)m.textContent="Add a task to begin.";else if(ro)m.textContent={ok:"This day was done.",part:"This day was incomplete.",sl:"This day ended with a slip.",none:"No entry for this day."}[ds(sel)]||"";else if(r.slip)m.textContent="Make tawbah now and continue. One slip does not erase your progress. Do not wait for a new day 1.";
- else if(N&&mand(r)&&n>0)m.textContent="Alhamdulillah! Day done"+(n===N?", all "+N+" tasks":", all Mandatory tasks")+". Keep going.";
+ else if(N&&mand(r)&&n>0){var hq=hbd(sel),hl=hq.n-hq.m;m.textContent=hl>0?"Mandatory tasks done. "+hl+" habit"+(hl>1?"s":"")+" left to finish the day.":"Alhamdulillah! Day done"+(n===N?", all "+N+" tasks":", all Mandatory tasks")+(hq.n?" and all habits":"")+". Keep going."}
  else if(n===0)m.textContent="Bismillah. Tap a task when you finish it.";
- else m.textContent=left(r)+" Mandatory task"+(left(r)>1?"s":"")+" left. You can do it, in sha Allah.";
+ else{var hq2=hbd(sel),hl2=hq2.n-hq2.m;m.textContent=left(r)+" Mandatory task"+(left(r)>1?"s":"")+" left"+(hl2>0?" and "+hl2+" habit"+(hl2>1?"s":""):"")+". You can do it, in sha Allah."}
  drawPath();drawGrid();hist();drawJournal();if(window.drawClean)drawClean();if(window.renderHabits)try{window.renderHabits()}catch(e){}}
 function buildDemo(){var s=7,rnd=function(){s=(s*9301+49297)%233280;return s/233280},ms=JSON.parse(JSON.stringify(DEF7.map(function(m,i){return{id:"m"+i,t:m[0],d:m[1],m:m[2]}}))),days={},SL=[8,16,30],FM={9:1,17:1,25:1,34:1,40:1},
  NT={good:["Alhamdulillah, a calm and productive day.","Fajr in jamat, then I studied English.","I kept my phone away and felt peace.","All missions done. I felt strong.","Tahajjud and dhikr made my heart light."],small:["I was tired and skipped one task. I will start earlier tomorrow.","I missed my English practice. Tomorrow it comes first.","Too much phone time in the evening.","I forgot the evening adhkar."],slip:["I was alone late at night with my phone. I made tawbah and continued.","I got weak after a bad day. I will charge my phone outside."]},HT=["Afternoon","Evening","Late night"];
@@ -4330,10 +4376,19 @@ clock();setInterval(clock,1000);
       h = '<div class="hsum"><b>' + (ac.length ? dn + "<span>/" + ac.length + " today</span>" : "<span>No habit today</span>") + "</b>"
         + '<span class="hzb"><button type="button" class="hplus" id="hadd" aria-label="Add a habit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span></div>'
         + '<div class="bar" style="margin:8px 0 0"><i style="width:' + (ac.length ? dn / ac.length * 100 : 0) + '%"></i></div>'
+        + dayNote(ac.length, dn)
         + askBox()
         + '<div class="hsc" id="hsc"><div class="hin">' + head(rg) + hs.map(function (x) { return block(x, rg); }).join("") + "</div></div>"
         + '<div class="hleg" aria-label="Key"><span><i class="d">\u2713</i>Done</span><span><i class="x">\u00d7</i>Missed</span><span><i class="t"></i>Today</span><span title="A day you switched off"><i class="r"></i>Rest</span><span title="Before the start or after the end"><i class="n"></i>Off</span></div>';
       box.innerHTML = h; layout();
+    }
+    /* the day is done only when the Mandatory tasks and the habits are both done */
+    function dayNote(n, dn) {
+      var ms = window.miss ? window.miss() : [], rr = D.days[today], tl = 0, hl = n - dn, o = [];
+      ms.forEach(function (m) { if (m.m === "r" && !(rr && rr.c && rr.c[m.id])) tl++; });
+      if (tl) o.push(tl + " Mandatory task" + (tl > 1 ? "s" : ""));
+      if (hl) o.push(hl + " habit" + (hl > 1 ? "s" : ""));
+      return o.length ? '<p class="tiny" style="margin:10px 0 0">' + o.join(" and ") + " left to finish today.</p>" : "";
     }
     function layout() {
       var sc = $("hsc"); if (!sc || !sc.clientWidth) return;
@@ -4394,7 +4449,7 @@ clock();setInterval(clock,1000);
 
     function set(h, k, v) {
       if (!D.hlog) D.hlog = {};
-      var wasAll = allMet(k), r = D.hlog[k] || (D.hlog[k] = {}), ms = null;
+      var wasOk = state(k) === "ok", wasAll = allMet(k), r = D.hlog[k] || (D.hlog[k] = {}), ms = null;
       v = h.q ? Math.round(Math.max(0, Math.min(v, 100000)) * 100) / 100 : Math.min(v, h.n);
       if (v > 0) r[h.id] = v; else delete r[h.id];
       if (!Object.keys(r).length) delete D.hlog[k];
@@ -4404,8 +4459,10 @@ clock();setInterval(clock,1000);
       /* vibration + sound: soft tick for one step, two notes when a habit is done, a tune when all habits of the day are done, a low note when undone */
       hap();
       if (!ms) mood(v <= 0 ? "hOff" : done ? (!wasAll && allMet(k) ? "hAll" : "hDone") : "hStep");
-      save(); render();
+      save();
+      try { if (window.render) window.render(true); else render(); } catch (e) { render(); }
       if (ms) celebrate(h, ms);
+      else if (!wasOk && state(k) === "ok") setTimeout(function () { try { popDone(k); } catch (e) { } }, 450);
     }
 
     /* habits done several times a day: pick each time for that day (like each prayer) */
@@ -4566,6 +4623,26 @@ clock();setInterval(clock,1000);
       };
     }
 
+    /* tap a habit: only a calendar to fix any past day, and the edit button (no progress numbers here) */
+    function fixDays(h) {
+      var cells = "", k, cl, off, s0 = h.s || today, ranged = h.e && h.e >= s0, first = ranged ? s0 : add(today, -34), last = ranged ? h.e : today, guard = 0;
+      for (k = first; k <= last && guard < 400; k = add(k, 1), guard++) { off = k < s0 || k > today || (h.e && k > h.e); cl = off ? "n" : met(h, k) ? "d" : val(h, k) > 0 ? "p" : k === today ? "t" : !sch(h, k) ? "r" : "x"; cells += '<button type="button" class="' + cl + '"' + (off ? " disabled" : "") + ' data-k="' + k + '" aria-label="' + longDay(k) + (off ? ", not tracked" : "") + '"></button>'; }
+      var mt = meta(h);
+      modal('<div class="hf"><div class="hfh"><h3>' + esc(h.t) + '</h3><button type="button" class="hx" id="hcn" aria-label="Close">' + XIC + "</button></div>"
+        + '<p class="hhelp">' + esc([(ranged ? "Total " : "So far ") + (Math.round((toDate(ranged ? h.e : today) - toDate(s0)) / 864e5) + 1) + " days"].concat(mt).join(" \u00b7 ")) + "</p>"
+        + (h.w ? '<p class="hwhy">' + esc(h.w) + "</p>" : "")
+        + '<div class="hcal" id="hcal">' + cells + "</div>"
+        + '<p class="hhelp">Tap a day to fix it.</p>'
+        + '<div class="hbt one"><button type="button" id="hed">Edit habit</button></div></div>');
+      $("hcn").onclick = close;
+      $("hed").onclick = function () { form(h); };
+      setTimeout(function () { var g = $("hcal"), b = g && g.querySelector('[data-k="' + today + '"]'); if (g && b) g.scrollTop = Math.max(0, b.offsetTop - (g.clientHeight - b.offsetHeight) / 2); }, 60);
+      $("hcal").onclick = function (e) {
+        var b = e.target.closest("[data-k]"); if (!b || b.disabled) return;
+        pick(h, b.dataset.k, function () { fixDays(h); });
+      };
+    }
+
     /* reminders: a notification (or a note on the page) at the time you chose, once a day, only if the habit is due and not done */
     function remState() { try { return JSON.parse(localStorage.getItem("m115_hrm") || "{}"); } catch (e) { return {}; } }
     function remMark(id) { var s = remState(); s[id] = today; try { localStorage.setItem("m115_hrm", JSON.stringify(s)); } catch (e) { } }
@@ -4592,7 +4669,9 @@ clock();setInterval(clock,1000);
     var wired = false;
     function wire() {
       var box = $("habits"); if (!box || wired) return; wired = true;
-      $("tsw").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; buzz(6); showTab(b.dataset.v); if (b.dataset.v === "habits") render(); });
+      $("tsw").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; buzz(6);
+        if (b.dataset.v === "habits" && sel !== today) { sel = today; unl = null; try { window.render(true); } catch (e) { } }
+        showTab(b.dataset.v); if (b.dataset.v === "habits") render(); });
       box.addEventListener("keydown", function (e) {
         if (e.key === "Enter" && e.target.classList && e.target.classList.contains("hzi")) { e.preventDefault(); saveNote(e.target.closest(".hzq")); }
       });
@@ -4607,7 +4686,7 @@ clock();setInterval(clock,1000);
           return;
         }
         var dc = e.target.closest("[data-day]"); if (dc) { if (!dc.disabled) { buzz(6); daySheet(dc.dataset.day); } return; }
-        var mo = e.target.closest("[data-more]"); if (mo) { var hm = find(mo.dataset.more); if (hm) { buzz(6); info(hm); } return; }
+        var mo = e.target.closest("[data-more]"); if (mo) { var hm = find(mo.dataset.more); if (hm) { buzz(6); fixDays(hm); } return; }
         var c = e.target.closest(".hc"); if (!c) return;
         var h = find(c.dataset.h); if (!h) return;
         var k = c.dataset.k;
@@ -4616,9 +4695,31 @@ clock();setInterval(clock,1000);
         pick(h, k);
       });
     }
+    /* what the rest of the app asks about habits: how many are due on a day and how many are done */
+    window.hbDay = function (k) { var hs = dueList(k), m = 0; hs.forEach(function (h) { if (met(h, k)) m++; }); return { n: hs.length, m: m }; };
+    window.hbList = function (k) { return dueList(k).map(function (h) { return { id: h.id, t: h.t }; }); };
+    window.hbMissed = function (k) { return dueList(k).filter(function (h) { return !met(h, k); }).map(function (h) { return h.t; }); };
+    window.hbTitle = function (id) { var h = find(id); return h ? h.t : ""; };
+    /* habit progress for the Progress page: same look as the task rows */
+    window.hbProgress = function () {
+      var o = "";
+      list().forEach(function (h) {
+        var st = stats(h), s0 = h.s || today, fin = h.e && h.e < today ? h.e : today, k, g = 0, sched = 0, dn2 = 0, wk = "", q;
+        for (k = s0; k <= fin && g < 5000; k = add(k, 1), g++) { if (sch(h, k)) { sched++; if (met(h, k)) dn2++; } }
+        var rate = sched ? Math.min(100, Math.round(dn2 / sched * 100)) : 0;
+        for (q = 6; q >= 0; q--) {
+          var dk = add(today, -q), off = dk < s0 || (h.e && dk > h.e) || !sch(h, dk), hit = !off && met(h, dk), cl = off ? "na" : hit ? "hit" : dk === today ? "now" : "no";
+          wk += '<span><small>' + toDate(dk).toLocaleDateString("en-US", { weekday: "narrow" }) + '</small><i class="' + cl + '" title="' + (off ? "Not scheduled" : hit ? "done" : dk === today ? "not yet" : "not done") + '">' + (hit ? "\u2713" : "") + "</i></span>";
+        }
+        o += '<div class="tk"><div class="th"><b>' + esc(h.t) + '</b><em class="' + (rate >= 80 ? "hi" : "") + '">' + rate + '%</em></div><div class="wks">' + wk + "</div>"
+          + '<div class="tf">Done on ' + dn2 + " of " + sched + " scheduled day" + (sched === 1 ? "" : "s") + " so far</div>"
+          + '<div class="tf">Streak ' + st.cur + " \u00b7 Best " + st.best + " \u00b7 Missed " + st.missed + "</div>" + missWhy(h) + "</div>";
+      });
+      return o;
+    };
     window.renderHabits = function () { wire(); render(); showTab(tt); };
     /* the app can already be open (saved login) before this code loads: wire the switch now */
-    wire(); try { if (D) { render(); showTab(tt); } } catch (e) { }
+    wire(); try { if (D) { render(); showTab(tt); if (window.render) window.render(true); } } catch (e) { }
 
     /* a few sample habits so the demo shows streaks, progress, rest days, reasons and an amount habit */
     window.seedDemoHabits = function (d) {
@@ -4635,6 +4736,7 @@ clock();setInterval(clock,1000);
           if (h.q) v = rnd() < p ? Math.round((7 + rnd() * 1.5) * 10) / 10 : Math.round((4.5 + rnd() * 2.2) * 10) / 10;
           else v = h.n === 1 ? (rnd() < p ? 1 : 0) : (rnd() < p ? h.n : Math.round(rnd() * (h.n - 1)));
           if (i <= 3 && h.id !== "hd1") v = h.q ? 7.5 : h.n;
+          if (i <= 15 && d.days[k] && !d.days[k].slip) v = h.q ? Math.round((7 + rnd() * 1.5) * 10) / 10 : h.n;
           if (v) (log[k] = log[k] || {})[h.id] = v;
           if (v < h.n - 1e-9 && i > 1 && rnd() < .6) (why2[k] = why2[k] || {})[h.id] = RS[Math.floor(rnd() * RS.length)];
         });
@@ -4830,6 +4932,7 @@ clock();setInterval(clock,1000);
       var reach = Math.min(n, last + 1), ci = all.indexOf(cur) + 1;
       var x1 = xs(1) / 2, lead = "M0 " + ys(0) + " C" + x1 + " " + ys(0) + " " + x1 + " " + ys(1) + " " + xs(1) + " " + ys(1);
       var d = lead; for (j = 2; j <= T; j++) d += seg(j - 1, j);
+      var xe = (xs(T) + W) / 2; d += " C" + xe + " " + ys(T) + " " + xe + " " + ys(T + 1) + " " + W + " " + ys(T + 1);
       var prog = ""; if (reach >= 1) { prog = lead; for (j = 2; j <= reach; j++) prog += seg(j - 1, j); }
       var h = '<svg width="' + W + '" height="96" viewBox="0 0 ' + W + ' 96" class="' + (an ? "anim" : "") + '" role="img" aria-label="Challenge path"><path class="stem" d="' + d + '"/>'
         + (prog ? '<path class="stem2" pathLength="1" d="' + prog + '"/><path class="stem3" pathLength="1" d="' + prog + '"/>' : "");
