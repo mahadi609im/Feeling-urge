@@ -1977,7 +1977,7 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 <div class="dov" id="dov"></div>
 <aside class="dr" id="dr" aria-label="Tasks">
  <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">Tasks</b><button class="arr" id="drx" aria-label="Close" style="margin:0;color:var(--mute)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- <div class="ci" style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px"><div style="min-width:0"><div class="tiny" style="text-align:left">Signed in as</div><b id="aem" style="font-size:13px;word-break:break-all"></b></div><button class="sec" id="so" style="min-height:36px;padding:6px 14px;font-size:13px;flex:none">Sign out</button></div>
+ <div class="ci" style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px"><div style="min-width:0"><div class="tiny" style="text-align:left">Signed in as</div><b id="aem" style="font-size:13px;word-break:break-all"></b><div class="tiny" id="csy" style="text-align:left;margin-top:2px"></div></div><button class="sec" id="so" style="min-height:36px;padding:6px 14px;font-size:13px;flex:none">Sign out</button></div>
  <button class="sec" id="bkb" style="width:100%;margin-top:10px;min-height:38px;font-size:13px">Backup &amp; restore</button>
  <details class="ad"><summary>+ Add new</summary>
  <input class="in" id="nt" maxlength="60" placeholder="Title...">
@@ -2038,7 +2038,7 @@ function dayNo(k){return Math.round((toDate(k)-toDate(D.start))/864e5)+1}
 var today=key(new Date());
 function miss(){return D.missions}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function save(){if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}if(window.wPush)window.wPush()}
+function save(){if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}if(window.wPush)window.wPush();if(window.cloudPush)window.cloudPush()}
 function load(){try{D=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){D=null}
  if(!D||!D.start)D={start:today,days:{}};
  if(!D.missions){var oldFmt=Object.keys(D.days).some(function(k){return Array.isArray(D.days[k].c)});D.missions=(oldFmt?DEFOLD:(OWN.indexOf(ACC?ACC.email:"")>-1?DEF:[])).map(function(m,i){return{id:"m"+i,t:m[0],d:m[1],m:m[2]}});
@@ -3274,7 +3274,7 @@ function login(em,nm){em=em.trim().toLowerCase();var l=accList(),first=!l.length
  if(!a){a={email:em,name:nm||""};l.push(a)}else if(nm){a.name=nm}
  try{localStorage.setItem("m115_accts",JSON.stringify(l));localStorage.setItem("m115_last",em);
   if(first){var leg=localStorage.getItem("m115b");if(leg&&!localStorage.getItem(keyFor(em)))localStorage.setItem(keyFor(em),leg)}}catch(e){}
- ACC=a;KEY=keyFor(em);startApp()}
+ ACC=a;KEY=keyFor(em);cloudStart()}
 function startApp(){load();drawPath.d=0;open2=null;treeAll=false;$("aem").textContent=ACC.email;$("lg").hidden=true;build();render();tab("today");dailyTour();setTimeout(function(){if(window.wPush)window.wPush()},2500)}
 function dailyTour(){if(D&&!demo&&D.tour!==today){D.tour=today;save();showTour(0)}}
 function renderSug(){var q=$("lem").value.trim().toLowerCase(),l=accList().filter(function(a){return!q||a.email.indexOf(q)>-1});
@@ -3626,9 +3626,69 @@ var SEED4=["<h4>আর কতদিন এভাবে চলবে?</h4><p><b>�
  window.clWin=function(){D.urges=(D.urges||0)+1;save();drawClean()};
 })();
 $("so").onclick=function(){if(demo)exitDemo();try{localStorage.removeItem("m115_last")}catch(e){}D=null;ACC=null;closeDr();showLogin()};
+/* ===== Cloud sync: keeps this account's data on the server (Cloudflare KV) so it survives uninstall ===== */
+var CLOUD_URL="/api/data",cl_={timer:null,busy:false,lj:"",ok:0};
+function cMK(){return"111sy:"+KEY}
+function cMark(){try{return JSON.parse(localStorage.getItem(cMK())||"null")}catch(e){return null}}
+function cSetMark(m){try{localStorage.setItem(cMK(),JSON.stringify(m))}catch(e){}}
+function cLearn(){var o={};[["ll","111ll:"],["lw","111lw:"],["ld","111ld:"]].forEach(function(x){try{var v=JSON.parse(localStorage.getItem(x[1]+KEY)||"null");if(v)o[x[0]]=v}catch(e){}});return o}
+function cStat(t,bad){var e=document.getElementById("csy");if(!e)return;e.textContent=t;e.style.color=bad?"var(--red)":""}
+function cTime(){var d=new Date();return(d.getHours()<10?"0":"")+d.getHours()+":"+(d.getMinutes()<10?"0":"")+d.getMinutes()}
+function cReq(body,ms){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},ms||8000);
+ return fetch(CLOUD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:c?c.signal:undefined,cache:"no-store"}).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
+/* pull: cb("ok",remote) | cb("none") | cb("fail") */
+function cPull(cb){cReq({op:"get",email:ACC.email}).then(function(r){
+ if(r.status===404)return cb("none");
+ if(!r.ok)return cb("fail");
+ return r.json().then(function(j){if(j&&typeof j.ts==="number"&&j.payload)cb("ok",j);else cb("fail")},function(){cb("fail")})},function(){cb("fail")})}
+/* write the server copy into this device. Returns true when it was usable. */
+function cApply(r){var p=r&&r.payload,clean=p&&cleanData(p.data||p);if(!clean)return false;
+ try{var old=localStorage.getItem(KEY);if(old)localStorage.setItem("m115_pre:"+ACC.email,old);
+  localStorage.setItem(KEY,JSON.stringify(clean));
+  var lr=p.learn||{};[["ll","111ll:"],["lw","111lw:"],["ld","111ld:"]].forEach(function(x){if(lr[x[0]]&&typeof lr[x[0]]==="object")localStorage.setItem(x[1]+KEY,JSON.stringify(lr[x[0]]))});
+  cSetMark({mod:r.ts,sync:r.ts});return true}catch(e){return false}}
+/* one full round: pull, decide who is newer, push if this device is newer */
+function cSync(){clearTimeout(cl_.timer);cl_.timer=null;if(cl_.busy||demo||!ACC||!D)return;cl_.busy=true;var email=ACC.email,key=KEY;
+ if(!cMark())cSetMark({mod:Date.now(),sync:0});
+ function fin(){cl_.busy=false}
+ cPull(function(st,r){
+  if(ACC.email!==email||KEY!==key){fin();return}
+  if(st==="fail"){cStat("Cloud: offline, will retry",1);fin();return}
+  var m=cMark()||{mod:0,sync:0};
+  if(st==="ok"){
+   var rw=m.fresh||(r.ts>m.sync&&(m.mod<=m.sync||r.ts>m.mod));
+   if(rw){if(cApply(r)){cStat("Cloud: restored");location.reload();return}fin();return}
+   if(!(m.mod>m.sync)){m.fresh=0;cSetMark(m);cl_.ok=Date.now();cStat("Cloud: saved "+cTime());fin();return}
+  }
+  var sent=m.mod||Date.now();
+  cReq({op:"put",email:email,ts:sent,payload:{app:"feeling-urge",v:1,email:email,data:D,learn:cLearn()}},15000).then(function(x){
+   if(x.status===409){fin();setTimeout(cSync,500);return}
+   if(!x.ok){cStat("Cloud: save failed",1);fin();return}
+   var n=cMark()||{mod:sent,sync:0};n.sync=sent;n.fresh=0;cSetMark(n);cl_.ok=Date.now();cStat("Cloud: saved "+cTime());fin();
+   if(n.mod>n.sync)cloudPush()},function(){cStat("Cloud: offline, will retry",1);fin()})})}
+window.cloudPush=function(){if(demo||!D||!ACC)return;var m=cMark()||{mod:0,sync:0};m.mod=Date.now();cSetMark(m);clearTimeout(cl_.timer);cl_.timer=setTimeout(cSync,8000)};
+function cLearnCheck(){if(!ACC||!D||demo)return;var j=JSON.stringify(cLearn());if(j!==cl_.lj){cl_.lj=j;cloudPush()}}
+document.addEventListener("visibilitychange",function(){if(document.hidden){cLearnCheck();var m=cMark();if(m&&m.mod>m.sync){clearTimeout(cl_.timer);cSync()}}});
+window.addEventListener("online",function(){cSync()});
+setInterval(function(){cLearnCheck();var m=cMark();if(m&&m.mod>m.sync&&!cl_.timer)cSync()},30000);
+function cOver(html){var o=document.getElementById("cvo");if(!html){if(o)o.remove();return}
+ if(!o){o=document.createElement("div");o.id="cvo";o.style.cssText="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--ink);text-align:center";document.body.appendChild(o)}
+ o.innerHTML='<div style="max-width:320px;width:100%">'+html+'</div>'}
+function cloudStart(){var has=false;try{has=localStorage.getItem(KEY)!==null}catch(e){}
+ cl_.lj=JSON.stringify(cLearn());
+ if(has){startApp();setTimeout(cSync,1500);return}
+ /* nothing on this device: ask the server first, so a reinstall gets its data back */
+ (function tryLoad(){
+  cOver('<p style="font-size:16px">Loading your data\u2026</p>');
+  cPull(function(st,r){
+   if(st==="ok"&&cApply(r)){cl_.lj=JSON.stringify(cLearn());cOver();startApp();cStat("Cloud: restored");return}
+   if(st==="none"){cOver();startApp();return}
+   cOver('<p style="font-size:16px;margin:0 0 6px"><b>Could not reach the server</b></p><p style="color:var(--mute);font-size:14px;margin:0 0 16px">Your saved data could not be loaded. Check the internet and try again.</p><button type="button" class="go" id="cvr" style="width:100%">Try again</button><button type="button" class="sec" id="cvs" style="width:100%;margin-top:10px">Continue offline</button>');
+   document.getElementById("cvr").onclick=tryLoad;
+   document.getElementById("cvs").onclick=function(){cSetMark({mod:0,sync:0,fresh:1});cOver();startApp()}})})()}
 var lastEm=null;try{lastEm=localStorage.getItem("m115_last")}catch(e){}
 var la=lastEm&&accList().filter(function(x){return x.email===lastEm})[0];
-if(la){ACC=la;KEY=keyFor(la.email);startApp()}else showLogin();
+if(la){ACC=la;KEY=keyFor(la.email);cloudStart()}else showLogin();
 clock();setInterval(clock,1000);
 </script>
 <div id="xts" aria-live="polite"></div>
