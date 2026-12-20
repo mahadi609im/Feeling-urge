@@ -1857,6 +1857,7 @@ section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column
 
 /* habit details: small boxes across the full width, the same space sideways and down (the row gap is set from the real width in info()) */
 .hcal{grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:6px}
+.hcal .n{opacity:1;background:rgba(127,127,127,.16);border:1.2px dashed rgba(127,127,127,.6)}
 .hcal button{width:100%;height:auto;aspect-ratio:1;border-width:1.2px}
 /* habits: less space from one habit to the next */
 #habits .hb,#habits .hb+.hb{padding-bottom:0}
@@ -1864,7 +1865,8 @@ section[data-p="goals"]:has(.cge) #gbx{flex:1;display:flex;flex-direction:column
 #habits .hb+.hb::before{position:sticky;left:0;width:var(--bw,320px);height:1px;margin:12px 0 16px;background:none}
 #habits .hleg{margin-top:22px;justify-content:center;gap:10px}
 /* details: icon and number share one box */
-.hst span{align-items:center;justify-content:center;gap:8px;padding:10px 6px;border-radius:14px 4px 14px 4px;background:var(--tile)}
+.hst{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.hst .hsok i{color:var(--ok)}.hst b{font-size:21px}
+.hst span{align-items:center;justify-content:center;gap:6px;padding:10px 4px;border-radius:14px 4px 14px 4px;background:var(--tile)}
 .hst i{width:auto;height:auto;margin:0;border-radius:0;background:none}
 #habits .hb .hrw{padding:0}
 #habits .hb .hbh{padding-bottom:10px}
@@ -4153,9 +4155,9 @@ clock();setInterval(clock,1000);
     /* streak = days in a row done (today only counts once it is done), missed = past scheduled days not done.
        A rest day (not in the schedule) never breaks the streak and is never missed; if it is done anyway it counts as a bonus. */
     function stats(h) {
-      var s0 = h.s || today, fin = h.e && h.e < today ? h.e : today, run = 0, best = 0, missed = 0, hit = 0, tot = 0, k, g = 0, k0, win = 0, got, wk = [0, 0, 0, 0, 0, 0, 0];
+      var s0 = h.s || today, fin = h.e && h.e < today ? h.e : today, run = 0, best = 0, missed = 0, done = 0, hit = 0, tot = 0, k, g = 0, k0, win = 0, got, wk = [0, 0, 0, 0, 0, 0, 0];
       for (k = s0; k <= fin && g < 5000; k = add(k, 1), g++) {
-        got = met(h, k);
+        got = met(h, k); if (got) done++;
         if (!sch(h, k)) { if (got) { run++; if (run > best) best = run; } continue; }
         if (got) { run++; if (run > best) best = run; } else if (k < today) { run = 0; missed++; wk[toDate(k).getDay()]++; }
       }
@@ -4166,7 +4168,7 @@ clock();setInterval(clock,1000);
         if (k === today && !got) continue;
         tot++; if (got) hit++;
       }
-      return { cur: run, best: best, missed: missed, hit: hit, tot: tot, win: win, wk: wk, rate: tot ? Math.round(hit / tot * 100) : 0 };
+      return { cur: run, best: best, missed: missed, done: done, hit: hit, tot: tot, win: win, wk: wk, rate: tot ? Math.round(hit / tot * 100) : 0 };
     }
     function allMet(k) { var hs = dueList(k); return hs.length > 0 && hs.every(function (h) { return met(h, k); }); }
     function combo() {
@@ -4476,16 +4478,18 @@ clock();setInterval(clock,1000);
     }
     var IC_FLAME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>';
     var IC_BEST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>';
+    var IC_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>';
     var IC_MISS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>';
     /* details: only what matters. Streak numbers, 30-day progress, and a calendar to fix a day. */
     function info(h) {
       var st = stats(h), cells = "", i, k, cl, off, s0 = h.s || today, mt = meta(h), mx = 0, mi = -1, nt = missNotes(h);
       st.wk.forEach(function (c, d) { if (c > mx) { mx = c; mi = d; } });
-      for (i = 34; i >= 0; i--) { k = add(today, -i); off = k < s0 || k > today || (h.e && k > h.e); cl = off ? "n" : met(h, k) ? "d" : val(h, k) > 0 ? "p" : k === today ? "t" : !sch(h, k) ? "r" : "x"; cells += '<button type="button" class="' + cl + '"' + (off ? " disabled" : "") + ' data-k="' + k + '" aria-label="' + longDay(k) + (off ? ", not tracked" : "") + '"></button>'; }
+      var ranged = h.e && h.e >= s0, first = ranged ? s0 : add(today, -34), last = ranged ? h.e : today, guard = 0;
+      for (k = first; k <= last && guard < 400; k = add(k, 1), guard++) { off = k < s0 || k > today || (h.e && k > h.e); cl = off ? "n" : met(h, k) ? "d" : val(h, k) > 0 ? "p" : k === today ? "t" : !sch(h, k) ? "r" : "x"; cells += '<button type="button" class="' + cl + '"' + (off ? " disabled" : "") + ' data-k="' + k + '" aria-label="' + longDay(k) + (off ? ", not tracked" : "") + '"></button>'; }
       modal('<div class="hf"><div class="hfh"><h3>' + esc(h.t) + '</h3><button type="button" class="hx" id="hcn" aria-label="Close">' + XIC + "</button></div>"
-        + '<p class="hhelp">' + esc([span(h)].concat(mt).join(" \u00b7 ")) + "</p>"
+        + '<p class="hhelp">' + esc([(h.e && h.e >= s0 ? "Total " : "So far ") + (Math.round((toDate(h.e && h.e >= s0 ? h.e : today) - toDate(s0)) / 864e5) + 1) + " days"].concat(mt).join(" \u00b7 ")) + "</p>"
         + (h.w ? '<p class="hwhy">' + esc(h.w) + "</p>" : "")
-        + '<div class="hst"><span class="o" aria-label="' + st.cur + ' day streak"><i>' + IC_FLAME + "</i><b>" + st.cur + '</b></span><span class="y" aria-label="best streak ' + st.best + '"><i>' + IC_BEST + "</i><b>" + st.best + '</b></span><span class="r" aria-label="' + st.missed + ' missed days"><i>' + IC_MISS + "</i><b>" + st.missed + "</b></span></div>"
+        + '<div class="hst"><span class="o" aria-label="' + st.cur + ' day streak"><i>' + IC_FLAME + "</i><b>" + st.cur + '</b></span><span class="y" aria-label="best streak ' + st.best + '"><i>' + IC_BEST + "</i><b>" + st.best + '</b></span><span class="hsok" aria-label="' + st.done + ' successful days"><i>' + IC_OK + "</i><b>" + st.done + '</b></span><span class="r" aria-label="' + st.missed + ' missed days"><i>' + IC_MISS + "</i><b>" + st.missed + "</b></span></div>"
         + '<div class="hzp"><div class="bar" style="margin:0"><i style="width:' + st.rate + '%"></i></div><span>' + st.rate + "% " + (st.win < 30 ? "since start" : "last 30 days") + "</span></div>"
         + (st.missed || nt.length ? "<label>Why you miss</label>" + (noteHTML(nt) || '<p class="hhelp">Write why in the box that shows up the day after a miss.</p>') + (mx >= 2 ? '<p class="hhelp">Most missed on <b>' + WD[mi] + "</b> (" + mx + " of " + st.missed + ").</p>" : "") : "")
         + '<div class="hcal" id="hcal">' + cells + "</div>"
