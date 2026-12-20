@@ -4108,8 +4108,7 @@ clock();setInterval(clock,1000);
 
   /* ---------- habits: a separate tab, a week board with streak, progress and missed days ---------- */
   (function () {
-    var PRAY = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
-    var PRESETS = [{ t: "Gym", n: 1 }, { t: "5 daily prayers", n: 5, l: PRAY }, { t: "Sleep early", n: 1 }, { t: "Read Quran", n: 1 }, { t: "Drink water", n: 8 }, { t: "Walk", n: 1 },
+    var PRESETS = [{ t: "Gym", n: 1 }, { t: "5 daily prayers", n: 5 }, { t: "Sleep early", n: 1 }, { t: "Read Quran", n: 1 }, { t: "Drink water", n: 8 }, { t: "Walk", n: 1 },
       { t: "Sleep", q: 1, u: "hours", n: 7 }, { t: "Read", q: 1, u: "pages", n: 10 }, { t: "Workout", q: 1, u: "min", n: 30 }];
     var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], WDO = [1, 2, 3, 4, 5, 6, 0];
     var REASONS = [["tired", "Tired"], ["busy", "Busy"], ["forgot", "Forgot"], ["sick", "Sick"], ["fault", "My fault"]];
@@ -4243,7 +4242,7 @@ clock();setInterval(clock,1000);
     function block(h, r) {
       var st = stats(h), k, g = 0, cells = "", mt = meta(h);
       for (k = r[0]; k <= r[1] && g < 400; k = add(k, 1), g++) cells += '<span class="hcw">' + cell(h, k) + "</span>";
-      var since = '<span class="hsn">' + span(h) + (mt.length ? " \u00b7 " + esc(mt.join(" \u00b7 ")) : "") + "</span>";
+      var since = '<span class="hsn">' + span(h) + "</span>";
       return '<section class="hb"><button type="button" class="hbh" data-more="' + h.id + '" aria-label="Details of ' + esc(h.t) + '"><span class="nm"><b>' + esc(h.t) + "</b>" + since + '</span><span class="sk' + (st.cur ? "" : " no") + '" aria-label="' + st.cur + ' day streak">' + FLAME + (st.cur ? st.cur : "0") + '</span><span class="ch">' + CHEV + "</span></button>"
         + '<div class="hrw">' + cells + "</div></section>";
     }
@@ -4348,7 +4347,7 @@ clock();setInterval(clock,1000);
     /* habits done several times a day: pick each time for that day (like each prayer) */
     function dayPick(h, k) {
       var v = val(h, k), o = "", q;
-      for (q = 0; q < h.n; q++) o += '<button type="button" data-i="' + q + '" class="' + (v > q ? "on" : "") + '"><i>\u2713</i>' + esc(h.l && h.l[q] ? h.l[q] : String(q + 1)) + "</button>";
+      for (q = 0; q < h.n; q++) o += '<button type="button" data-i="' + q + '" class="' + (v > q ? "on" : "") + '"><i>\u2713</i>' + String(q + 1) + "</button>";
       modal('<div class="hf"><div class="hfh"><h3>' + esc(h.t) + '</h3><button type="button" class="hx" id="hcn" aria-label="Close">' + XIC + "</button></div>"
         + '<p class="hhelp">' + longDay(k) + " \u00b7 " + v + " of " + h.n + " done. Tap each one you finished.</p>"
         + (h.w ? '<p class="hwhy">' + esc(h.w) + "</p>" : "")
@@ -4451,7 +4450,7 @@ clock();setInterval(clock,1000);
         if (dd.length < 7) o.d = dd.sort(); else delete o.d;
         delete o.rt;   /* no reminders */
         if (w) o.w = w; else delete o.w;
-        if (!q && lab && lab.length === n) o.l = lab; else delete o.l;
+        delete o.l;
         if (!h) D.habits.push(o);
         if (rt && window.chAsk) try { window.chAsk(); } catch (e) { }
         buzz([12, 40, 12]); save(); close(); render();
@@ -4484,7 +4483,7 @@ clock();setInterval(clock,1000);
       st.wk.forEach(function (c, d) { if (c > mx) { mx = c; mi = d; } });
       for (i = 34; i >= 0; i--) { k = add(today, -i); off = k < s0 || k > today || (h.e && k > h.e); cl = off ? "n" : met(h, k) ? "d" : val(h, k) > 0 ? "p" : k === today ? "t" : !sch(h, k) ? "r" : "x"; cells += '<button type="button" class="' + cl + '"' + (off ? " disabled" : "") + ' data-k="' + k + '" aria-label="' + longDay(k) + (off ? ", not tracked" : "") + '"></button>'; }
       modal('<div class="hf"><div class="hfh"><h3>' + esc(h.t) + '</h3><button type="button" class="hx" id="hcn" aria-label="Close">' + XIC + "</button></div>"
-        + '<p class="hhelp">' + esc(mt.concat([span(h).replace(/^Since/, "since")]).join(" \u00b7 ")) + "</p>"
+        + '<p class="hhelp">' + esc([span(h)].concat(mt).join(" \u00b7 ")) + "</p>"
         + (h.w ? '<p class="hwhy">' + esc(h.w) + "</p>" : "")
         + '<div class="hst"><span class="o" aria-label="' + st.cur + ' day streak"><i>' + IC_FLAME + "</i><b>" + st.cur + '</b></span><span class="y" aria-label="best streak ' + st.best + '"><i>' + IC_BEST + "</i><b>" + st.best + '</b></span><span class="r" aria-label="' + st.missed + ' missed days"><i>' + IC_MISS + "</i><b>" + st.missed + "</b></span></div>"
         + '<div class="hzp"><div class="bar" style="margin:0"><i style="width:' + st.rate + '%"></i></div><span>' + st.rate + "% " + (st.win < 30 ? "since start" : "last 30 days") + "</span></div>"
@@ -4558,7 +4557,7 @@ clock();setInterval(clock,1000);
     window.seedDemoHabits = function (d) {
       var sd = 11, rnd = function () { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }, i, k, log = {}, why2 = {}, RS = ["tired", "busy", "forgot", "tired", "sick"];
       var hs = [{ id: "hd1", t: "Gym", n: 1, s: add(today, -44), d: [1, 3, 5, 6], rt: "17:00", w: "A strong body is an amanah." },
-        { id: "hd2", t: "5 daily prayers", n: 5, s: add(today, -44), l: PRAY },
+        { id: "hd2", t: "5 daily prayers", n: 5, s: add(today, -44) },
         { id: "hd3", t: "Sleep", n: 7, q: true, u: "hours", s: add(today, -30), rt: "22:30", w: "Rest so I can wake for Fajr." }];
       for (i = 44; i >= 1; i--) {
         k = add(today, -i);
